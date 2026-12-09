@@ -114,6 +114,7 @@
         <dependency>
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
+            <version>1.23.0</version> <!-- Temporary -->
         </dependency>
         <dependency>
             <groupId>io.swagger.core.v3</groupId>

@@ -58,13 +58,13 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <!-- manage all versions via properties, so that they can be overridden in a project if necessary -->
-        <spring.boot.version>4.1.0</spring.boot.version>
-        <camel.version>4.21.0</camel.version>
+        <spring.boot.version>4.2.0</spring.boot.version>
+        <camel.version>4.22.3</camel.version>
         <jackson-jsr310.version>2.21.3</jackson-jsr310.version>
         <springdoc-openapi-starter-common.version>3.0.3</springdoc-openapi-starter-common.version>
         <springdoc-openapi-starter-webmvc-ui.version>3.0.3</springdoc-openapi-starter-webmvc-ui.version>
         <swagger-annotation.version>2.2.52</swagger-annotation.version>
-        <lombok.version>1.18.46</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <commons-text.version>1.15.0</commons-text.version>
         <commons-collections4.version>4.5.0</commons-collections4.version>
@@ -152,22 +152,22 @@
             <dependency>
                 <groupId>org.apache.tomcat.embed</groupId>
                 <artifactId>tomcat-embed-core</artifactId>
-                <version>10.1.57</version>
+                <version>11.0.29</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.tomcat.embed</groupId>
                 <artifactId>tomcat-embed-el</artifactId>
-                <version>10.1.57</version>
+                <version>11.0.29</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.tomcat.embed</groupId>
                 <artifactId>tomcat-embed-websocket</artifactId>
-                <version>10.1.57</version>
+                <version>11.0.29</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.tomcat</groupId>
                 <artifactId>tomcat-annotations-api</artifactId>
-                <version>10.1.57</version>
+                <version>11.0.29</version>
             </dependency>
 
             <!-- ========== END OF TEMPORARY MODIFICATIONS SECTION ========== -->
