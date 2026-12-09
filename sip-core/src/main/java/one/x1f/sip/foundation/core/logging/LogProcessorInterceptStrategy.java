@@ -21,8 +21,7 @@ public class LogProcessorInterceptStrategy implements InterceptStrategy, Ordered
   @Override
   public Processor wrapProcessorInInterceptors(
       CamelContext context, NamedNode definition, Processor target, Processor nextTarget) {
-    // Target can be a Camel's wrapped processor (WrapProcessor)
-    // e.g. Processor originalProcessor = CamelHelper.unwrapProcessor(target);
+    // Target can be a Camel's wrapped processor (WrapProcessor) e.g. CamelHelper.unwrapProcessor(target)
     return target;
   }
 
