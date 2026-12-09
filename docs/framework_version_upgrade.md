@@ -2,6 +2,122 @@
 
 [TOC]
 
+## Upgrade from 4.5.1 to 5.0.0
+
+**This is a major update and contains breaking changes!**
+
+The SIP framework moves to Spring Boot 4.2.0, Apache Camel 4.22.3 and Jackson 3.
+
+| Component          | From                          | To                           |
+|--------------------|-------------------------------|------------------------------|
+| Java               | 17+                           | 17+ (21 or 25 recommended)   |
+| Spring Boot        | 3.x                           | 4.2.0 (Spring Framework 7.1) |
+| Apache Camel       | 4.18.0                        | 4.22.3                       |
+| Jackson            | 2.x (`com.fasterxml.jackson`) | 3.x (`tools.jackson`)        |
+| Framework JSON API | `ObjectMapper`                | `JsonMapper`                 |
+
+### Jackson 3 breaking changes
+
+The package rename is mechanical; the immutable mappers and the new defaults are what need attention.
+
+| Jackson 2                                                             | Jackson 3                                                        |
+|-----------------------------------------------------------------------|------------------------------------------------------------------|
+| `com.fasterxml.jackson.databind.*`, `com.fasterxml.jackson.core.*`    | `tools.jackson.databind.*`, `tools.jackson.core.*`               |
+| `com.fasterxml.jackson.annotation.*` (`@JsonProperty`, `@JsonIgnore`) | unchanged                                                        |
+| `JsonSerializer` / `JsonDeserializer` / `SerializerProvider`          | `ValueSerializer` / `ValueDeserializer` / `SerializationContext` |
+| `JsonProcessingException` (checked)                                   | `JacksonException` (unchecked)                                   |
+| `new ObjectMapper()` + setters, `copy()`                              | `JsonMapper.builder()...build()`, `rebuild()`                    |
+| `JavaTimeModule`, `ParameterNamesModule`, `jackson-datatype-jsr310`   | built in: delete the dependency and registration                 |
+
+**Mappers are immutable.** `registerModule`, `configure` and `setSerializationInclusion` no longer exist on a built mapper; 
+configure through the builder, or derive a variant with `mapper.rebuild()...build()`.
+
+#### Default changes
+
+| Feature                                              | Jackson 2 | Jackson 3 | Effect                                                       |
+|------------------------------------------------------|-----------|-----------|--------------------------------------------------------------|
+| `DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS`          | on        | off       | Dates are written as ISO-8601 strings                        |
+| `MapperFeature.SORT_PROPERTIES_ALPHABETICALLY`       | off       | on        | Field order changes; string-compare tests fail               |
+| `DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES`  | on        | off       | Extra fields in input are ignored                            |
+| `DeserializationFeature.FAIL_ON_TRAILING_TOKENS`     | off       | on        | Content after the root value throws                          |
+| `DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES` | off       | on        | `null` into `int`/`long`/`boolean` throws; use wrapper types |
+| `EnumFeature.READ_ENUMS_USING_TO_STRING`             | off       | on        | Enums with a custom `toString()` read differently            |
+
+Set `spring.jackson.use-jackson2-defaults=true` to keep Spring Boot 3 behaviour for the Spring-managed mapper while you migrate.
+
+#### Spring Boot integration
+
+| Spring Boot 3                           | Spring Boot 4                                 |
+|-----------------------------------------|-----------------------------------------------|
+| auto-configured `ObjectMapper` bean     | auto-configured `JsonMapper` bean             |
+| `Jackson2ObjectMapperBuilderCustomizer` | `JsonMapperBuilderCustomizer`                 |
+| `@JsonComponent`                        | `@JacksonComponent`                           |
+| `MappingJackson2HttpMessageConverter`   | `JacksonJsonHttpMessageConverter`             |
+| `spring.jackson.read.*` / `write.*`     | `spring.jackson.json.read.*` / `json.write.*` |
+
+### ObjectMapper to JsonMapper in the framework
+
+`JacksonSupport` now holds a Jackson 3 `JsonMapper` (`tools.jackson.databind.json.JsonMapper`) and builds `camel-jackson3` data formats from it.
+
+```java
+// Before (Jackson 2)
+private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
+        .registerModule(new JavaTimeModule())
+        .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+ 
+// After (Jackson 3): java.time support and ISO dates are the defaults
+private static final JsonMapper JSON_MAPPER = new JsonMapper();
+```
+
+
+What to change in adapters:
+
+- Replace `com.fasterxml.jackson.databind.ObjectMapper` fields, beans and arguments with `JsonMapper`.
+- Delete `JavaTimeModule` registrations and `WRITE_DATES_AS_TIMESTAMPS` tweaks; they are now defaults.
+- Turn a custom `ObjectMapper` `@Bean` into a `JsonMapper` built with `JsonMapper.builder()`, or a `JsonMapperBuilderCustomizer`. A leftover Jackson 2 bean is silently ignored.
+- Remove `catch (JsonProcessingException e)` and `throws IOException` around `readValue`/`writeValueAsString`; catch `JacksonException` where you still need to.
+- The framework mapper is a plain `JsonMapper`, separate from Spring Boot's bean.
+
+### Camel Jackson components
+
+Switch every Camel Jackson module to its Jackson 3 variant; keep only one variant on the classpath, because both share the `jackson` DSL name.
+
+| Camel 4.18 (Jackson 2)   | Camel 4.22 (Jackson 3)    |
+|--------------------------|---------------------------|
+| `camel-jackson`          | `camel-jackson3`          |
+| `camel-jacksonxml`       | `camel-jackson3xml`       |
+| `camel-jackson-avro`     | `camel-jackson3-avro`     |
+| `camel-jackson-protobuf` | `camel-jackson3-protobuf` |
+
+Import `JacksonDataFormat` from the `camel-jackson3` module. Options such as `useList`, `unmarshalType` and `include` work as before. 
+For the other Camel changes between 4.18 and 4.22, including silent ones in `toD`/`enrich` placeholders, `camel-mail` and multicast, 
+read each Camel upgrade guide below in order.
+
+### Official upgrade guides
+
+#### Spring
+
+- [Spring Boot 4.0 Migration Guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide)
+- [Spring Boot 4.0 Release Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes)
+- [Spring Boot 4.1 Release Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes)
+- [Spring Boot 4.2 Release Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes)
+- [Upgrading to Spring Framework 7.x](https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-7.x)
+- [Introducing Jackson 3 support in Spring](https://spring.io/blog/2025/10/07/introducing-jackson-3-support-in-spring/)
+
+#### Jackson
+
+- [Jackson 3 Migration Guide](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md)
+- [JSTEP-2: Jackson 3 default changes](https://github.com/FasterXML/jackson-future-ideas/wiki/JSTEP-2)
+- [OpenRewrite recipe UpgradeJackson_2_3](https://docs.openrewrite.org/recipes/java/jackson/upgradejackson_2_3)
+
+#### Camel
+
+- [Camel 4.18 to 4.19](https://camel.apache.org/manual/camel-4x-upgrade-guide-4_19.html)
+- [Camel 4.19 to 4.20](https://camel.apache.org/manual/camel-4x-upgrade-guide-4_20.html)
+- [Camel 4.20 to 4.21](https://camel.apache.org/manual/camel-4x-upgrade-guide-4_21.html)
+- [Camel 4.21 to 4.22](https://camel.apache.org/manual/camel-4x-upgrade-guide-4_22.html)
+- [Camel JSON Jackson 3 data format](https://camel.apache.org/components/next/dataformats/jackson3-dataformat.html)
+
 ## Upgrade from 3.6.2 to 4.0.0
 
 4.0.0 is a new major release that focuses mainly on SIP Cloud and SIP Cockpit related features.
