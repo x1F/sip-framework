@@ -28,8 +28,7 @@ class CDMValidationTest {
 
   private static final Duration LOG_WAIT_TIME = Duration.ofMillis(250);
 
-  @Autowired
-  private FluentProducerTemplate template;
+  @Autowired private FluentProducerTemplate template;
 
   private Logger rootLogger;
   private CapturingLogAppender logAppender;
@@ -57,11 +56,7 @@ class CDMValidationTest {
     CDMRequest request = new CDMRequest(1000);
     CDMResponse expectedResponse = new CDMResponse("ID: 1000");
 
-    Exchange target =
-        template
-            .withBody(request)
-            .to(direct("cdm-validator"))
-            .send();
+    Exchange target = template.withBody(request).to(direct("cdm-validator")).send();
 
     assertThat(target.getException()).isNull();
     assertThat(target.getMessage().getBody()).isEqualTo(expectedResponse);
@@ -70,12 +65,11 @@ class CDMValidationTest {
   @Test
   void when_CDMRequestIsNotValid_then_DataTypeMismatchIsLogged() throws InterruptedException {
     String expectedLogMessage =
-        "Data type mismatch in Connector 'in-CDMValidation-SIP1'. Message Type was 'java.lang.String', but the integration scenario 'CDMValidation' requires Type '" + CDMRequest.class.getName() + "'";
+        "Data type mismatch in Connector 'in-CDMValidation-SIP1'. Message Type was 'java.lang.String', but the integration scenario 'CDMValidation' requires Type '"
+            + CDMRequest.class.getName()
+            + "'";
 
-    template
-        .withBody("String")
-        .to(direct("cdm-validator"))
-        .asyncSend();
+    template.withBody("String").to(direct("cdm-validator")).asyncSend();
 
     assertThat(logAppender.awaitMessageContaining(expectedLogMessage, LOG_WAIT_TIME))
         .as("Die erwartete Validierungsfehlermeldung muss geloggt werden")
@@ -84,12 +78,12 @@ class CDMValidationTest {
 
   @Test
   void when_CDMResponseIsNotValid_then_DataTypeMismatchIsLogged() throws InterruptedException {
-    String expectedLogMessage = "Data type mismatch in Connector 'out-CDMValidation-SIP2'. Message Type was 'java.lang.String', but the integration scenario 'CDMValidation' requires Type '" + CDMResponse.class.getName() + "'";
+    String expectedLogMessage =
+        "Data type mismatch in Connector 'out-CDMValidation-SIP2'. Message Type was 'java.lang.String', but the integration scenario 'CDMValidation' requires Type '"
+            + CDMResponse.class.getName()
+            + "'";
 
-    template
-        .withBody(new CDMRequest(1001))
-        .to(direct("cdm-validator"))
-        .asyncSend();
+    template.withBody(new CDMRequest(1001)).to(direct("cdm-validator")).asyncSend();
 
     assertThat(logAppender.awaitMessageContaining(expectedLogMessage, LOG_WAIT_TIME))
         .as("Die erwartete Validierungsfehlermeldung muss geloggt werden")
@@ -113,8 +107,7 @@ class CDMValidationTest {
       while (System.nanoTime() < deadline) {
         long remainingNanos = deadline - System.nanoTime();
 
-        ILoggingEvent event =
-            events.poll(Math.max(remainingNanos, 0), TimeUnit.NANOSECONDS);
+        ILoggingEvent event = events.poll(Math.max(remainingNanos, 0), TimeUnit.NANOSECONDS);
 
         if (event == null) {
           return false;
