@@ -3,71 +3,122 @@ package one.x1f.sip.foundation.core.declarative;
 import static org.apache.camel.builder.endpoint.StaticEndpointBuilders.direct;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.AppenderBase;
+import java.time.Duration;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
 import one.x1f.sip.foundation.core.apps.declarative.CDMValidationAdapter;
 import one.x1f.sip.foundation.core.apps.declarative.CDMValidationAdapter.CDMRequest;
 import one.x1f.sip.foundation.core.apps.declarative.CDMValidationAdapter.CDMResponse;
-import one.x1f.sip.foundation.core.util.exception.SIPFrameworkException;
-import org.apache.camel.EndpointInject;
 import org.apache.camel.Exchange;
 import org.apache.camel.FluentProducerTemplate;
-import org.apache.camel.component.mock.MockEndpoint;
 import org.apache.camel.test.spring.junit5.CamelSpringBootTest;
-import org.apache.camel.test.spring.junit5.DisableJmx;
-import org.apache.camel.test.spring.junit5.MockEndpoints;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
 
 @CamelSpringBootTest
-@SpringBootTest(classes = {CDMValidationAdapter.class})
-@DisableJmx(false)
-@MockEndpoints("log:message*")
-@DirtiesContext
+@SpringBootTest(classes = CDMValidationAdapter.class)
 class CDMValidationTest {
 
-  @EndpointInject("mock:log:message")
-  private MockEndpoint mockedLogger;
+  private static final Duration LOG_WAIT_TIME = Duration.ofMillis(250);
 
   @Autowired private FluentProducerTemplate template;
 
+  private Logger rootLogger;
+  private CapturingLogAppender logAppender;
+
   @BeforeEach
-  void setup() {
-    mockedLogger.reset();
+  void setUp() {
+    rootLogger = (Logger) LoggerFactory.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME);
+
+    logAppender = new CapturingLogAppender();
+    logAppender.start();
+
+    rootLogger.addAppender(logAppender);
+  }
+
+  @AfterEach
+  void tearDown() {
+    if (rootLogger != null && logAppender != null) {
+      rootLogger.detachAppender(logAppender);
+      logAppender.stop();
+    }
   }
 
   @Test
-  void when_CDMIsValid_then_NoExceptionOccurs() throws InterruptedException {
-    CDMRequest cdmRequest = new CDMRequest(1000);
-    CDMResponse cdmResponse = new CDMResponse("ID: 1000");
-    mockedLogger.expectedMessageCount(1);
-    mockedLogger.expectedBodiesReceived(cdmResponse);
+  void when_CDMIsValid_then_ResponseIsReturned() {
+    CDMRequest request = new CDMRequest(1000);
+    CDMResponse expectedResponse = new CDMResponse("ID: 1000");
 
-    template.withBody(cdmRequest).to(direct("cdm-validator")).send();
+    Exchange target = template.withBody(request).to(direct("cdm-validator")).send();
 
-    mockedLogger.assertIsSatisfied();
+    assertThat(target.getException()).isNull();
+    assertThat(target.getMessage().getBody()).isEqualTo(expectedResponse);
   }
 
   @Test
-  void when_CDMRequestIsNotValid_then_ExceptionOccurs() {
-    Exchange target = template.withBody("String").to(direct("cdm-validator")).send();
+  void when_CDMRequestIsNotValid_then_DataTypeMismatchIsLogged() throws InterruptedException {
+    String expectedLogMessage =
+        "Data type mismatch in Connector 'in-CDMValidation-SIP1'. Message Type was 'java.lang.String', but the integration scenario 'CDMValidation' requires Type '"
+            + CDMRequest.class.getName()
+            + "'";
 
-    assertThat(target.getException())
-        .isInstanceOf(SIPFrameworkException.class)
-        .hasMessage(
-            "Data type mismatch in Connector 'in-CDMValidation-SIP1'. Message Type was 'java.lang.String', but the integration scenario 'CDMValidation' requires Type '%s'",
-            CDMRequest.class.getName());
+    template.withBody("String").to(direct("cdm-validator")).asyncSend();
+
+    assertThat(logAppender.awaitMessageContaining(expectedLogMessage, LOG_WAIT_TIME))
+        .as("Die erwartete Validierungsfehlermeldung muss geloggt werden")
+        .isTrue();
   }
 
   @Test
-  void when_CDMResponseIsNotValid_then_ExceptionOccurs() {
-    Exchange target = template.withBody(new CDMRequest(1001)).to(direct("cdm-validator")).send();
+  void when_CDMResponseIsNotValid_then_DataTypeMismatchIsLogged() throws InterruptedException {
+    String expectedLogMessage =
+        "Data type mismatch in Connector 'out-CDMValidation-SIP2'. Message Type was 'java.lang.String', but the integration scenario 'CDMValidation' requires Type '"
+            + CDMResponse.class.getName()
+            + "'";
 
-    assertThat(target.getException())
-        .isInstanceOf(SIPFrameworkException.class)
-        .hasMessage(
-            "Data type mismatch in Connector 'out-CDMValidation-SIP2'. Message Type was 'java.lang.String', but the integration scenario 'CDMValidation' requires Type '%s'",
-            CDMResponse.class.getName());
+    template.withBody(new CDMRequest(1001)).to(direct("cdm-validator")).asyncSend();
+
+    assertThat(logAppender.awaitMessageContaining(expectedLogMessage, LOG_WAIT_TIME))
+        .as("Die erwartete Validierungsfehlermeldung muss geloggt werden")
+        .isTrue();
+  }
+
+  private static final class CapturingLogAppender extends AppenderBase<ILoggingEvent> {
+
+    private final LinkedBlockingQueue<ILoggingEvent> events = new LinkedBlockingQueue<>();
+
+    @Override
+    protected void append(ILoggingEvent event) {
+      events.offer(event);
+    }
+
+    boolean awaitMessageContaining(String expectedMessage, Duration timeout)
+        throws InterruptedException {
+
+      long deadline = System.nanoTime() + timeout.toNanos();
+
+      while (System.nanoTime() < deadline) {
+        long remainingNanos = deadline - System.nanoTime();
+
+        ILoggingEvent event = events.poll(Math.max(remainingNanos, 0), TimeUnit.NANOSECONDS);
+
+        if (event == null) {
+          return false;
+        }
+
+        if (event.getFormattedMessage().contains(expectedMessage)) {
+          return true;
+        }
+      }
+
+      return false;
+    }
   }
 }

@@ -1,4 +1,4 @@
-package one.x1f.sip.foundation.core.translate.logging;
+package one.x1f.sip.foundation.core.logging;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -17,7 +17,7 @@ class SIPPatternLayoutEncoderTest {
 
     // assign
     assertThat(ReflectionTestUtils.getField(subject, "layout").getClass())
-        .isEqualTo(TranslateMessageLayout.class);
+        .isEqualTo(LoggingMessageLayout.class);
     assertThat((Boolean) ReflectionTestUtils.getField(subject, "started")).isTrue();
   }
 }

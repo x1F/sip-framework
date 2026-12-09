@@ -1,15 +1,4 @@
 sip.core:
-  translation:
-    enabled: true
-    fileLocations: classpath:translations/translated-messages
-    sipFileLocations:
-      - classpath:translations/sip-core-messages
-      - classpath:translations/sip-test-kit-messages
-      - classpath:translations/sip-security-messages
-    default-encoding: UTF-8
-    fallback-to-system-locale: false
-    use-code-as-default-message: true
-    lang: en
   tracing:
     enabled: false
     exchange-formatter:

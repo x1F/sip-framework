@@ -1,4 +1,4 @@
-package one.x1f.sip.foundation.core.translate.logging;
+package one.x1f.sip.foundation.core.logging;
 
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.IThrowableProxy;
