@@ -228,3 +228,11 @@ buildNumber.properties
 # mac specific stuff
 .DS_Store
 
+
+# Documentation build (tools/docs/build-docs.sh)
+.cache/
+site/
+docs/license.md
+docs/changelog.md
+docs-snapshot/license.md
+docs-snapshot/changelog.md

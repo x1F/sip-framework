@@ -1,12 +1,12 @@
 package one.x1f.sip.foundation.core.util;
 
 import lombok.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.config.YamlPropertiesFactoryBean;
 import org.springframework.core.env.PropertiesPropertySource;
 import org.springframework.core.env.PropertySource;
 import org.springframework.core.io.support.EncodedResource;
 import org.springframework.core.io.support.PropertySourceFactory;
-import org.springframework.lang.Nullable;
 
 /**
  * Utility for allowing {@link org.springframework.context.annotation.PropertySource} annotations to

@@ -7,7 +7,6 @@ import static one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.imp
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -24,13 +23,14 @@ import one.x1f.sip.foundation.testkit.util.TestKitHelper;
 import one.x1f.sip.foundation.testkit.workflow.TestExecutionStatus;
 import one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.impl.DirectRouteInvokerTest;
 import org.apache.camel.*;
-import org.apache.camel.component.jackson.JacksonDataFormat;
+import org.apache.camel.component.jackson3.JacksonDataFormat;
 import org.apache.camel.model.*;
 import org.apache.camel.model.dataformat.JsonDataFormat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
+import tools.jackson.databind.json.JsonMapper;
 
 class ProcessorProxyMockTest {
 
@@ -56,7 +56,7 @@ class ProcessorProxyMockTest {
     void setup() {
       proxy = mock(ProcessorProxy.class);
       Exchange returnExchange = mock(Exchange.class, RETURNS_DEEP_STUBS);
-      subject = new ProcessorProxyMock(proxyRegistry, mock(ObjectMapper.class), null, null);
+      subject = new ProcessorProxyMock(proxyRegistry, mock(JsonMapper.class), null, null);
       subject.setReturnExchange(returnExchange);
       when(returnExchange.getProperty("connectionAlias", String.class)).thenReturn(PROXY_ID);
       when(returnExchange.getMessage().getBody()).thenReturn("body");
@@ -121,7 +121,7 @@ class ProcessorProxyMockTest {
       ProcessorProxyMock processorProxyMock =
           new ProcessorProxyMock(
               proxyRegistry,
-              new ObjectMapper(),
+              new JsonMapper(),
               Optional.of(declarationsRegistry),
               Optional.of(routesRegistry));
 

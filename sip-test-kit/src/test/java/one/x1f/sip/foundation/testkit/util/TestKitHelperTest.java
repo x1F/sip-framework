@@ -10,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.List;
@@ -18,16 +17,21 @@ import java.util.Map;
 import one.x1f.sip.foundation.core.util.exception.SIPFrameworkException;
 import one.x1f.sip.foundation.testkit.configurationproperties.models.EndpointProperties;
 import one.x1f.sip.foundation.testkit.configurationproperties.models.MessageProperties;
+import one.x1f.sip.foundation.testkit.configurationproperties.models.PayloadProperties;
+import one.x1f.sip.foundation.testkit.configurationproperties.models.ResultMessage;
 import one.x1f.sip.foundation.testkit.workflow.givenphase.Mock;
+import one.x1f.sip.foundation.testkit.workflow.thenphase.result.ValidationResult;
 import one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.impl.DirectRouteInvokerTest;
 import org.apache.camel.*;
-import org.apache.camel.component.jackson.JacksonDataFormat;
+import org.apache.camel.component.jackson3.JacksonDataFormat;
 import org.apache.camel.model.*;
 import org.apache.camel.model.dataformat.JsonDataFormat;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import tools.jackson.databind.json.JsonMapper;
 
 class TestKitHelperTest {
 
@@ -58,7 +62,7 @@ class TestKitHelperTest {
     when(message.getBody()).thenReturn(BODY);
     when(message.getHeaders()).thenReturn(headers);
 
-    MessageProperties actual = MessageProperties.mapToMessageProperties(mockExchange);
+    var actual = ResultMessage.mapToResultMessage(mockExchange);
 
     assertThat(actual.getBody()).isEqualTo(BODY);
     assertThat(actual.getHeaders()).isEqualTo(headers);
@@ -110,8 +114,12 @@ class TestKitHelperTest {
     EndpointProperties properties = new EndpointProperties();
     properties.setEndpointId("routeId");
     MessageProperties messageProperties = new MessageProperties();
-    messageProperties.setBody("body");
-    messageProperties.setHeaders(Map.of("headerKey", "value"));
+    var body = new PayloadProperties();
+    body.setValue("body");
+    messageProperties.setBody(body);
+    var header = new PayloadProperties();
+    header.setValue("value");
+    messageProperties.setHeaders(Map.of("headerKey", header));
     properties.setRequestMessage(messageProperties);
 
     // act
@@ -130,6 +138,152 @@ class TestKitHelperTest {
     // arrange
     assertThat(actual.getMessage().getBody()).isNull();
     assertThat(actual.getMessage().getHeaders()).isEmpty();
+  }
+
+  @Test
+  void GIVEN_propertiesWithScripts_WHEN_parseExchangeProperties_THEN_expectPrefixedScripts() {
+    // arrange
+    EndpointProperties properties = endpointPropertiesWithScripts();
+
+    // act
+    Exchange actual = parseExchangeProperties(properties, camelContext);
+
+    // assert
+    assertThat(actual.getMessage().getBody()).isEqualTo(EVAL_PREFIX + "1 + 1");
+    assertThat(actual.getMessage().getHeaders())
+        .containsEntry("evalHeader", EVAL_PREFIX + "'a' + 'b'")
+        .containsEntry("valueHeader", "value");
+  }
+
+  @Test
+  void GIVEN_propertiesWithScripts_WHEN_parseAndEvaluateExchangeProperties_THEN_expectEvaluated() {
+    // arrange
+    EndpointProperties properties = endpointPropertiesWithScripts();
+
+    // act
+    Exchange actual = parseAndEvaluateExchangeProperties(properties, camelContext);
+
+    // assert
+    assertThat(actual.getMessage().getBody()).isEqualTo("2");
+    assertThat(actual.getMessage().getHeaders())
+        .containsEntry("evalHeader", "ab")
+        .containsEntry("valueHeader", "value");
+    assertThat(actual.getProperty(Mock.ENDPOINT_ID_EXCHANGE_PROPERTY)).isEqualTo(ROUTE_ID);
+  }
+
+  @Test
+  void GIVEN_propertiesWithValues_WHEN_parseAndEvaluateExchangeProperties_THEN_expectValues() {
+    // arrange
+    EndpointProperties properties = new EndpointProperties();
+    MessageProperties messageProperties = new MessageProperties();
+    var body = new PayloadProperties();
+    body.setValue("body");
+    messageProperties.setBody(body);
+    properties.setRequestMessage(messageProperties);
+
+    // act
+    Exchange actual = parseAndEvaluateExchangeProperties(properties, camelContext);
+
+    // assert
+    assertThat(actual.getMessage().getBody()).isEqualTo("body");
+  }
+
+  @Test
+  void GIVEN_noProperties_WHEN_parseAndEvaluateExchangeProperties_THEN_expectEmptyExchange() {
+    // act
+    Exchange actual = parseAndEvaluateExchangeProperties(null, camelContext);
+
+    // assert
+    assertThat(actual.getMessage().getBody()).isNull();
+    assertThat(actual.getMessage().getHeaders()).isEmpty();
+  }
+
+  @ParameterizedTest(name = "Script {0} evaluates to {1}")
+  @CsvSource(
+      value = {
+        "null, NULL",
+        "undefined, NULL",
+        "true, true",
+        "40 + 2, 42",
+        "2 ** 40, 1099511627776",
+        "1.5, 1.5",
+        "\"text\", text"
+      },
+      nullValues = "NULL")
+  void GIVEN_script_WHEN_evaluateScript_THEN_expectStringRepresentation(
+      String script, String expected) {
+    // act + assert
+    assertThat(evaluateScript(script)).isEqualTo(expected);
+  }
+
+  @Test
+  void GIVEN_scriptReturningObject_WHEN_evaluateScript_THEN_expectObjectRepresentation() {
+    // act + assert
+    assertThat(evaluateScript("[1, 2]")).contains("1", "2");
+  }
+
+  @Test
+  void GIVEN_throwingScript_WHEN_evaluateScript_THEN_expectSIPFrameworkException() {
+    // act + assert
+    assertThatThrownBy(() -> evaluateScript("throw new Error('boom')"))
+        .isInstanceOf(SIPFrameworkException.class)
+        .hasMessageContaining("boom");
+  }
+
+  @ParameterizedTest(name = "Input {0} validates as {1}")
+  @CsvSource({"expected, true", "other, false"})
+  void GIVEN_booleanValidationScript_WHEN_evaluateValidationScript_THEN_expectResult(
+      String input, boolean expected) {
+    // act
+    ValidationResult result = evaluateValidationScript("input === 'expected'", input);
+
+    // assert
+    assertThat(result.isSuccess()).isEqualTo(expected);
+    assertThat(result.getMessage()).isEqualTo("Validation script was evaluated as a boolean");
+  }
+
+  @Test
+  void GIVEN_noInput_WHEN_evaluateValidationScript_THEN_expectInputUndefined() {
+    // act
+    ValidationResult result = evaluateValidationScript("typeof input === 'undefined'", null);
+
+    // assert
+    assertThat(result.isSuccess()).isTrue();
+  }
+
+  @Test
+  void GIVEN_stringValidationScript_WHEN_evaluateValidationScript_THEN_expectSuccessWithMessage() {
+    // act
+    ValidationResult result = evaluateValidationScript("'message: ' + input", "value");
+
+    // assert
+    assertThat(result).isEqualTo(new ValidationResult(true, "message: value"));
+  }
+
+  @Test
+  void GIVEN_throwingValidationScript_WHEN_evaluateValidationScript_THEN_expectFailure() {
+    // act
+    ValidationResult result = evaluateValidationScript("throw new Error('boom')", "value");
+
+    // assert
+    assertThat(result.isSuccess()).isFalse();
+    assertThat(result.getMessage()).contains("boom");
+  }
+
+  private static EndpointProperties endpointPropertiesWithScripts() {
+    EndpointProperties properties = new EndpointProperties();
+    properties.setEndpointId(ROUTE_ID);
+    MessageProperties messageProperties = new MessageProperties();
+    var body = new PayloadProperties();
+    body.setEval("1 + 1");
+    messageProperties.setBody(body);
+    var evalHeader = new PayloadProperties();
+    evalHeader.setEval("'a' + 'b'");
+    var valueHeader = new PayloadProperties();
+    valueHeader.setValue("value");
+    messageProperties.setHeaders(Map.of("evalHeader", evalHeader, "valueHeader", valueHeader));
+    properties.setRequestMessage(messageProperties);
+    return properties;
   }
 
   @ParameterizedTest(name = "Using input headerKey: {0}")
@@ -153,7 +307,7 @@ class TestKitHelperTest {
 
     // act
     unmarshallExchangeBodyFromJson(
-        mockExchange, new ObjectMapper(), DirectRouteInvokerTest.Person.class);
+        mockExchange, new JsonMapper(), DirectRouteInvokerTest.Person.class);
 
     // assert
     assertThat(mockExchange.getMessage().getBody())
@@ -171,7 +325,7 @@ class TestKitHelperTest {
     assertThatThrownBy(
             () -> {
               unmarshallExchangeBodyFromJson(
-                  mockExchange, new ObjectMapper(), DirectRouteInvokerTest.Person.class);
+                  mockExchange, new JsonMapper(), DirectRouteInvokerTest.Person.class);
             })
         .isInstanceOf(SIPFrameworkException.class);
   }

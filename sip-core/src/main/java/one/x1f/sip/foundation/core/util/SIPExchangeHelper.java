@@ -1,7 +1,6 @@
 package one.x1f.sip.foundation.core.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -12,6 +11,7 @@ import org.apache.camel.Exchange;
 import org.apache.camel.Message;
 import org.apache.camel.StreamCache;
 import org.apache.camel.support.DefaultExchangeHolder;
+import tools.jackson.databind.json.JsonMapper;
 
 /** Utility class that changes the {@link Exchange} */
 @Slf4j
@@ -19,12 +19,8 @@ public class SIPExchangeHelper extends DefaultExchangeHolder {
 
   private static final String SERIALIZABLE_DEFAULT_VALUE = "This is non serializable value";
 
-  private static final ObjectMapper OBJECT_MAPPER;
-
-  static {
-    OBJECT_MAPPER = new ObjectMapper();
-    OBJECT_MAPPER.registerModule(new JavaTimeModule());
-  }
+  // Jackson 3 supports java.time types out of the box, no additional module needed
+  private static final JsonMapper JSON_MAPPER = new JsonMapper();
 
   /**
    * Filters out all non-serializable headers so they can be used in serializable environment
@@ -123,7 +119,7 @@ public class SIPExchangeHelper extends DefaultExchangeHolder {
     }
 
     try {
-      String bodyAsString = OBJECT_MAPPER.writeValueAsString(message.getBody());
+      String bodyAsString = JSON_MAPPER.writeValueAsString(message.getBody());
       if (bodyAsString != null) {
         return bodyAsString;
       }
