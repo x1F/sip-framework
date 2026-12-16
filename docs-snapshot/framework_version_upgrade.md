@@ -10,11 +10,20 @@ The SIP framework moves to Spring Boot 4.2.0, Apache Camel 4.22.3 and Jackson 3.
 
 | Component          | From                          | To                           |
 |--------------------|-------------------------------|------------------------------|
-| Java               | 17+                           | 17+ (21 or 25 recommended)   |
+| Java               | 17+                           | 21+                          |
 | Spring Boot        | 3.x                           | 4.2.0 (Spring Framework 7.1) |
 | Apache Camel       | 4.18.0                        | 4.22.3                       |
 | Jackson            | 2.x (`com.fasterxml.jackson`) | 3.x (`tools.jackson`)        |
 | Framework JSON API | `ObjectMapper`                | `JsonMapper`                 |
+
+### Java 21
+
+SIP 5 requires Java 21 or higher, both for building and for running adapters.
+
+- Adapters using `sip-starter-parent` inherit `java.version` 21. Remove any `java.version`, `maven.compiler.source`,
+  `maven.compiler.target` or `maven.compiler.release` override below 21 from the adapter `pom.xml`.
+- Switch the JDK of your build pipelines and local environments to Java 21 or higher.
+- Switch container base images to a Java 21 runtime, e.g. `eclipse-temurin:21-jre` in the Jib plugin configuration.
 
 ### Jackson 3 breaking changes
 
