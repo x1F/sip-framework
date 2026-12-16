@@ -6,6 +6,7 @@ on:
     - '.github/workflows/publish-documentation.yml'
     - 'docs/**'
     - 'mkdocs.yml'
+    - 'tools/docs/**'
     - 'CHANGELOG.md'
     - 'LICENSE'
   workflow_dispatch:
@@ -18,12 +19,24 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: 3.x
-      - name: copy root markdown files to docs
+      # PlantUML runs on Java; diagrams use its built-in layout engine, so no Graphviz.
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Build documentation
         run: |
-          cp LICENSE docs/license.md
-          cp CHANGELOG.md docs/changelog.md
-      - run: pip install mkdocs plantuml-markdown pymdown-extensions urllib3 requests
-      - run: mkdocs build
+          if grep -q 'plantuml_cmd' mkdocs.yml; then
+            pip install -r tools/docs/requirements.txt
+            tools/docs/build-docs.sh
+          else
+            # Documentation layout before SIP 5 (diagrams rendered by the PlantUML server, non-strict build).
+            # Remove this branch once SIP 5 has been released.
+            cp LICENSE docs/license.md
+            cp CHANGELOG.md docs/changelog.md
+            pip install mkdocs plantuml-markdown pymdown-extensions urllib3 requests
+            mkdocs build
+          fi
       - uses: actions/checkout@v6
         with:
           # disabling shallow clone, otherwise we cannot pull/push as we need to

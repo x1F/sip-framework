@@ -8,7 +8,7 @@ Before getting started to develop a first adapter with SIP the following require
 
 ### Java Virtual Machine
 
-- Mandatory usage of Java 21 or higher <https://jdk.java.net/21/>
+- Java 21 or higher, for building and for running adapters, for example <https://adoptium.net/temurin/releases/?version=21>
 
 ### Maven
 
@@ -17,7 +17,7 @@ Before getting started to develop a first adapter with SIP the following require
 
 ### IDE
 
-Both Intellij and Eclipse are supported.
+Both IntelliJ IDEA and Eclipse are supported.
 
 - IntelliJ - Download from <https://www.jetbrains.com/idea/download/>
 - Eclipse - Download from <https://www.eclipse.org/downloads/>
@@ -27,10 +27,13 @@ Both Intellij and Eclipse are supported.
 - Lombok with IntelliJ <https://projectlombok.org/setup/intellij>
 - Lombok with Eclipse <https://projectlombok.org/setup/eclipse>
 - Apache Camel with IntelliJ (recommendation) <https://plugins.jetbrains.com/plugin/9371-apache-camel>
+- SIP IntelliJ Plugin (licensed option) - shows the structure of your adapter, flags errors against
+  the SIP concepts and creates new components. See [Why SIP](../overview.md#sip-intellij-plugin);
+  for licensing, contact [sip@x1f.one](mailto:sip@x1f.one)
 
 ## Create a SIP Adapter using SIP Archetype
 
-Guide for creating a new SIP Adapter from archetype can be found [here](https://x1f.github.io/sip-framework/archetype/).
+Guide for creating a new SIP Adapter from archetype can be found [here](./create-an-adapter.md).
 
 
 
