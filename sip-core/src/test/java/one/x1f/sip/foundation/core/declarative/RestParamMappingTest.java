@@ -11,13 +11,13 @@ import org.apache.camel.test.spring.junit5.MockEndpoints;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.resttestclient.TestRestTemplate;
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
-@AutoConfigureTestRestTemplate
+@AutoConfigureRestTestClient
 @CamelSpringBootTest
 @SpringBootTest(
     classes = {RestParamMappingAdapter.class},
@@ -31,7 +31,7 @@ class RestParamMappingTest {
   @EndpointInject("mock:log:message")
   private MockEndpoint mockedLogger;
 
-  @Autowired private TestRestTemplate restTemplate;
+  @Autowired private RestTestClient restTestClient;
 
   @LocalServerPort private int localServerPort;
 
@@ -44,26 +44,30 @@ class RestParamMappingTest {
   void GIVEN_valid_request_WHEN_calling_rest_with_param_mappings_VERIFY_result_object_is_mapped() {
 
     final var response =
-        restTemplate.getForEntity(
-            "/adapter/mapper/42/test?query=query-test",
-            RestParamMappingAdapter.RestMappedData.class);
+        restTestClient
+            .get()
+            .uri("/adapter/mapper/42/test?query=query-test")
+            .exchange()
+            .expectStatus()
+            .is2xxSuccessful()
+            .expectBody(RestParamMappingAdapter.RestMappedData.class)
+            .returnResult()
+            .getResponseBody();
 
     assertThat(response).isNotNull();
-    assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
-    assertThat(response.getBody().getPathParamFirst()).isEqualTo(42);
-    assertThat(response.getBody().getPathParamSecond()).isEqualTo("test");
-    assertThat(response.getBody().getQueryParam()).isEqualTo("query-test");
-    assertThat(response.getBody().getBody()).isBlank();
+    assertThat(response.getPathParamFirst()).isEqualTo(42);
+    assertThat(response.getPathParamSecond()).isEqualTo("test");
+    assertThat(response.getQueryParam()).isEqualTo("query-test");
+    assertThat(response.getBody()).isBlank();
   }
 
   @Test
   void GIVEN_invalid_request_WHEN_calling_rest_with_param_mappings_VERIFY_exception_is_triggered() {
-    final var response =
-        restTemplate.getForEntity(
-            "/adapter/mapper/shouldBeANumber/test?query=query-test",
-            RestParamMappingAdapter.RestMappedData.class);
-
-    assertThat(response).isNotNull();
-    assertThat(response.getStatusCode().is5xxServerError()).isTrue();
+    restTestClient
+        .get()
+        .uri("/adapter/mapper/shouldBeANumber/test?query=query-test")
+        .exchange()
+        .expectStatus()
+        .is5xxServerError();
   }
 }
