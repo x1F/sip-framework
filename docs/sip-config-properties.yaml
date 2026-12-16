@@ -35,18 +35,6 @@ sip:
         showHeaders: true
       log: true
 
-    translation:
-      enabled: true
-      default-encoding: UTF-8
-      fallback-to-system-locale: false
-      fileLocations: classpath:translations/translated-messages
-      lang: en
-      sipFileLocations:
-        - classpath:translations/sip-core-messages
-        - classpath:translations/sip-test-kit-messages
-        - classpath:translations/sip-security-messages
-      use-code-as-default-message: true
-
   security:
     authentication:
       disableCsrf: false
