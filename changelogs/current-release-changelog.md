@@ -1,6 +1,5 @@
-## 4.4.2 - 2026-05-26
+## 4.5.1 - 2026-10-29
 
 ### 🐞 Bugfixes
-- Add missing library when running mkdocs. Fix links to javadocs. [#356](https://github.com/IKOR-GmbH/sip-framework/pull/356) by [Nemikor](https://github.com/Nemikor)
-- Update Spring Boot to 3.5.14, Apache Camel to 4.18.2 and other minor dependency versions. [#354](https://github.com/IKOR-GmbH/sip-framework/pull/354) by [Nemikor](https://github.com/Nemikor)
+- Update Apache Camel to 4.18.5. Pinned transitive dependencies to newer versions to mitigate relevant CVEs. Please read docs/security-notes.md [#368](https://github.com/IKOR-GmbH/sip-framework/pull/368) by [MartinBuchheim](https://github.com/MartinBuchheim)
 
