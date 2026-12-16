@@ -109,7 +109,6 @@ public class SecurityConfig {
   /**
    * @param http Spring provided http security object used for configuring rules
    * @return Spring's SecurityFilterChain
-   * @throws Exception if security isn't properly configured
    */
   @Bean
   public SecurityFilterChain sipDefaultSecurityFilterChain(HttpSecurity http) {
