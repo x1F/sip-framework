@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.testkit.workflow.thenphase.validator.impl;
 
+import static one.x1f.sip.foundation.testkit.util.TestKitHelper.EVAL_PREFIX;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
@@ -10,6 +11,8 @@ import org.apache.camel.Exchange;
 import org.apache.camel.Message;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class CamelHeaderValidatorTest {
 
@@ -64,6 +67,39 @@ class CamelHeaderValidatorTest {
     ValidationResult validationResultSubject = headerValidator.execute(result, expected);
 
     assertThat(validationResultSubject).isEqualTo(validationResult);
+  }
+
+  @ParameterizedTest(name = "Actual header {0} validates as {1}")
+  @CsvSource({"value, true", "other, false"})
+  void When_execute_With_ScriptHeader_Expect_ScriptResult(
+      String actualValue, boolean expectedSuccess) {
+    String script = EVAL_PREFIX + "input === '" + HEADER_VALUE + "'";
+    Message resultMessage = mock(Message.class);
+    Message expectedMessage = mock(Message.class);
+    when(result.getMessage()).thenReturn(resultMessage);
+    when(expected.getMessage()).thenReturn(expectedMessage);
+    when(expectedMessage.getHeaders()).thenReturn(Map.of(HEADER_KEY, script));
+    when(expectedMessage.getHeader(HEADER_KEY, String.class)).thenReturn(script);
+    when(resultMessage.getHeader(HEADER_KEY, String.class)).thenReturn(actualValue);
+
+    ValidationResult validationResultSubject = headerValidator.execute(result, expected);
+
+    assertThat(validationResultSubject.isSuccess()).isEqualTo(expectedSuccess);
+  }
+
+  @Test
+  void When_execute_With_MissingExpectedHeaderValue_Expect_Fail() {
+    Message resultMessage = mock(Message.class);
+    Message expectedMessage = mock(Message.class);
+    when(result.getMessage()).thenReturn(resultMessage);
+    when(expected.getMessage()).thenReturn(expectedMessage);
+    when(expectedMessage.getHeaders()).thenReturn(expectedHeaders);
+    when(expectedMessage.getHeader(HEADER_KEY, String.class)).thenReturn(null);
+
+    ValidationResult validationResultSubject = headerValidator.execute(result, expected);
+
+    assertThat(validationResultSubject)
+        .isEqualTo(new ValidationResult(false, "Header validation unsuccessful"));
   }
 
   @Test

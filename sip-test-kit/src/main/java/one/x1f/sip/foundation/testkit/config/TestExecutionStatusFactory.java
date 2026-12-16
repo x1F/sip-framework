@@ -49,8 +49,8 @@ public class TestExecutionStatusFactory {
         IterableUtils.find(
             testCaseDefinition.getThenExpect(),
             endpoint ->
-                endpoint.getEndpointId().equals(startingEndpoint)
-                    || endpoint.getConnectorId().equals(startingConnector));
+                isSameId(startingEndpoint, endpoint.getEndpointId())
+                    || isSameId(startingConnector, endpoint.getConnectorId()));
     return parseExchangeProperties(endpointProperties, camelContext);
   }
 
@@ -63,8 +63,14 @@ public class TestExecutionStatusFactory {
         : testCaseDefinition.getThenExpect().stream()
             .filter(
                 endpointProperties ->
-                    !endpointProperties.getEndpointId().equals(expectedAdapterResponseId)
-                        && !endpointProperties.getConnectorId().equals(expectedAdapterConnectorId))
+                    !isSameId(expectedAdapterResponseId, endpointProperties.getEndpointId())
+                        && !isSameId(
+                            expectedAdapterConnectorId, endpointProperties.getConnectorId()))
             .toList();
+  }
+
+  // connectorId is only set if declarative structure is used, so a missing id never matches
+  private static boolean isSameId(String expectedId, String actualId) {
+    return expectedId != null && expectedId.equals(actualId);
   }
 }
