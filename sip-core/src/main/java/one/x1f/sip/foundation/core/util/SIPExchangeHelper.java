@@ -2,6 +2,7 @@ package one.x1f.sip.foundation.core.util;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.Serial;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,6 +17,7 @@ import tools.jackson.databind.json.JsonMapper;
 /** Utility class that changes the {@link Exchange} */
 @Slf4j
 public class SIPExchangeHelper extends DefaultExchangeHolder {
+  @Serial private static final long serialVersionUID = 1L;
 
   private static final String SERIALIZABLE_DEFAULT_VALUE = "This is non serializable value";
 

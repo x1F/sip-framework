@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.security.authentication;
 
+import java.io.Serial;
 import java.util.Collection;
 import java.util.Collections;
 import lombok.AllArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.security.core.GrantedAuthority;
 @AllArgsConstructor
 public abstract class SIPAuthenticationToken<T extends SIPAuthenticationToken<T>>
     implements Authentication {
+  @Serial private static final long serialVersionUID = 1L;
 
   private final boolean isAuthenticated;
 

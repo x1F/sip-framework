@@ -6,6 +6,7 @@ import static one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.Rou
 import static one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.impl.DirectRouteInvoker.CONNECTOR_ID_EXCHANGE_PROPERTY;
 import static org.apache.camel.builder.ExchangeBuilder.anExchange;
 
+import java.io.Serial;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import one.x1f.sip.foundation.core.util.SIPExchangeHelper;
@@ -29,6 +30,7 @@ import tools.jackson.databind.json.JsonMapper;
 /** Utility class that changes the {@link Exchange} */
 @Slf4j
 public class TestKitHelper extends SIPExchangeHelper {
+  @Serial private static final long serialVersionUID = 1L;
 
   /**
    * Prefix that marks an expected body or header value as a JavaScript validation script instead of

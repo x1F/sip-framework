@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.security.authentication;
 
+import java.io.Serial;
 import java.util.List;
 import lombok.Getter;
 
@@ -12,8 +13,11 @@ import lombok.Getter;
  */
 public class CompositeAuthenticationToken
     extends SIPAuthenticationToken<CompositeAuthenticationToken> {
+  @Serial private static final long serialVersionUID = 1L;
 
-  @Getter private final List<SIPAuthenticationToken<?>> authTokens;
+  @SuppressWarnings("serial") // the tokens are serializable, the list type is not declared so
+  @Getter
+  private final List<SIPAuthenticationToken<?>> authTokens;
 
   /**
    * Creates a composite authentication token, consisting of other sip auth tokens, and an

@@ -1,10 +1,12 @@
 package one.x1f.sip.foundation.core.util.exception;
 
+import java.io.Serial;
 import lombok.experimental.StandardException;
 
 /** Exception class for exception that are thrown by the framework during initialization phase */
 @StandardException
 public class SIPFrameworkInitializationException extends SIPFrameworkException {
+  @Serial private static final long serialVersionUID = 1L;
 
   /**
    * Static method for creating exception with provided message pattern and message arguments.
