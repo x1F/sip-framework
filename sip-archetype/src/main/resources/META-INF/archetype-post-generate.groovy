@@ -20,7 +20,8 @@ String basePackage = packageName.replace(".", "/")
 String packagePath = projectName + "/src/main/java/" + basePackage
 String packageResourcePath = projectName + "/src/main/resources/"
 
-def projectRoot = new File(".").canonicalFile
+// the paths above are relative to the output directory, which is not always the working directory
+def projectRoot = new File(request.outputDirectory).canonicalFile
 
 def filePaths = [packagePath + "/connectorgroups/" + connectorGroup1 + "/connectors",
                  packagePath + "/connectorgroups/" + connectorGroup1 + "/models",
@@ -90,6 +91,6 @@ else {
 }
 
 if (useSipCloudFramework != "y" && useSipCloudFramework != "Y") {
-    Path configPath = Paths.get(packageResourcePath, "sip-cloud-config.yaml")
+    Path configPath = projectRoot.toPath().resolve(packageResourcePath).resolve("sip-cloud-config.yaml")
     Files.deleteIfExists(configPath)
 }

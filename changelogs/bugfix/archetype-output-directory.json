@@ -1,0 +1,5 @@
+{
+  "author": "MartinBuchheim",
+  "pullrequestId": "XXX",
+  "message": "The archetype removes the demo adapter and the SIP Cloud config also when the adapter is generated into another directory (-DoutputDirectory)."
+}
