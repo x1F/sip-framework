@@ -1,6 +1,7 @@
 package one.x1f.sip.foundation.core.declarative.orchestration.scenario;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import lombok.AccessLevel;
@@ -87,6 +88,13 @@ public class ScenarioOrchestrationHandlers {
         "Could not retrieve list of called consumers from Exchange");
   }
 
+  @SuppressWarnings("unchecked")
+  private static Map<String, ScenarioOrchestrationContext<?>> retrieveContextHistory(
+      final Exchange exchange) {
+    return (Map<String, ScenarioOrchestrationContext<?>>)
+        exchange.getProperty(SCENARIO_ORCHESTRATION_CONTEXT_HISTORY_PROPERTY);
+  }
+
   @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
   static class ContextInitializer {
 
@@ -112,15 +120,14 @@ public class ScenarioOrchestrationHandlers {
               .previousScenarioContext(previousContextId)
               .build();
       exchange.setProperty(ScenarioOrchestrationContext.PROPERTY_NAME, orchestrationContext);
-      if (exchange.getProperty(SCENARIO_ORCHESTRATION_CONTEXT_HISTORY_PROPERTY) == null) {
-        Map<String, ScenarioOrchestrationContext<?>> contextHistory = new HashMap<>();
-        contextHistory.put(integrationScenario.getId(), orchestrationContext);
+      var contextHistory = retrieveContextHistory(exchange);
+      if (contextHistory == null) {
+        // the branches of a parallel split share the exchange properties, so a concurrent map is
+        // necessary
+        contextHistory = new ConcurrentHashMap<>();
         exchange.setProperty(SCENARIO_ORCHESTRATION_CONTEXT_HISTORY_PROPERTY, contextHistory);
-      } else {
-        Map<String, ScenarioOrchestrationContext<?>> contextHistory =
-            exchange.getProperty(SCENARIO_ORCHESTRATION_CONTEXT_HISTORY_PROPERTY, Map.class);
-        contextHistory.put(integrationScenario.getId(), orchestrationContext);
       }
+      contextHistory.put(integrationScenario.getId(), orchestrationContext);
     }
   }
 
@@ -131,12 +138,11 @@ public class ScenarioOrchestrationHandlers {
 
     @Handler
     public <T> void clearOrchestrationContext(final T body, final Exchange exchange) {
-      var providerContext =
+      final ScenarioOrchestrationContext<?> providerContext =
           exchange.getProperty(
               ScenarioOrchestrationContext.PROPERTY_NAME, ScenarioOrchestrationContext.class);
       if (StringUtils.isNotEmpty(providerContext.getPreviousScenarioContext())) {
-        Map<String, ScenarioOrchestrationContext<?>> contextHistory =
-            exchange.getProperty(SCENARIO_ORCHESTRATION_CONTEXT_HISTORY_PROPERTY, Map.class);
+        final var contextHistory = retrieveContextHistory(exchange);
         exchange.setProperty(
             ScenarioOrchestrationContext.PROPERTY_NAME,
             contextHistory.get(providerContext.getPreviousScenarioContext()));

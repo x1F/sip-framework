@@ -50,7 +50,12 @@ public class ScenarioOrchestrationContext<M> {
   @Setter(value = AccessLevel.PACKAGE)
   private Exchange exchange;
 
-  @Getter @Setter private String previousScenarioContext;
+  /**
+   * Id of the integration scenario whose orchestration was active on the exchange when this one
+   * started, or an empty string. Its context is restored when this orchestration ends.
+   */
+  @Getter(AccessLevel.PACKAGE)
+  private final String previousScenarioContext;
 
   /**
    * Returns the request as retrieved from the provider that initiated the integration call with the
