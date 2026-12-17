@@ -373,26 +373,24 @@ The `ADAPTER` part contains:
   creates. Adapters generated with the SIP archetype already contain this goal. Without the file,
   the name is taken from `spring.application.name`, and a `Build info` line explains what is
   missing.
-- **Build commit and build SHA**, if the adapter contains `git.properties`. The recommended way to
-  create it is the `git-commit-id-maven-plugin`. The `spring-boot-starter-parent`, which the
-  `sip-starter-parent` extends, already manages its version and configures it to write
-  `git.properties` into the adapter jar, so adding the plugin to the adapter's `pom.xml` is enough:
+- **Build commit and build SHA**, if the adapter contains `git.properties`. The
+  `git-commit-id-maven-plugin` creates it, and adapters generated with the SIP archetype already
+  contain the plugin. The `sip-starter-parent` configures it to write `git.properties` into the
+  adapter jar, and not to fail builds without a `.git` directory, for example a Docker build. Other
+  adapters only need to add the plugin to their `pom.xml`:
 
     ```xml
     <plugin>
         <groupId>io.github.git-commit-id</groupId>
         <artifactId>git-commit-id-maven-plugin</artifactId>
-        <configuration>
-            <!-- do not fail builds without a .git directory, for example in a Docker build -->
-            <failOnNoGitDirectory>false</failOnNoGitDirectory>
-        </configuration>
     </plugin>
     ```
 
     The plugin reads the commit from the `.git` directory of the checkout, so the pipeline needs no
     special handling. A shallow clone is enough. If the pipeline checks out a commit instead of a
     branch, the plugin takes the branch name from the variables of common CI servers, such as
-    Jenkins, GitLab CI and GitHub Actions. Spring Boot also adds the commit to `/actuator/info`.
+    Jenkins, GitLab CI and GitHub Actions. Without a `.git` directory, the commit is left out. Spring
+    Boot also adds the commit to `/actuator/info`.
 
 - **Other build details**. Every additional property of `build-info.properties` is listed, except
   for unresolved placeholders such as `${env.GIT_COMMIT}`. If the build has no `.git` directory, the

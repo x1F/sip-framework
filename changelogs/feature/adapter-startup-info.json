@@ -1,5 +1,5 @@
 {
   "author": "MartinBuchheim",
   "pullrequestId": "TBD",
-  "message": "Once the adapter has started, it logs one message with the adapter, build and runtime details, the active SIP modules, and the structure of integration scenarios, connectors, connector groups and composite processes, including the order of the connector extensions. It replaces the previous SIP Framework Status lines and can be reduced to a single line with sip.core.startup-info.enabled=false."
+  "message": "Once the adapter has started, it logs one message with the adapter, build and runtime details, the active SIP modules, and the structure of integration scenarios, connectors, connector groups and composite processes, including the order of the connector extensions. It replaces the previous SIP Framework Status lines and can be reduced to a single line with sip.core.startup-info.enabled=false. The sip-starter-parent configures the git-commit-id-maven-plugin, which new adapters from the SIP archetype use to show the build commit."
 }
