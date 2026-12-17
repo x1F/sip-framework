@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import one.x1f.sip.foundation.testkit.workflow.thenphase.result.ValidationResult;
 import org.apache.camel.Exchange;
@@ -44,13 +45,14 @@ class CamelHeaderValidatorTest {
     when(expected.getMessage()).thenReturn(expectedMessage);
     when(resultMessage.getHeader(HEADER_KEY)).thenReturn(HEADER_VALUE);
     when(resultMessage.getHeader(HEADER_KEY, String.class)).thenReturn(HEADER_VALUE);
+    when(expectedMessage.getHeaders()).thenReturn(expectedHeaders);
     when(expectedMessage.getHeader(HEADER_KEY, String.class)).thenReturn(HEADER_VALUE);
     ValidationResult validationResultSuccessful =
-        new ValidationResult(true, "Header validation successful: 0 passed, 0 failed");
+        new ValidationResult(true, "Header 'key' matches");
 
-    ValidationResult validationResultSubject = headerValidator.execute(result, expected);
+    List<ValidationResult> validationResultSubject = headerValidator.execute(result, expected);
 
-    assertThat(validationResultSubject).isEqualTo(validationResultSuccessful);
+    assertThat(validationResultSubject).contains(validationResultSuccessful);
   }
 
   @Test
@@ -62,11 +64,11 @@ class CamelHeaderValidatorTest {
     when(resultMessage.getHeader(HEADER_KEY, String.class)).thenReturn("none");
     when(expectedMessage.getHeaders()).thenReturn(expectedHeaders);
     ValidationResult validationResult =
-        new ValidationResult(false, "Header validation unsuccessful: 0 passed, 1 failed");
+        new ValidationResult(false, "Header 'key' has no expected value");
 
-    ValidationResult validationResultSubject = headerValidator.execute(result, expected);
+    List<ValidationResult> validationResultSubject = headerValidator.execute(result, expected);
 
-    assertThat(validationResultSubject).isEqualTo(validationResult);
+    assertThat(validationResultSubject).contains(validationResult);
   }
 
   @ParameterizedTest(name = "Actual header {0} validates as {1}")
@@ -82,9 +84,9 @@ class CamelHeaderValidatorTest {
     when(expectedMessage.getHeader(HEADER_KEY, String.class)).thenReturn(script);
     when(resultMessage.getHeader(HEADER_KEY, String.class)).thenReturn(actualValue);
 
-    ValidationResult validationResultSubject = headerValidator.execute(result, expected);
+    List<ValidationResult> validationResultSubject = headerValidator.execute(result, expected);
 
-    assertThat(validationResultSubject.isSuccess()).isEqualTo(expectedSuccess);
+    assertThat(validationResultSubject.get(0).isSuccess()).isEqualTo(expectedSuccess);
   }
 
   @Test
@@ -96,11 +98,10 @@ class CamelHeaderValidatorTest {
     when(expectedMessage.getHeaders()).thenReturn(expectedHeaders);
     when(expectedMessage.getHeader(HEADER_KEY, String.class)).thenReturn(null);
 
-    ValidationResult validationResultSubject = headerValidator.execute(result, expected);
+    List<ValidationResult> validationResultSubject = headerValidator.execute(result, expected);
 
     assertThat(validationResultSubject)
-        .isEqualTo(
-            new ValidationResult(false, "Header validation unsuccessful: 0 passed, 1 failed"));
+        .contains(new ValidationResult(false, "Header 'key' has no expected value"));
   }
 
   @Test

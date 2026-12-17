@@ -2,7 +2,6 @@ package one.x1f.sip.foundation.testkit.workflow.thenphase.validator.impl;
 
 import static org.apache.commons.lang3.StringUtils.EMPTY;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
 import java.io.IOException;
@@ -102,9 +101,9 @@ class CamelBodyValidatorTest {
       when(actual.getMessage().getBody()).thenReturn("some content");
       when(expected.getMessage().getBody()).thenReturn("some content");
 
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertEquals(VALIDATION_RESULT_SUCCESSFUL, validationResult);
+      assertThat(validationResult).contains(VALIDATION_RESULT_SUCCESSFUL);
     }
 
     @ParameterizedTest
@@ -113,9 +112,9 @@ class CamelBodyValidatorTest {
       when(actual.getMessage().getBody()).thenReturn(parseNull(actualValue));
       when(expected.getMessage().getBody()).thenReturn(EMPTY);
 
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult).isEqualTo(VALIDATION_RESULT_SUCCESSFUL);
+      assertThat(validationResult).contains(VALIDATION_RESULT_SUCCESSFUL);
     }
 
     @ParameterizedTest
@@ -129,9 +128,9 @@ class CamelBodyValidatorTest {
       String xmlExampleWithChangedNamespacePrefixes = readFile("test data/xml/" + fileName);
       when(expected.getMessage().getBody()).thenReturn(xmlExampleWithChangedNamespacePrefixes);
 
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult).isEqualTo(VALIDATION_RESULT_SUCCESSFUL);
+      assertThat(validationResult).contains(VALIDATION_RESULT_SUCCESSFUL);
     }
 
     @Test
@@ -140,9 +139,9 @@ class CamelBodyValidatorTest {
       when(actual.getMessage().getBody()).thenReturn(xmlExample);
       when(expected.getMessage().getBody()).thenReturn(xmlExample.replace("<h:td>", " <h:td> "));
 
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult).isEqualTo(VALIDATION_RESULT_SUCCESSFUL);
+      assertThat(validationResult).contains(VALIDATION_RESULT_SUCCESSFUL);
     }
 
     @Test
@@ -150,9 +149,9 @@ class CamelBodyValidatorTest {
       String jsonExample = NAME_JOHN_AGE_30_CAR_NULL_EXAMPLE;
       when(actual.getMessage().getBody()).thenReturn(jsonExample);
       when(expected.getMessage().getBody()).thenReturn(jsonExample.replace(",", "  ,  "));
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult).isEqualTo(VALIDATION_RESULT_SUCCESSFUL);
+      assertThat(validationResult).contains(VALIDATION_RESULT_SUCCESSFUL);
     }
 
     @Test
@@ -160,9 +159,9 @@ class CamelBodyValidatorTest {
       String jsonExampleReordered = "{\"car\":null,\"age\":30, \"name\":\"John\"}";
       when(actual.getMessage().getBody()).thenReturn(NAME_JOHN_AGE_30_CAR_NULL_EXAMPLE);
       when(expected.getMessage().getBody()).thenReturn(jsonExampleReordered);
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult).isEqualTo(VALIDATION_RESULT_SUCCESSFUL);
+      assertThat(validationResult).contains(VALIDATION_RESULT_SUCCESSFUL);
     }
   }
 
@@ -173,9 +172,9 @@ class CamelBodyValidatorTest {
       when(actual.getMessage().getBody()).thenReturn("some content");
       when(expected.getMessage().getBody()).thenReturn("some other content");
 
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult).isEqualTo(VALIDATION_RESULT_UNSUCCESSFUL);
+      assertThat(validationResult).contains(VALIDATION_RESULT_UNSUCCESSFUL);
     }
 
     @Test
@@ -183,9 +182,9 @@ class CamelBodyValidatorTest {
       when(actual.getMessage().getBody()).thenReturn(null);
       when(expected.getMessage().getBody()).thenReturn("test");
 
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult).isEqualTo(VALIDATION_RESULT_UNSUCCESSFUL);
+      assertThat(validationResult).contains(VALIDATION_RESULT_UNSUCCESSFUL);
     }
 
     @Test
@@ -195,10 +194,10 @@ class CamelBodyValidatorTest {
       when(actual.getMessage().getBody()).thenReturn(xmlExample);
       when(expected.getMessage().getBody()).thenReturn(xmlExample.replace(":table>", ":mable>"));
 
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult.isSuccess()).isFalse();
-      AssertionsForClassTypes.assertThat(validationResult.getMessage())
+      assertThat(validationResult.get(0).isSuccess()).isFalse();
+      AssertionsForClassTypes.assertThat(validationResult.get(0).getMessage())
           .isNotBlank()
           .contains("mable");
     }
@@ -210,10 +209,10 @@ class CamelBodyValidatorTest {
       when(actual.getMessage().getBody()).thenReturn(jsonExample);
       when(expected.getMessage().getBody()).thenReturn(jsonExample.replace("car", "CAR"));
 
-      ValidationResult validationResult = bodyValidatorSubject.execute(actual, expected);
+      var validationResult = bodyValidatorSubject.execute(actual, expected);
 
-      assertThat(validationResult.isSuccess()).isFalse();
-      assertThat(validationResult.getMessage())
+      assertThat(validationResult.get(0).isSuccess()).isFalse();
+      assertThat(validationResult.get(0).getMessage())
           .contains("not equal: only on left={CAR=null}: only on right={car=null}");
     }
   }
