@@ -17,8 +17,8 @@ import org.apache.camel.component.kafka.KafkaEndpoint;
 import org.apache.camel.impl.engine.DefaultRouteController;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.core.env.Environment;
+import org.springframework.web.client.RestClient;
 
 class CamelContextLifecycleHandlerTest {
 
@@ -42,7 +42,7 @@ class CamelContextLifecycleHandlerTest {
         new RestRouteInvoker(
             camelContext,
             mock(Environment.class),
-            mock(RestTemplateBuilder.class),
+            mock(RestClient.Builder.class),
             new AdapterConfigurationProperties());
     FileRouteInvoker fileRouteInvoker = new FileRouteInvoker(camelContext);
     FtpRouteInvoker ftpRouteInvoker = new FtpRouteInvoker(camelContext);

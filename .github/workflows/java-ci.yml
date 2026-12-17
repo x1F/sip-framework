@@ -220,11 +220,20 @@ jobs:
           mvn ${MAVEN_ARGS} versions:set -pl ${STARTER_POM} -DnewVersion=${RELEASE_VERSION} -DgenerateBackupPoms=false -DprocessDependencies=false
           cd changelogs && ./update-changelog.sh ${RELEASE_VERSION}
           cd ..
-          sed -i "/.*JAVADOC_RELEASES.*/a \ \ \ \ - JavaDoc ${RELEASE_VERSION}: './javadoc/${RELEASE_VERSION}/index.html'" mkdocs.yml
           git add .
-          git mv -fk docs-snapshot/*.yaml docs
-          git mv -fk docs-snapshot/*.md docs
-          git mv -fk docs-snapshot/img/* docs/img
+          # A docs-snapshot/ with its own mkdocs-snapshot.yml is a complete documentation tree that replaces docs/;
+          # otherwise docs-snapshot/ only holds changed pages, which are copied over docs/ keeping their subdirectory
+          if [ -f mkdocs-snapshot.yml ]; then
+            git rm -r -q docs && rm -rf docs
+            git mv docs-snapshot docs
+            git mv -f mkdocs-snapshot.yml mkdocs.yml
+            sed -i "s/^docs_dir: .*/docs_dir: 'docs'/" mkdocs.yml
+          elif [ -d docs-snapshot ]; then
+            cp -R docs-snapshot/. docs/
+            git rm -r -q -f docs-snapshot
+          fi
+          sed -i "/.*JAVADOC_RELEASES.*/a \ \ \ \ - JavaDoc ${RELEASE_VERSION}: 'https://x1f.github.io/sip-framework/javadoc/${RELEASE_VERSION}/index.html'" mkdocs.yml
+          git add .
           git commit -m "Updated sip-framework version to ${RELEASE_VERSION}"
           git tag -a releases/${RELEASE_VERSION} -m "Released new sip-framework version ${RELEASE_VERSION}"
           echo "::set-output name=version::${RELEASE_VERSION}"

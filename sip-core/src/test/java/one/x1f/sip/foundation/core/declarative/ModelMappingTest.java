@@ -12,14 +12,14 @@ import org.apache.camel.test.spring.junit5.MockEndpoints;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
+@AutoConfigureRestTestClient
 @CamelSpringBootTest
 @SpringBootTest(
     classes = {MappingAdapter.class},
@@ -33,7 +33,7 @@ class ModelMappingTest {
   @EndpointInject("mock:log:message")
   private MockEndpoint mockedLogger;
 
-  @Autowired private TestRestTemplate restTemplate;
+  @Autowired private RestTestClient restTestClient;
 
   @LocalServerPort private int localServerPort;
 
@@ -49,13 +49,18 @@ class ModelMappingTest {
     mockedLogger.expectedBodiesReceivedInAnyOrder("{\"id\":111,\"resourceTypeName\":\"USER\"}");
 
     // act
-    HttpHeaders headers = new HttpHeaders();
-    headers.setContentType(MediaType.APPLICATION_JSON);
     FrontEndTypes.UserResponse response =
-        restTemplate.postForObject(
-            "/adapter/user",
-            new HttpEntity<>(FrontEndTypes.UserRequest.builder().userId(111).build(), headers),
-            FrontEndTypes.UserResponse.class);
+        restTestClient
+            .post()
+            .uri("/adapter/user")
+            .contentType(MediaType.APPLICATION_JSON)
+            .body(FrontEndTypes.UserRequest.builder().userId(111).build())
+            .exchange()
+            .expectStatus()
+            .is2xxSuccessful()
+            .expectBody(FrontEndTypes.UserResponse.class)
+            .returnResult()
+            .getResponseBody();
 
     // assert
     assertThat(response.getUserId()).isEqualTo(111);

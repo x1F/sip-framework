@@ -6,7 +6,7 @@
 
     <groupId>one.x1f.sip.foundation</groupId>
     <artifactId>sip-framework</artifactId>
-    <version>4.4.1-SNAPSHOT</version>
+    <version>4.5.2-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>SIP Framework</name>
     <url>https://github.com/IKOR-GmbH/sip-framework</url>
@@ -45,26 +45,26 @@
     </issueManagement>
 
     <properties>
-        <java.version>17</java.version>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <java.version>21</java.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
 
         <!-- sip framework version, decoupled from actual version to make dependency resolution work properly in projects
              where sip-framework is the dependency. This version should always be the same as the version of sip-framework itself -->
-        <sip-framework.version>4.4.1-SNAPSHOT</sip-framework.version>
+        <sip-framework.version>4.5.2-SNAPSHOT</sip-framework.version>
 
         <!-- properly set encoding, this is especially necessary for resource filtering -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <!-- manage all versions via properties, so that they can be overridden in a project if necessary -->
-        <spring.boot.version>3.5.12</spring.boot.version>
-        <camel.version>4.18.0</camel.version>
-        <jackson-jsr310.version>2.21.2</jackson-jsr310.version>
-        <springdoc-openapi-starter-common.version>2.8.16</springdoc-openapi-starter-common.version>
-        <springdoc-openapi-starter-webmvc-ui.version>2.8.16</springdoc-openapi-starter-webmvc-ui.version>
-        <swagger-annotation.version>2.2.45</swagger-annotation.version>
-        <lombok.version>1.18.44</lombok.version>
+        <spring.boot.version>4.2.0</spring.boot.version>
+        <camel.version>4.22.3</camel.version>
+        <jackson-jsr310.version>2.21.8</jackson-jsr310.version> <!-- Maintain with jackson-2-bom.version of Spring Boot -->
+        <springdoc-openapi-starter-common.version>3.0.3</springdoc-openapi-starter-common.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.0.3</springdoc-openapi-starter-webmvc-ui.version>
+        <swagger-annotation.version>2.2.54</swagger-annotation.version>
+        <lombok.version>1.18.48</lombok.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <commons-text.version>1.15.0</commons-text.version>
         <commons-collections4.version>4.5.0</commons-collections4.version>
@@ -75,33 +75,37 @@
         <mockito-inline.version>5.2.0</mockito-inline.version>
         <snakeyaml.version>2.6</snakeyaml.version>
         <expressly.version>6.0.0</expressly.version> <!-- Maintain with camel-bean-validator -->
-        <guava.version>32.1.3-jre</guava.version> <!-- Maintain with protobuf-->
+        <guava.version>33.7.2-jre</guava.version> <!-- Maintain with protobuf; 33.7.2 fixes CVE-2026-102554 -->
         <error_prone_annotations.version>2.48.0</error_prone_annotations.version>
         <j2objc-annotations.version>2.8</j2objc-annotations.version>
-        <java-parser.version>3.28.0</java-parser.version>
+        <java-parser.version>3.28.2</java-parser.version>
         <checher-qual.version>3.54.0</checher-qual.version> <!-- Maintain with java-parser -->
+
+        <!-- temporary pins for vulnerable transitive dependencies, see TEMPORARY MODIFICATIONS SECTION in dependencyManagement -->
+        <snappy-java.version>1.1.10.12</snappy-java.version>
+        <lz4-java.version>1.11.4</lz4-java.version>
 
         <woodstox-core.version>7.1.1</woodstox-core.version>
         <xmlsec.version>4.0.4</xmlsec.version>
 
         <!-- maven dependencies -->
-        <maven-core.version>3.9.9</maven-core.version>
-        <maven-project-dependecies.version>3.9.9</maven-project-dependecies.version>
+        <maven-core.version>3.9.16</maven-core.version>
+        <maven-project-dependecies.version>3.9.16</maven-project-dependecies.version>
         <maven-plugin-annotations.version>3.15.2</maven-plugin-annotations.version>
         <qdox.version>2.2.0</qdox.version>
 
         <!-- plugin versions -->
-        <maven-enforcer-plugin.version>3.6.2</maven-enforcer-plugin.version>
+        <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
         <maven-enforcer-plugin-extra-rules.version>1.12.0</maven-enforcer-plugin-extra-rules.version>
         <sonar-maven-plugin.version>3.11.0.3922</sonar-maven-plugin.version>
         <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
         <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
-        <maven-surefire-plugin.version>3.5.5</maven-surefire-plugin.version>
-        <jacoco-maven-plugin.version>0.8.14</jacoco-maven-plugin.version>
+        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+        <jacoco-maven-plugin.version>0.8.15</jacoco-maven-plugin.version>
         <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
-        <spotless-maven-plugin.version>2.46.1</spotless-maven-plugin.version>
+        <spotless-maven-plugin.version>3.8.0</spotless-maven-plugin.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
-        <sonatype-central-publishing-plugin.version>0.10.0</sonatype-central-publishing-plugin.version>
+        <sonatype-central-publishing-plugin.version>0.12.0</sonatype-central-publishing-plugin.version> <!-- Maintain with sip-starter-parent; needed for Maven 3.10 -->
         <license-maven-plugin.version>2.7.1</license-maven-plugin.version>
 
         <!-- sonar settings -->
@@ -146,38 +150,47 @@
 
     <dependencyManagement>
         <dependencies>
-
             <!-- ========== BEGIN TEMPORARY MODIFICATIONS SECTION ========== -->
 
-            <!-- Temporary pins for CVEs-->
+            <!-- The transitive dependencies below are raised to releases fixing known high/critical vulnerabilities. Check the
+                 CVEs again before removing a pin. -->
+
+            <!-- kafka clients 4.4.0 (managed by Spring Boot 4.2.0), snappy 1.1.10.7: CVE-2026-93451, CVE-2026-108106
+                 (fixed in 1.1.10.9), lz4 1.11.2: CVE-2026-106451 (fixed in 1.11.4) -->
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-core</artifactId>
-                <version>2.21.2</version>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>${snappy-java.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.scala-lang</groupId>
-                <artifactId>scala-library</artifactId>
-                <version>2.13.9</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.zookeeper</groupId>
-                <artifactId>zookeeper</artifactId>
-                <version>3.9.5</version>
+                <groupId>at.yawk.lz4</groupId>
+                <artifactId>lz4-java</artifactId>
+                <version>${lz4-java.version}</version>
             </dependency>
 
-            <!-- override SNAPSHOT in camel-spring-boot-bom:4.18.0 dependencyManagement -->
-            <!-- camel-spring-bom erroneously points to SNAPSHOT, which sonatype central prohibits -->
+            <!-- tomcat, Spring Boot 4.2.0 manages 11.0.27. -->
             <dependency>
-                <groupId>org.apache.camel</groupId>
-                <artifactId>camel-test</artifactId>
-                <version>${camel.version}</version>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-core</artifactId>
+                <version>11.0.29</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-el</artifactId>
+                <version>11.0.29</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat.embed</groupId>
+                <artifactId>tomcat-embed-websocket</artifactId>
+                <version>11.0.29</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.tomcat</groupId>
+                <artifactId>tomcat-annotations-api</artifactId>
+                <version>11.0.29</version>
             </dependency>
 
             <!-- ========== END OF TEMPORARY MODIFICATIONS SECTION ========== -->
-
-
-
             <!-- spring dependencies -->
             <!-- Camel BOM -->
             <dependency>
@@ -437,8 +450,7 @@
                              and the hand-written javadoc would be redundant (e.g. getters/setters or most constructors) but on the
                              other hand by the use of lombok and mapstruct, we don't have javadoc everywhere, so we need to allow
                              missing javadoc by default -->
-                        <outputDirectory>${project.build.directory}/site/apidocs</outputDirectory>
-                        <reportOutputDirectory>${project.build.directory}/site/apidocs</reportOutputDirectory>
+                        <outputDirectory>${project.build.directory}/site</outputDirectory>
                         <doclint>all,-missing</doclint>
                         <show>package</show>
                         <failOnWarnings>true</failOnWarnings>
@@ -592,7 +604,7 @@
                             <configuration>
                                 <rules>
                                     <enforceBytecodeVersion>
-                                        <maxJdkVersion>17</maxJdkVersion>
+                                        <maxJdkVersion>21</maxJdkVersion>
                                         <excludes>
                                             <exclude>org.apache.tomcat.embed:tomcat-embed-core</exclude>  <!-- fails for v 10.1.25 included with Spring Boot 3.2.7 -->
                                         </excludes>

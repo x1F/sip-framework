@@ -18,4 +18,14 @@ public class SIPTraceConfig {
 
   /** Enable SIP tracing and trace history */
   private boolean enabled;
+
+  private SIPTraceConfigLogging logging;
+
+  @Getter
+  @Setter
+  public static class SIPTraceConfigLogging {
+    private boolean basic;
+    private boolean connector;
+    private boolean connectorExtension;
+  }
 }

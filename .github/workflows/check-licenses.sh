@@ -39,6 +39,7 @@ while read line; do
       [[ $line == *"(The BSD License)"* ]] ||
       [[ $line == *"(EDL 1.0)"* ]] ||
       [[ $line == *"(EPL 2.0)"* ]] ||
+      [[ $line == *"(EPL-2.0)"* ]] ||
       [[ $line == *"(Eclipse Public License v. 2.0)"* ]] ||
       [[ $line == *"(Eclipse Public License 2.0)"* ]] ||
       [[ $line == *"(CDDL/GPLv2+CE)"* ]] ||
@@ -54,6 +55,7 @@ while read line; do
       [[ $line == *"(Mozilla Public License, Version 2.0)"* ]] ||
       [[ $line == *"(Unicode/ICU License)"* ]] ||
       [[ $line == *"(Unicode-3.0)"* ]] ||
+      [[ $line == *"(Universal Permissive License, Version 1.0)"* ]] ||
       [[ $line == *"(Public Domain)"* ]] ||
       [[ $line == *"(Public Domain, per Creative Commons CC0)"* ]]; then
     continue
