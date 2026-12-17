@@ -9,3 +9,4 @@ one.x1f.sip.foundation.core.openapi.OpenApiResolverAutoConfig
 one.x1f.sip.foundation.core.scope.ConversationAutoConfig
 one.x1f.sip.foundation.core.configuration.CamelContextConfiguration
 one.x1f.sip.foundation.core.declarative.DeclarativeStructureAutoConfig
+one.x1f.sip.foundation.core.startup.StartupInfoAutoConfig

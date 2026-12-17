@@ -74,6 +74,15 @@ and [SIP Details in actuator info endpoint](../operations/core-features.md#sip-d
 | `sip.core.actuator.extensions.health.enabled` | boolean | `true` | Registers the SIP health indicators for external endpoints (HTTP(S), JMS, FTP, SFTP and FTPS). Requires the Actuator health endpoint to be available. |
 | `sip.core.actuator.extensions.info.enabled` | boolean | `true` | Adds the adapter name, adapter version, SIP Framework version and the adapter's Markdown files to `/actuator/info`. Requires the Actuator info endpoint to be available. |
 
+### Startup info
+
+The adapter info logged once the adapter has started, described in
+[Adapter startup info](../operations/core-features.md#adapter-startup-info).
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `sip.core.startup-info.enabled` | boolean | `true` | Logs the adapter, build and runtime details, the active SIP modules and the structure of connector groups, integration scenarios, composite processes and connectors once the adapter has started. If `false`, only the line `SIP Framework - Adapter <name> <version> started and ready` is logged. |
+
 ### Health checks and metrics
 
 The scheduled health check of external endpoints and its gauge, described in

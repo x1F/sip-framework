@@ -205,16 +205,25 @@ traces, and the Test Kit uses them as `endpointId`:
 | `<connectorId>-extension-request-<extensionName>` | One route per request extension; the name of a method-based extension is the method name |
 | `sip-scenario_<scenarioId>...` | Orchestration routes of an integration scenario |
 
-When the adapter has started, it logs the parts the framework found. A part missing from this list
-was not picked up as a bean:
+When the adapter has started, it logs the parts the framework found and how they are connected. A
+part missing from this tree was not picked up as a bean:
 
 ```text
-SIP Framework Status:
-Connectors (2): archive-greeting-out, say-hello-in
-Integration Scenarios (1): say-hello
-Composite Processes (0):
-Connector Groups (2): archive, frontend
-SIP Framework - Adapter started and ready
+SIP Framework - Adapter hello-adapter 1.0.0-SNAPSHOT started and ready
+...
+ STRUCTURE
+  2 connector groups, 1 integration scenario, 0 composite processes, 2 connectors (1 inbound, 1 outbound)
+
+  Integration scenarios
+  └─ say-hello  (request HelloRequest, response String)
+     ├─ provided by
+     │  └─ inbound connector say-hello-in  [group frontend]
+     │     └─ endpoint  post:/hello
+     └─ consumed by
+        └─ outbound connector archive-greeting-out  [group archive]
+           ├─ endpoint  file://target/greetings
+           └─ request   toGreeting
+...
 ```
 
 Full description: [Framework internals](../guides/internals.md#how-routes-are-assembled).
@@ -999,8 +1008,8 @@ Full description: [SIP Test Kit](../guides/testing.md).
 9. Add the endpoint keys to `src/main/resources/application.yaml` and to
    `src/test/resources/application.yaml`.
 10. Write Test Kit test cases for every scenario and run `mvn test`.
-11. Start the adapter with `mvn spring-boot:run` and check the `SIP Framework Status` log lines
-    for every part.
+11. Start the adapter with `mvn spring-boot:run` and check the `STRUCTURE` part of the startup
+    info for every part.
 
 The tutorial [Your first adapter](../getting-started/first-adapter.md) walks through these steps for
 an adapter with one scenario and two connectors, with complete files.

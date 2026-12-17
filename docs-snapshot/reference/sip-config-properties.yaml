@@ -23,6 +23,9 @@ sip:
       gauge:
         name: sip.core.metrics.health
 
+    startup-info:
+      enabled: true
+
     tracing:
       enabled: false
       exchange-formatter:

@@ -266,16 +266,44 @@ Start the adapter from the `hello-adapter` directory:
 mvn spring-boot:run
 ```
 
-When the adapter has started, the log lists the parts you have defined:
+When the adapter has started, it logs its details and the parts you have defined, and how they
+are connected:
 
 ```text
-SIP Framework Status:
-Connectors (2): archive-greeting-out, say-hello-in
-Integration Scenarios (1): say-hello
-Composite Processes (0):
-Connector Groups (2): archive, frontend
-SIP Framework - Adapter started and ready
+SIP Framework - Adapter hello-adapter 1.0.0-SNAPSHOT started and ready
+════════════════════════════════════════════════════════════════════════════════════════════════════
+ ADAPTER
+  Name             hello-adapter
+  Version          1.0.0-SNAPSHOT
+  SIP Framework    5.0.0
+  Build time       2026-12-17T08:15:30.123Z
+  Runtime          Java 21.0.5+11-LTS (Eclipse Adoptium), Spring Boot 4.2.0, Apache Camel 4.22.3
+  Active profiles  default (no active profile)
+  SIP modules      sip-core (on the classpath, but not active: sip-test-kit)
+  SIP features     adapter-routes v2, health v1, info v1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+ STRUCTURE
+  2 connector groups, 1 integration scenario, 0 composite processes, 2 connectors (1 inbound, 1 outbound)
+
+  Integration scenarios
+  └─ say-hello  (request HelloRequest, response String)
+     ├─ provided by
+     │  └─ inbound connector say-hello-in  [group frontend]
+     │     └─ endpoint  post:/hello
+     └─ consumed by
+        └─ outbound connector archive-greeting-out  [group archive]
+           ├─ endpoint  file://target/greetings
+           └─ request   toGreeting
+
+  Connector groups
+  ├─ archive
+  │  └─ outbound archive-greeting-out ← say-hello
+  └─ frontend
+     └─ inbound  say-hello-in → say-hello
+════════════════════════════════════════════════════════════════════════════════════════════════════
 ```
+
+The output is described in [Adapter startup info](../operations/core-features.md#adapter-startup-info).
 
 Leave the adapter running for the next step.
 
