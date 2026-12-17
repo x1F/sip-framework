@@ -5,8 +5,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import one.x1f.sip.foundation.testkit.workflow.thenphase.result.ValidationResult;
 import org.apache.camel.Exchange;
@@ -109,7 +109,10 @@ class CamelHeaderValidatorTest {
     var validationResultSubject = headerValidator.execute(result, expected);
 
     assertThat(validationResultSubject)
-        .contains(new ValidationResult(false, "Header 'scriptKey' has no expected value"));
+        .contains(
+            new ValidationResult(false, "Header 'key': 'not matching' does not match 'value'"))
+        .contains(
+            new ValidationResult(true, "Header 'scriptKey': Validation script returned true"));
   }
 
   @Test

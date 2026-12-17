@@ -257,11 +257,7 @@ class TestKitHelperTest {
     ValidationResult result = evaluateValidationScript("'message: ' + input", "value");
 
     // assert
-    assertThat(result)
-        .isEqualTo(
-            new ValidationResult(
-                false,
-                "Validation script must return true or false, but returned: message: value"));
+    assertThat(result).isEqualTo(new ValidationResult(true, "message: value"));
   }
 
   @ParameterizedTest(name = "Script {0} fails the check")
@@ -273,8 +269,7 @@ class TestKitHelperTest {
 
     // assert
     assertThat(result.isSuccess()).isFalse();
-    assertThat(result.getMessage())
-        .startsWith("Validation script must return a boolean or a string");
+    assertThat(result.getMessage()).startsWith("Validation script must return string or boolean");
   }
 
   @Test

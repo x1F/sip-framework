@@ -215,12 +215,12 @@ public class TestKitHelper extends SIPExchangeHelper {
             .build()) {
       context.getBindings("js").putMember("input", input);
       Value value = context.eval("js", jsScript);
-      if (!value.isBoolean()) {
-        return new ValidationResult(
-            false, "Validation script must return true or false, but returned: " + value);
-      }
       if (value.isString()) {
         return new ValidationResult(true, value.asString());
+      }
+      if (!value.isBoolean()) {
+        return new ValidationResult(
+            false, "Validation script must return string or boolean, but returned: " + value);
       }
       boolean passed = value.asBoolean();
       return new ValidationResult(
