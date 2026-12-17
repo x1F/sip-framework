@@ -4,6 +4,7 @@ sip.core:
     exchange-formatter:
       show-headers: true
       show-exchange-id: true
+      show-body: false
     log: true
     logging:
       basic: true

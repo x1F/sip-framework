@@ -130,6 +130,13 @@ the framework's translation bundles are gone.
 
 See [Logging](core-features.md#logging) for what the encoder does in SIP 5.
 
+### Trace output leaves out the message body
+
+`sip-core` now sets `sip.core.tracing.exchange-formatter.show-body` to `false`, because message bodies can contain
+personal data and can be large. Before, Camel's trace log lines included the body by default. Set the key to `true` in
+the configurations where the trace output should show the body again. The connector and connector processor log lines
+of the SIP tracers follow the same key.
+
 ### Security matcher patterns include `/adapter`
 
 With Spring Security 7, `sip-security` matches `sip.security.authentication.matcher-patterns` as Spring

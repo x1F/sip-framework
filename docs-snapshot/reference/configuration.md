@@ -52,9 +52,10 @@ when tracing is enabled.
 | `sip.core.tracing.logging.basic` | boolean | `true` | Bound by `SIPTraceConfig`, but no part of the framework reads it in this release. Setting it has no effect. |
 | `sip.core.tracing.logging.connector` | boolean | `false` | Logs one line when a message enters and when it leaves a connector, with the integration scenario id and connector id. |
 | `sip.core.tracing.logging.connector-extension` | boolean | `false` | Logs one line when a message enters and when it leaves a connector processor, with the integration scenario id, connector id, extension name and the method's annotations. |
+| `sip.core.tracing.exchange-formatter.show-body` | boolean | `false` | Includes the message body in trace output. Bodies can contain personal data and can be large, so turn this on only where the logs may hold them. |
 | `sip.core.tracing.exchange-formatter.show-headers` | boolean | `true` | Includes the message headers in trace output. |
 | `sip.core.tracing.exchange-formatter.show-exchange-id` | boolean | `true` | Includes the exchange id in trace output. |
-| `sip.core.tracing.exchange-formatter.{property}` | — | Camel's default | Sets any other property of Camel's [`DefaultExchangeFormatter`](https://www.javadoc.io/doc/org.apache.camel/camel-support/latest/org/apache/camel/support/processor/DefaultExchangeFormatter.html), for example `multiline`, `show-body` or `max-chars`. Write the property names of that class in kebab-case. |
+| `sip.core.tracing.exchange-formatter.{property}` | — | Camel's default | Sets any other property of Camel's [`DefaultExchangeFormatter`](https://www.javadoc.io/doc/org.apache.camel/camel-support/latest/org/apache/camel/support/processor/DefaultExchangeFormatter.html), for example `multiline`, `show-properties` or `max-chars`. Write the property names of that class in kebab-case. |
 
 The connector and connector processor log lines also include the exchange id, body and headers when
 `show-exchange-id`, `show-body` and `show-headers` are `true`.

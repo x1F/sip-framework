@@ -18,8 +18,8 @@
       "name": "sip.core.tracing.exchange-formatter.show-body",
       "type": "java.lang.Boolean",
       "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
-      "description": "Includes the message body in trace output.",
-      "defaultValue": true
+      "description": "Includes the message body in trace output. SIP sets it to false, because bodies can contain personal data and can be large.",
+      "defaultValue": false
     },
     {
       "name": "sip.core.tracing.exchange-formatter.show-body-type",
