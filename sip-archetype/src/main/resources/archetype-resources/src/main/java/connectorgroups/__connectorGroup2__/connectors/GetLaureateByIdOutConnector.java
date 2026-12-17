@@ -10,7 +10,7 @@ import one.x1f.sip.foundation.core.declarative.orchestration.connector.Connector
 import one.x1f.sip.foundation.core.declarative.orchestration.connector.ConnectorOrchestrator;
 import org.apache.camel.builder.EndpointProducerBuilder;
 import org.apache.camel.builder.endpoint.StaticEndpointBuilders;
-import org.apache.camel.component.jackson.JacksonDataFormat;
+import org.apache.camel.component.jackson3.JacksonDataFormat;
 import org.apache.camel.model.RouteDefinition;
 
 import java.util.Optional;

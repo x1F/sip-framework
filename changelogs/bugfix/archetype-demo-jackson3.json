@@ -1,0 +1,5 @@
+{
+  "author": "MartinBuchheim",
+  "pullrequestId": "XXX",
+  "message": "The demo adapter of the archetype (createDemoAdapter=y) compiles again: it imports JacksonDataFormat from camel-jackson3."
+}
