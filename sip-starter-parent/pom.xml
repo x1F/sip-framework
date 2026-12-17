@@ -62,7 +62,6 @@
         <mapstruct.version>1.6.3</mapstruct.version>                          <!-- keep in sync with mapstruct version in framework pom -->
         <lombok.version>1.18.48</lombok.version>                                    <!-- keep in sync with lombok version in framework pom -->
         <cxf.version>4.2.3</cxf.version>                                            <!-- keep in sync with cxf version used by camel in framework -->
-        <snakeyaml.version>2.4</snakeyaml.version>                                  <!-- keep in sync with snakeyaml version in framework pom -->
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>                  <!-- keep in sync with framework, for maven central deployment -->
         <sonatype-central-publishing-plugin.version>0.12.0</sonatype-central-publishing-plugin.version>  <!-- keep in sync with framework, for maven central deployment -->
@@ -134,7 +133,6 @@
         <dependency>
             <groupId>org.yaml</groupId>
             <artifactId>snakeyaml</artifactId>
-            <version>${snakeyaml.version}</version>
         </dependency>
 
         <!-- runtime dependencies -->

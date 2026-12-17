@@ -1,0 +1,5 @@
+{
+  "author": "MartinBuchheim",
+  "pullrequestId": "XXX",
+  "message": "sip-starter-parent no longer downgrades snakeyaml to 2.4; adapters use the version managed by Spring Boot."
+}

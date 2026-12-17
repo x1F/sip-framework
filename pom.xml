@@ -73,7 +73,7 @@
         <apache-commons-lang3.version>3.20.0</apache-commons-lang3.version>
         <jaxb-api.version>2.3.1</jaxb-api.version>
         <mockito-inline.version>5.2.0</mockito-inline.version>
-        <snakeyaml.version>2.6</snakeyaml.version>
+        <snakeyaml.version>2.7</snakeyaml.version> <!-- Maintain with spring-boot-dependencies -->
         <expressly.version>6.0.0</expressly.version> <!-- Maintain with camel-bean-validator -->
         <guava.version>33.7.2-jre</guava.version> <!-- Maintain with protobuf; 33.7.2 fixes CVE-2026-102554 -->
         <error_prone_annotations.version>2.48.0</error_prone_annotations.version>
