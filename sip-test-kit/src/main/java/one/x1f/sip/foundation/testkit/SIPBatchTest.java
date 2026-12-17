@@ -18,7 +18,16 @@ import org.junit.jupiter.params.provider.ArgumentsSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/** SIP batch test run */
+/**
+ * JUnit entry point for running the test cases of the Test Kit.
+ *
+ * <p>Runs all test cases of the test case definition file as a parameterized batch test, one test
+ * per test case. The file is configured via <code>sip.testkit.test-cases-path</code> and defaults
+ * to <code>test-case-definition.yml</code> on the classpath.
+ *
+ * <p>To use it, create a test class in the adapter that extends this class. Test cases that don't
+ * define any expectation are skipped.
+ */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @SpringBootTest(
     properties = "sip.testkit.batch-test=true",

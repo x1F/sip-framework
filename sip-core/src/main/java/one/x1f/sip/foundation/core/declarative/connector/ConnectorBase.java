@@ -64,6 +64,13 @@ public abstract non-sealed class ConnectorBase
     return modelTransformationOrchestrator;
   }
 
+  /**
+   * Returns a supplier for the integration scenario this connector belongs to. The scenario is
+   * looked up lazily when the supplier is called, so it can be used before the adapter is fully
+   * initialized.
+   *
+   * @return Supplier for the {@link IntegrationScenarioDefinition} of this connector
+   */
   public final Supplier<IntegrationScenarioDefinition> getScenario() {
     return () ->
         applicationContext.getBean(DeclarationsRegistryApi.class).getScenarioById(getScenarioId());

@@ -21,6 +21,8 @@ import org.slf4j.LoggerFactory;
 /** Proxy for Apache Camel Processors */
 public class ProcessorProxy extends AsyncProcessorSupport {
   private static final Logger logger = LoggerFactory.getLogger(ProcessorProxy.class);
+
+  /** Name of the header and exchange property that marks an exchange as a Test Kit execution */
   public static final String TEST_MODE_HEADER = "test-mode";
 
   private final NamedNode nodeDefinition;

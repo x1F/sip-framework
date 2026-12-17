@@ -30,7 +30,19 @@ public interface CompositeProcessDefinition
         IntegrationScenarioConsumerDefinition,
         DeclarativeElement {
 
+  /**
+   * Returns the integration scenarios this composite process consumes, i.e. the scenarios whose
+   * providers are called during the orchestration of the process.
+   *
+   * @return Classes of the consumed integration scenarios
+   */
   List<Class<? extends IntegrationScenarioDefinition>> getConsumerDefinitions();
 
+  /**
+   * Returns the integration scenario this composite process provides, i.e. the scenario whose
+   * requests are handled by the process.
+   *
+   * @return Class of the provided integration scenario
+   */
   Class<? extends IntegrationScenarioDefinition> getProviderDefinition();
 }

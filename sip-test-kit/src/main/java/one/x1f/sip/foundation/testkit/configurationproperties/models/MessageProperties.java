@@ -18,6 +18,13 @@ public class MessageProperties {
   private PayloadProperties body = new PayloadProperties();
   private Map<String, PayloadProperties> headers = new HashMap<>();
 
+  /**
+   * Returns a copy of the body in which the <code>value</code> and <code>eval</code> entries are
+   * resolved, i.e. entries starting with <code>classpath:</code> are replaced by the content of the
+   * referenced file.
+   *
+   * @return Body with resolved file references
+   */
   public PayloadProperties getEvaluatedBody() {
     var payload = new PayloadProperties();
     payload.setValue(getBodyAsString());
@@ -25,11 +32,23 @@ public class MessageProperties {
     return payload;
   }
 
+  /**
+   * Returns the <code>value</code> of the body. If it starts with <code>classpath:</code>, the
+   * content of the referenced file is returned instead.
+   *
+   * @return Literal body value or the content of the referenced file
+   */
   @SneakyThrows
   public String getBodyAsString() {
     return getPayloadOrReadFromFile(body.getValue());
   }
 
+  /**
+   * Returns the <code>eval</code> script of the body. If it starts with <code>classpath:</code>,
+   * the content of the referenced file is returned instead.
+   *
+   * @return Script of the body or the content of the referenced file
+   */
   @SneakyThrows
   public String getEvalAsString() {
     return getPayloadOrReadFromFile(body.getEval());
@@ -45,6 +64,13 @@ public class MessageProperties {
     return value;
   }
 
+  /**
+   * Returns a copy of the headers in which the <code>value</code> and <code>eval</code> entries are
+   * resolved, i.e. entries starting with <code>classpath:</code> are replaced by the content of the
+   * referenced file.
+   *
+   * @return Headers by name, with resolved file references
+   */
   public Map<String, PayloadProperties> getHeaders() {
     return headers.entrySet().stream()
         .collect(

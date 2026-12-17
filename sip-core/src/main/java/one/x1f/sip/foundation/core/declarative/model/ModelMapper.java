@@ -16,6 +16,7 @@ import org.apache.camel.Exchange;
 @FunctionalInterface
 public interface ModelMapper<S, T> extends ConnectorProcessor {
 
+  /** Name of the mapping method, used to invoke the mapper from a Camel route */
   String MAPPING_METHOD_NAME = "mapToTargetModel";
 
   /**

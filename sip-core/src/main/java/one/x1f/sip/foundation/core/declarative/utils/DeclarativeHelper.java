@@ -181,6 +181,8 @@ public class DeclarativeHelper {
    *
    * @param connectorDefinition {@link ConnectorDefinition}
    * @param routeDefinition {@link RouteDefinition}
+   * @param declarationsRegistry Registry used to register the connector class for each exception
+   *     handler, may be <code>null</code>
    */
   public static void appendOnException(
       ConnectorDefinition connectorDefinition,

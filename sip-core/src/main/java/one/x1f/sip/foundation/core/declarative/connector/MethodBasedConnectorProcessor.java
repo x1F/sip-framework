@@ -17,16 +17,44 @@ import org.apache.camel.Exchange;
 import org.apache.camel.Message;
 import org.springframework.util.function.ThrowingFunction;
 
+/**
+ * {@link ConnectorProcessor} that invokes a method of a connector class annotated with @{@link
+ * one.x1f.sip.foundation.core.declarative.annotation.connector.extension.RequestProcessor} or
+ * {@literal @}{@link
+ * one.x1f.sip.foundation.core.declarative.annotation.connector.extension.ResponseProcessor}.
+ *
+ * <p>The method parameters are resolved from the current exchange as described in {@link
+ * one.x1f.sip.foundation.core.declarative.annotation.connector.extension.RequestProcessor}. If the
+ * method has a non-void return type, the returned value is set as the new message body.
+ *
+ * <p>Instances are created by the framework, adapter developers do not need to use this class
+ * directly.
+ */
 @ToString(onlyExplicitlyIncluded = true)
 @Slf4j
 public class MethodBasedConnectorProcessor implements ConnectorProcessor {
 
+  /** Connector instance the processor method is invoked on */
   @Getter @ToString.Include protected final ConnectorDefinition connector;
+
+  /** Processor method that is invoked */
   @Getter @ToString.Include protected final Method processorMethod;
+
+  /** Types the message body is converted to for the parameters receiving the body */
   @Getter protected final Set<Class<?>> requestedBodyTypes;
+
+  /** Return type of the processor method, empty if the method returns <code>void</code> */
   @Getter protected final Optional<Class<?>> returnType;
+
+  /** Functions resolving the value of each method parameter from the exchange */
   protected final List<Function<Exchange, Object>> parameterFetchers;
 
+  /**
+   * Creates a processor for the given connector method.
+   *
+   * @param connector Connector instance the method is invoked on
+   * @param processorMethod Method to invoke
+   */
   public MethodBasedConnectorProcessor(
       final ConnectorDefinition connector, final Method processorMethod) {
     this.connector = connector;
@@ -43,6 +71,13 @@ public class MethodBasedConnectorProcessor implements ConnectorProcessor {
     this.requestedBodyTypes = Collections.unmodifiableSet(bodyTypes);
   }
 
+  /**
+   * Creates the function that resolves the value of a method parameter from the exchange.
+   *
+   * @param parameter Method parameter
+   * @param bodyTypes Set the parameter type is added to if the parameter receives the message body
+   * @return Function resolving the parameter value from the exchange
+   */
   protected Function<Exchange, Object> getFetcherForParameter(
       final Parameter parameter, final Set<Class<?>> bodyTypes) {
     final var type = parameter.getType();

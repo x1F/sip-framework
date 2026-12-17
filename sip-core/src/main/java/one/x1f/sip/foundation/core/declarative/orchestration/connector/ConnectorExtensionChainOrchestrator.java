@@ -26,13 +26,34 @@ import org.apache.camel.builder.endpoint.StaticEndpointBuilders;
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.context.ApplicationContext;
 
+/**
+ * Default {@link Orchestrator} for connectors, which chains all connector extensions and processors
+ * into the connector's request and response routes.
+ *
+ * <p>It collects the extensions and processors attached to a connector, i.e. methods and beans
+ * annotated with @{@link RequestProcessor}, @{@link ResponseProcessor}, @{@link RequestExtension}
+ * or @{@link ResponseExtension}, and the model mappers declared via @{@link UseRequestModelMapper}
+ * and @{@link UseResponseModelMapper}. They are ordered according to @{@link ExecutionOrder},
+ * {@literal @}{@link ExecuteBefore} and @{@link ExecuteAfter}, and each one is called from the
+ * connector route via a separate direct endpoint.
+ *
+ * <p>This orchestrator is used automatically by {@link ConnectorBase}, adapter developers do not
+ * need to create it themselves.
+ */
 @Slf4j
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 @Builder
 public final class ConnectorExtensionChainOrchestrator
     implements Orchestrator<ConnectorOrchestrationInfo> {
 
+  /**
+   * Format of the id of a request extension, with the connector-id and extension name as arguments
+   */
   public static final String EXTENSION_ID_REQUEST = "%s-extension-request-%s";
+
+  /**
+   * Format of the id of a response extension, with the connector-id and extension name as arguments
+   */
   public static final String EXTENSION_ID_RESPONSE = "%s-extension-response-%s";
 
   final Supplier<ConnectorDefinition> relatedConnector;
