@@ -128,10 +128,11 @@
         <module>sip-security</module>
         <module>sip-integration-starter</module>
         <module>sip-starter-parent</module>
-        <module>sip-archetype</module>
         <module>sip-test-kit</module>
         <module>sip-maven-plugin</module>
         <module>sip-soap-starter</module>
+        <!-- last: the archetype integration test builds adapters that need all other modules installed -->
+        <module>sip-archetype</module>
     </modules>
 
     <repositories>
