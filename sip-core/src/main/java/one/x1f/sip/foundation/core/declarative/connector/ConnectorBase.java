@@ -92,10 +92,11 @@ public abstract non-sealed class ConnectorBase
    * It is only suitable if the connectors and the common domain model share the same type.
    *
    * @deprecated Use new connector-processor extensions via @{@link RequestProcessor}, and @{@link
-   *     ResponseProcessor} instead
+   *     ResponseProcessor} instead. This method will be removed in a future major release.
    * @return Orchestrator for the transformation between connector and common domain models.
    */
-  @Deprecated(since = "3.4.0")
+  @Deprecated(since = "3.4.0", forRemoval = true)
+  @SuppressWarnings("removal")
   protected Orchestrator<ConnectorOrchestrationInfo> defineTransformationOrchestrator() {
     return ConnectorOrchestrator.forConnector(this);
   }
@@ -115,7 +116,7 @@ public abstract non-sealed class ConnectorBase
     return false;
   }
 
-  @SuppressWarnings("java:S1874")
+  @SuppressWarnings({"java:S1874", "removal"})
   private Orchestrator<ConnectorOrchestrationInfo>
       buildDeprecatedTransformationOverloadOrchestrator() {
     getLogger()

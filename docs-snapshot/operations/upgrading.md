@@ -137,6 +137,22 @@ personal data and can be large. Before, Camel's trace log lines included the bod
 the configurations where the trace output should show the body again. The connector and connector processor log lines
 of the SIP tracers follow the same key.
 
+### Deprecated connector orchestration marked for removal
+
+`ConnectorBase.defineTransformationOrchestrator()` and `ConnectorOrchestrator`, deprecated since 3.4.0, and
+`ConnectorProcessor.getProcessorName()`, deprecated since 4.0.0, are now marked for removal in a future major release.
+They still work in SIP 5, but the compiler warns about every use.
+
+- Replace a `ConnectorOrchestrator` request or response route transformer with a method annotated with
+  `@RequestExtension` or `@ResponseExtension`, which receives the same `RouteDefinition` handle. See
+  [Attaching connector extensions](../guides/building-adapters.md#attaching-connector-extensions).
+- Replace a transformation between the connector model and the integration scenario model with a model mapper
+  (`@UseRequestModelMapper`, `@UseResponseModelMapper`) or a method annotated with `@RequestProcessor` or
+  `@ResponseProcessor`.
+- Override `getExtensionName()` instead of `getProcessorName()`.
+
+Adapters generated from the SIP 5 archetype use `@RequestExtension` in their demo connectors.
+
 ### Security matcher patterns include `/adapter`
 
 With Spring Security 7, `sip-security` matches `sip.security.authentication.matcher-patterns` as Spring

@@ -811,9 +811,9 @@ public class StringManipulatingInboundProcessor extends GenericInboundConnectorB
 
 > **WARNING**
 >
-> This variant of connector orchestration is deprecated since 3.4.0, and support might be removed
-> in the future. It cannot be combined with the [connector extensions](#attaching-connector-extensions)
-> described above: a connector uses either one or the other.
+> This variant of connector orchestration is deprecated since 3.4.0 and marked for removal: it will
+> be removed in a future major release. Use [connector extensions](#attaching-connector-extensions)
+> instead. It cannot be combined with them: a connector uses either one or the other.
 
 Override `defineTransformationOrchestrator()` in the connector class to return a custom
 `Orchestrator` for the connector. Typically, the method returns a `ConnectorOrchestrator` that

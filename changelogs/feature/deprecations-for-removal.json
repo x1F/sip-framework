@@ -1,0 +1,5 @@
+{
+  "author": "MartinBuchheim",
+  "pullrequestId": "XXX",
+  "message": "ConnectorBase.defineTransformationOrchestrator(), ConnectorOrchestrator and ConnectorProcessor.getProcessorName() are marked for removal. The archetype's demo connectors use connector extensions instead."
+}

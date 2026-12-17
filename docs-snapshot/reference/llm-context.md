@@ -589,9 +589,10 @@ connector` and `Order of response-extensions for connector`.
 
 ### Older connector orchestration
 
-Existing adapters may contain connectors that override `defineTransformationOrchestrator()`,
-deprecated since 3.4.0, or `getOrchestrator()`, and return a `ConnectorOrchestrator` with request
-and response route transformers. The archetype's demo connectors do the latter. Such a connector
+Existing adapters may contain connectors that override `defineTransformationOrchestrator()` or
+`getOrchestrator()` and return a `ConnectorOrchestrator` with request and response route
+transformers. `defineTransformationOrchestrator()` and `ConnectorOrchestrator` are deprecated since
+3.4.0 and marked for removal in a future major release. Such a connector
 does not run connector extensions: the framework builds the extension chain only for a connector
 that keeps the default `getOrchestrator()`. A connector that overrides
 `defineTransformationOrchestrator()` together with `@UseRequestModelMapper` or
