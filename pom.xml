@@ -458,6 +458,14 @@
                                 <packages>one.x1f.sip.foundation.security*</packages>
                             </group>
                             <group>
+                                <title>SIP Test Kit</title>
+                                <packages>one.x1f.sip.foundation.testkit*</packages>
+                            </group>
+                            <group>
+                                <title>SIP SOAP Starter</title>
+                                <packages>one.x1f.sip.foundation.soap*</packages>
+                            </group>
+                            <group>
                                 <title>SIP Maven Plugin</title>
                                 <packages>one.x1f.sip.foundation.mvnplugin*</packages>
                             </group>
