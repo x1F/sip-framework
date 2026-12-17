@@ -1023,10 +1023,12 @@ an adapter with one scenario and two connectors, with complete files.
 - **Older adapters may use the `de.ikor.sip.foundation` packages** of SIP Framework 3.x. The
   [upgrade guide](../operations/upgrading.md) lists the renames to `one.x1f.sip.foundation`.
 - **Adapters built for SIP Framework 4.x** need the changes of version 5.0 before they compile and
-  their tests run: Java 21, Spring Boot 4, Jackson 3 (`tools.jackson.*`), the logback encoder
-  `one.x1f.sip.foundation.core.logging.SIPPatternLayoutEncoder`, no message translation, and the
-  `value`/`eval` format of Test Kit test cases. The [upgrade guide](../operations/upgrading.md)
-  lists them.
+  their tests run: Java 21, Spring Boot 4 (moved health API, split test modules, `@MockitoBean`),
+  Jackson 3 (`tools.jackson.*`, and `lombok.jacksonized.jacksonVersion += 3` in `lombok.config`),
+  Spring Security 7 (`PathPatternRequestMatcher`; SIP's `matcher-patterns` include `/adapter`), the
+  logback encoder `one.x1f.sip.foundation.core.logging.SIPPatternLayoutEncoder` in `logback-spring.xml`
+  and `logback-test.xml`, no message translation, and the `value`/`eval` format of Test Kit test
+  cases. The [upgrade guide](../operations/upgrading.md) lists them.
 
 ## Startup errors
 
