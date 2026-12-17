@@ -9,19 +9,19 @@
     <version>4.5.2-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>SIP Framework</name>
-    <url>https://github.com/IKOR-GmbH/sip-framework</url>
+    <url>https://github.com/x1F/sip-framework</url>
     <description>A framework for easy creation of spring-boot/camel based integration adapters</description>
 
     <scm>
-        <connection>scm:git:git://github.com/IKOR-GmbH/sip-framework.git</connection>
-        <developerConnection>scm:git:ssh:IKOR-GmbH/sip-framework.git</developerConnection>
-        <url>https://github.com/IKOR-GmbH/sip-framework/tree/main</url>
+        <connection>scm:git:https://github.com/x1F/sip-framework.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/x1F/sip-framework.git</developerConnection>
+        <url>https://github.com/x1F/sip-framework/tree/develop</url>
     </scm>
 
     <licenses>
         <license>
             <name>The Apache License, Version 2.0</name>
-            <url>https://raw.githubusercontent.com/IKOR-GmbH/sip-framework/develop/LICENSE</url>
+            <url>https://raw.githubusercontent.com/x1F/sip-framework/develop/LICENSE</url>
         </license>
     </licenses>
 
@@ -41,7 +41,7 @@
 
     <issueManagement>
         <system>GitHub Issues</system>
-        <url>https://github.com/IKOR-GmbH/sip-framework/issues</url>
+        <url>https://github.com/x1F/sip-framework/issues</url>
     </issueManagement>
 
     <properties>
@@ -60,7 +60,6 @@
         <!-- manage all versions via properties, so that they can be overridden in a project if necessary -->
         <spring.boot.version>4.2.0</spring.boot.version>
         <camel.version>4.22.3</camel.version>
-        <jackson-jsr310.version>2.21.8</jackson-jsr310.version> <!-- Maintain with jackson-2-bom.version of Spring Boot -->
         <springdoc-openapi-starter-common.version>3.0.3</springdoc-openapi-starter-common.version>
         <springdoc-openapi-starter-webmvc-ui.version>3.0.3</springdoc-openapi-starter-webmvc-ui.version>
         <swagger-annotation.version>2.2.54</swagger-annotation.version>
@@ -73,7 +72,7 @@
         <apache-commons-lang3.version>3.20.0</apache-commons-lang3.version>
         <jaxb-api.version>2.3.1</jaxb-api.version>
         <mockito-inline.version>5.2.0</mockito-inline.version>
-        <snakeyaml.version>2.6</snakeyaml.version>
+        <snakeyaml.version>2.7</snakeyaml.version> <!-- Maintain with spring-boot-dependencies -->
         <expressly.version>6.0.0</expressly.version> <!-- Maintain with camel-bean-validator -->
         <guava.version>33.7.2-jre</guava.version> <!-- Maintain with protobuf; 33.7.2 fixes CVE-2026-102554 -->
         <error_prone_annotations.version>2.48.0</error_prone_annotations.version>
@@ -105,6 +104,7 @@
         <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
         <spotless-maven-plugin.version>3.8.0</spotless-maven-plugin.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
+        <sigstore-maven-plugin.version>2.4.0</sigstore-maven-plugin.version> <!-- Maintain with sip-starter-parent -->
         <sonatype-central-publishing-plugin.version>0.12.0</sonatype-central-publishing-plugin.version> <!-- Maintain with sip-starter-parent; needed for Maven 3.10 -->
         <license-maven-plugin.version>2.7.1</license-maven-plugin.version>
 
@@ -129,10 +129,11 @@
         <module>sip-security</module>
         <module>sip-integration-starter</module>
         <module>sip-starter-parent</module>
-        <module>sip-archetype</module>
         <module>sip-test-kit</module>
         <module>sip-maven-plugin</module>
         <module>sip-soap-starter</module>
+        <!-- last: the archetype integration test builds adapters that need all other modules installed -->
+        <module>sip-archetype</module>
     </modules>
 
     <repositories>
@@ -362,11 +363,6 @@
                 <version>${jaxb-api.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jackson-jsr310.version}</version>
-            </dependency>
-            <dependency>
                 <groupId>org.springdoc</groupId>
                 <artifactId>springdoc-openapi-starter-common</artifactId>
                 <version>${springdoc-openapi-starter-common.version}</version>
@@ -464,6 +460,14 @@
                                 <packages>one.x1f.sip.foundation.security*</packages>
                             </group>
                             <group>
+                                <title>SIP Test Kit</title>
+                                <packages>one.x1f.sip.foundation.testkit*</packages>
+                            </group>
+                            <group>
+                                <title>SIP SOAP Starter</title>
+                                <packages>one.x1f.sip.foundation.soap*</packages>
+                            </group>
+                            <group>
                                 <title>SIP Maven Plugin</title>
                                 <packages>one.x1f.sip.foundation.mvnplugin*</packages>
                             </group>
@@ -559,7 +563,9 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>${maven-compiler-plugin.version}</version>
                     <configuration>
-                        <compilerArgument>-Xlint:all</compilerArgument>
+                        <!-- this-escape: the declarative base classes call overridable methods from their constructors by
+                             design; processing: only lists annotations that no annotation processor handles -->
+                        <compilerArgument>-Xlint:all,-this-escape,-processing</compilerArgument>
                         <source>${java.version}</source>
                         <target>${java.version}</target>
                         <annotationProcessorPaths>
@@ -647,6 +653,22 @@
                     </executions>
                 </plugin>
                 <plugin>
+                    <!-- keyless Sigstore signatures (.sigstore.json) in addition to the PGP signatures; needs the
+                         GitHub Actions OIDC token, so it only runs when the release job sets -Dsigstore.skip=false -->
+                    <groupId>dev.sigstore</groupId>
+                    <artifactId>sigstore-maven-plugin</artifactId>
+                    <version>${sigstore-maven-plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <id>sigstore-sign-artifacts</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>sign</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-gpg-plugin</artifactId>
                     <version>${maven-gpg-plugin.version}</version>
@@ -709,6 +731,10 @@
 
         <profile>
             <id>package-deployment</id>
+            <properties>
+                <!-- Sigstore signing needs the OIDC token of GitHub Actions; the release job turns it on -->
+                <sigstore.skip>true</sigstore.skip>
+            </properties>
             <build>
                 <plugins>
                     <plugin>
@@ -718,6 +744,10 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <groupId>dev.sigstore</groupId>
+                        <artifactId>sigstore-maven-plugin</artifactId>
                     </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>

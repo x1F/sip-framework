@@ -12,13 +12,19 @@ import one.x1f.sip.foundation.testkit.workflow.thenphase.validator.ExchangeValid
 import org.apache.camel.Exchange;
 import org.springframework.stereotype.Component;
 
-/** Validator for body of a request in Camel */
+/**
+ * Validator for the body of a message in Camel using a JavaScript expression.
+ *
+ * <p>Applicable if the expected body starts with {@link
+ * one.x1f.sip.foundation.testkit.util.TestKitHelper#EVAL_PREFIX}. The rest of the expected body is
+ * evaluated as JavaScript, with the actual body bound as <code>input</code>.
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class CamelBodyScriptValidator implements ExchangeValidator {
   /**
-   * Invokes compare body content
+   * Validates the actual body with the script from the expected body
    *
    * @param actualResult Result of test execution
    * @param expectedResponse Expected result of test execution

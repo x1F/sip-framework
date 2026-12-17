@@ -46,10 +46,24 @@ public final class CallSplitStatement<R> extends ProcessDslBase<CallSplitStateme
     return getDslReturnDefinition();
   }
 
+  /**
+   * Holds the split expression and the statements of a split statement.
+   *
+   * <p><em>For internal use only</em>
+   *
+   * @param expression Expression determining the collection to split
+   * @param statements Statements to be executed for each element of the collection
+   */
   public record ProcessBranchStatements(
       CompositeProcessStepSplitExpression<?> expression,
       List<CallableWithinProcessDefinition> statements) {}
 
+  /**
+   * DSL handle for the statements within a split statement. Consumers are called via {@link
+   * #callConsumer(Class)}.
+   *
+   * @param <I> DSL handle that is returned when the split is ended
+   */
   public final class ProcessBranch<I> extends ProcessDslBase<ProcessBranch<I>, I>
       implements ProcessConsumerCalls<ProcessBranch<I>, I> {
 

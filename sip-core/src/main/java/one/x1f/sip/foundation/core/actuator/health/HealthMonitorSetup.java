@@ -62,7 +62,7 @@ public class HealthMonitorSetup {
               .getEndpointUri();
       registry.register(uri, healthCheckFunction);
     } else {
-      log.warn("sip.core.health.missingprocessorid_{}", processorId);
+      log.warn("Non existing endpoint id: {}", processorId);
     }
   }
 

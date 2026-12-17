@@ -16,6 +16,7 @@ import org.apache.camel.model.OptionalIdentifiedDefinition;
     connectorGroup = "test",
     integrationScenario = "test",
     requestModel = Object.class)
+@SuppressWarnings({"rawtypes", "unchecked"}) // generic framework types used raw or mocked in tests
 public class ValidConnector implements InboundConnectorDefinition {
   @Override
   public void defineInboundEndpoints(

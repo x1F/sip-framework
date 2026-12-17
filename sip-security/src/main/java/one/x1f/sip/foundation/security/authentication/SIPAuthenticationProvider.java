@@ -54,7 +54,9 @@ public abstract class SIPAuthenticationProvider<T extends SIPAuthenticationToken
     Authentication validatedToken = validateAuthentication((T) authentication);
     if (!validatedToken.isAuthenticated()) {
       if (log.isDebugEnabled()) {
-        log.debug("sip.security.authtokenunsuccessful_{}", authentication.getClass());
+        log.debug(
+            "Authentication was not successful for auth token of type: {}",
+            authentication.getClass());
       }
       throw new BadCredentialsException("Authentication was not successful");
     }

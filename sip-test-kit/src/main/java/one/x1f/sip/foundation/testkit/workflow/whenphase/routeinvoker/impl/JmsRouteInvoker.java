@@ -74,7 +74,7 @@ public class JmsRouteInvoker implements RouteInvoker {
               throw new UnsupportedJmsHeaderException(key);
             }
           } catch (JMSException e) {
-            log.error("sip.testkit.workflow.whenphase.routeinvoker.jms.badheader_{}", key);
+            log.error("Cannot add header {} to JMS message", key);
           }
         });
   }

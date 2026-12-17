@@ -324,6 +324,7 @@ public class SIPJmsTextMessage implements TextMessage {
   }
 
   @Override
+  @SuppressWarnings("rawtypes") // signature of jakarta.jms.Message
   public boolean isBodyAssignableTo(Class aClass) {
     return false;
   }

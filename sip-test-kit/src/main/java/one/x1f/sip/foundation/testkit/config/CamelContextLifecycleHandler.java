@@ -65,7 +65,7 @@ public class CamelContextLifecycleHandler implements CamelContextConfiguration {
       camelContext.getRouteController().suspendRoute(routeId);
     } catch (Exception e) {
       camelContext.stop();
-      log.debug("sip.testkit.config.nosuspendingroute_{}", routeId);
+      log.debug("Route with route id {} cannot be suspended", routeId);
       throw new UnsuspendedRouteException(routeId);
     }
   }

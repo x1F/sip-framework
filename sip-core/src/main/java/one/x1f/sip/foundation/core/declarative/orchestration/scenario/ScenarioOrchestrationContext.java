@@ -36,6 +36,7 @@ public class ScenarioOrchestrationContext<M> {
   public record OrchestrationStepResponse<M>(
       IntegrationScenarioConsumerDefinition consumer, M result) {}
 
+  /** Name of the exchange property the orchestration context is stored in */
   public static final String PROPERTY_NAME = "SipScenarioOrchestrationContext";
 
   @Getter private final IntegrationScenarioDefinition integrationScenario;
@@ -48,6 +49,13 @@ public class ScenarioOrchestrationContext<M> {
   @Getter
   @Setter(value = AccessLevel.PACKAGE)
   private Exchange exchange;
+
+  /**
+   * Id of the integration scenario whose orchestration was active on the exchange when this one
+   * started, or an empty string. Its context is restored when this orchestration ends.
+   */
+  @Getter(AccessLevel.PACKAGE)
+  private final String previousScenarioContext;
 
   /**
    * Returns the request as retrieved from the provider that initiated the integration call with the

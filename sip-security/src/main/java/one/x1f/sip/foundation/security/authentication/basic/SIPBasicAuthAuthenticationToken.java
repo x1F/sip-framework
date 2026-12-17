@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.security.authentication.basic;
 
+import java.io.Serial;
 import lombok.NonNull;
 import one.x1f.sip.foundation.security.authentication.SIPAuthenticationToken;
 
@@ -10,6 +11,7 @@ import one.x1f.sip.foundation.security.authentication.SIPAuthenticationToken;
  */
 public class SIPBasicAuthAuthenticationToken
     extends SIPAuthenticationToken<SIPBasicAuthAuthenticationToken> {
+  @Serial private static final long serialVersionUID = 1L;
 
   private final String principal;
   private final String credentials;

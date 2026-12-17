@@ -24,8 +24,11 @@ import org.apache.commons.lang3.StringUtils;
  * specify the connector. The configuration of the outbound endpoint is done by overriding {@link
  * #defineOutgoingEndpoint()}.
  *
- * @see ConnectorBase#defineTransformationOrchestrator() Infos on attaching transformation between
- *     domain models of connector and integration scenario
+ * @see one.x1f.sip.foundation.core.declarative.annotation.connector.extension.RequestExtension
+ *     Attaching steps to the request or response flow
+ * @see one.x1f.sip.foundation.core.declarative.annotation.connector.extension.RequestProcessor
+ *     Attaching processors, such as transformations between the domain models of connector and
+ *     integration scenario
  * @see OutboundConnector
  */
 public abstract class GenericOutboundConnectorBase extends ConnectorBase

@@ -12,6 +12,6 @@ interface ProcessConsumerCalls<S extends ProcessConsumerCalls<S, R>, R> {
 
   @SuppressWarnings(
       "java:S1452") // suppressing warning, wildcard on return type used only internally
-  CallProcessConsumer<? extends CallProcessConsumer, S> callConsumer(
+  CallProcessConsumer<?, S> callConsumer(
       Class<? extends IntegrationScenarioDefinition> consumerClass);
 }

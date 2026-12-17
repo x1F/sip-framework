@@ -148,7 +148,7 @@ public class AdapterRouteEndpoint {
   private ManagedRouteMBean getRouteMBean(String routeId) {
     ManagedRouteMBean routeMBean = mbeanContext.getManagedRoute(routeId);
     if (routeMBean == null) {
-      log.warn("sip.core.actuator.routes.routenotfound_{}", routeId);
+      log.warn("Route with ID {} not found", routeId);
       throw new ResponseStatusException(HttpStatus.NOT_FOUND);
     }
     return routeMBean;

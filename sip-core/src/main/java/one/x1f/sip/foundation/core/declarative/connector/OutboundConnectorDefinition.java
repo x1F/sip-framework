@@ -28,6 +28,7 @@ public non-sealed interface OutboundConnectorDefinition
    * Defines the outbound endpoint(s) for the integration scenario the connector belongs to.
    *
    * @param routeDefinition Route definition that the outbound endpoint(s) should be added to.
+   * @param connectorRegistry Registry containing processors and extensions from connectors
    */
   void defineOutboundEndpoints(
       RouteDefinition routeDefinition, ConnectorRegistry connectorRegistry);

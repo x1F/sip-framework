@@ -99,6 +99,17 @@ public class ProcessOrchestrationDefinition
     return def.split(expression);
   }
 
+  /**
+   * Split defined in the DSL way, where the elements of the collection are processed in parallel.
+   *
+   * <p>Behaves like {@link #split(CompositeProcessStepSplitExpression)}, but the consumer calls for
+   * the individual elements are executed concurrently. The orchestration only continues once all
+   * elements have been processed.
+   *
+   * @param expression Expression to determine the collection to split
+   * @param <T> Type of the elements of the collection
+   * @return DSL Handle
+   */
   public <T>
       CallSplitStatement<ProcessOrchestrationDefinition>.ProcessBranch<
               CallSplitStatement<ProcessOrchestrationDefinition>>
@@ -109,9 +120,16 @@ public class ProcessOrchestrationDefinition
     return def.parallelSplit(expression);
   }
 
+  /**
+   * Executes a custom processing step on the orchestration context, e.g. to combine the responses
+   * of previous consumer calls or to set the response of the process.
+   *
+   * @param requestPreparation Transformer that is invoked with the current orchestration context
+   * @return DSL Handle
+   */
   public ProcessOrchestrationDefinition process(CompositeProcessTransformer requestPreparation) {
     CallProcess<ProcessOrchestrationDefinition> def =
-        new CallProcess(self(), getCompositeProcess());
+        new CallProcess<>(self(), getCompositeProcess());
     steps.add(def);
     return def.process(requestPreparation);
   }

@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 public class SIPBasicAuthAuthenticationProvider
     extends SIPAuthenticationProvider<SIPBasicAuthAuthenticationToken> {
 
-  private TokenExtractors tokenExtractors;
+  private final TokenExtractors tokenExtractors;
 
   /**
    * Autowired constructor for creating the basic authentication provider

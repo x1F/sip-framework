@@ -6,6 +6,7 @@ import one.x1f.sip.foundation.core.declarative.annotation.InboundConnector;
 import one.x1f.sip.foundation.core.util.exception.SIPFrameworkInitializationException;
 import org.junit.jupiter.api.Test;
 
+@SuppressWarnings({"rawtypes", "unchecked"}) // generic framework types used raw or mocked in tests
 class SoapOperationInboundConnectorBaseTest {
 
   @InboundConnector(

@@ -17,7 +17,21 @@
     <name>SIP Archetype</name>
     <description>Archetype for creating an opinionated project structure for SIP integration adapters</description>
 
+    <properties>
+        <!-- The integration test generates the adapters in src/test/resources/projects and builds them. They resolve the
+             SIP artifacts from the local repository, so it only works with all other modules installed:
+             mvn install -DskipTests -Darchetype.test.skip=false -->
+        <archetype.test.skip>true</archetype.test.skip>
+    </properties>
+
     <build>
+        <testResources>
+            <!-- fills in archetypeVersion in the archetype.properties of the integration test projects -->
+            <testResource>
+                <directory>src/test/resources</directory>
+                <filtering>true</filtering>
+            </testResource>
+        </testResources>
         <extensions>
             <extension>
                 <groupId>org.apache.maven.archetype</groupId>

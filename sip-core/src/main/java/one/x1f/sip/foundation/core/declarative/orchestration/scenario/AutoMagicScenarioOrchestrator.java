@@ -18,6 +18,11 @@ public class AutoMagicScenarioOrchestrator implements Orchestrator<ScenarioOrche
   private final List<StandardScenarioOrchestrators> automaticCandidates;
   private Orchestrator<ScenarioOrchestrationInfo> matchingOrchestrator;
 
+  /**
+   * Creates the orchestrator with the given candidates.
+   *
+   * @param automaticCandidates Orchestrators to try, in order of preference
+   */
   public AutoMagicScenarioOrchestrator(StandardScenarioOrchestrators... automaticCandidates) {
     this.automaticCandidates = List.of(automaticCandidates);
   }

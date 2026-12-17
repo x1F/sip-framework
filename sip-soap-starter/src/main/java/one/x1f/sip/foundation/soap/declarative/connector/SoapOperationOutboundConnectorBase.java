@@ -34,6 +34,7 @@ public abstract class SoapOperationOutboundConnectorBase<T> extends GenericOutbo
   private Class<T> serviceClass;
   private JaxbDataFormat dataFormat;
 
+  /** Creates the connector and infers the service interface class from the type parameter. */
   @SuppressWarnings("unchecked")
   protected SoapOperationOutboundConnectorBase() {
     try {
@@ -113,14 +114,39 @@ public abstract class SoapOperationOutboundConnectorBase<T> extends GenericOutbo
    */
   public abstract String getServiceOperationName();
 
+  /**
+   * Returns the address (URL) of the SOAP service that is called by this connector.
+   *
+   * <p>If no address is returned, a {@link CxfEndpoint} bean named after the simple name of the
+   * service interface class must be defined, which provides the address. If both are given, the
+   * address returned here takes precedence for the calls of this connector.
+   *
+   * @return Service address - defaults to an empty string
+   */
   protected String getServiceAddress() {
     return StringUtils.EMPTY;
   }
 
+  /**
+   * Returns the CXF message format used for the SOAP endpoint.
+   *
+   * @return CXF data format - defaults to {@link DataFormat#PAYLOAD}
+   */
   protected DataFormat getSOAPMessageFormat() {
     return DataFormat.PAYLOAD;
   }
 
+  /**
+   * Returns the JAXB data format used to marshal the request and unmarshal the response of this
+   * connector.
+   *
+   * <p>Note that this method is called from the constructor of this class, so overriding
+   * implementations must not rely on fields of the subclass.
+   *
+   * @return JAXB data format - defaults to a {@link SIPJaxbDataFormat} for the context path
+   *     returned by {@link #getJaxbContextPathForRequestModel()}
+   * @throws JAXBException if the JAXB context can not be created
+   */
   protected JaxbDataFormat getDataFormat() throws JAXBException {
     return new SIPJaxbDataFormat(JAXBContext.newInstance(getJaxbContextPathForRequestModel()));
   }

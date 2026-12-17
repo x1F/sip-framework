@@ -37,6 +37,7 @@ public abstract class SoapOperationInboundConnectorBase<T> extends GenericInboun
 
   private JaxbDataFormat dataFormat;
 
+  /** Creates the connector and infers the service interface class from the type parameter. */
   @SuppressWarnings("unchecked")
   protected SoapOperationInboundConnectorBase() {
     try {
@@ -87,7 +88,7 @@ public abstract class SoapOperationInboundConnectorBase<T> extends GenericInboun
   /**
    * Returns the endpoint used for this operation of the SOAP service
    *
-   * @return
+   * @return Direct endpoint that receives the calls of this operation from the SOAP service
    */
   public final DirectEndpointBuilderFactory.DirectEndpointBuilder getSoapServiceTieInEndpoint() {
     return StaticEndpointBuilders.direct(buildQueueName());
@@ -122,6 +123,17 @@ public abstract class SoapOperationInboundConnectorBase<T> extends GenericInboun
    */
   public abstract String getServiceOperationName();
 
+  /**
+   * Returns the JAXB data format used to unmarshal the request and marshal the response of this
+   * connector.
+   *
+   * <p>Note that this method is called from the constructor of this class, so overriding
+   * implementations must not rely on fields of the subclass.
+   *
+   * @return JAXB data format - defaults to a {@link SIPJaxbDataFormat} for the context path
+   *     returned by {@link #getJaxbContextPathForRequestModel()}
+   * @throws JAXBException if the JAXB context can not be created
+   */
   protected JaxbDataFormat getDataFormat() throws JAXBException {
     return new SIPJaxbDataFormat(JAXBContext.newInstance(getJaxbContextPathForRequestModel()));
   }

@@ -42,10 +42,24 @@ public final class CallWhileLoopStatement<R> extends ProcessDslBase<CallWhileLoo
     return getDslReturnDefinition();
   }
 
+  /**
+   * Holds the loop condition and the statements of a while loop.
+   *
+   * <p><em>For internal use only</em>
+   *
+   * @param predicate Condition that is checked to decide whether to continue the loop
+   * @param statements Statements to be executed in each iteration
+   */
   public record ProcessBranchStatements(
       CompositeProcessStepConditional predicate,
       List<CallableWithinProcessDefinition> statements) {}
 
+  /**
+   * DSL handle for the statements within a while loop. Consumers are called via {@link
+   * #callConsumer(Class)}.
+   *
+   * @param <I> DSL handle that is returned when the loop is ended
+   */
   public final class ProcessBranch<I> extends ProcessDslBase<ProcessBranch<I>, I>
       implements ProcessConsumerCalls<ProcessBranch<I>, I> {
 

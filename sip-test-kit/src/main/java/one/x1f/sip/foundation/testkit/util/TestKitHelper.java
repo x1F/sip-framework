@@ -6,6 +6,7 @@ import static one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.Rou
 import static one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.impl.DirectRouteInvoker.CONNECTOR_ID_EXCHANGE_PROPERTY;
 import static org.apache.camel.builder.ExchangeBuilder.anExchange;
 
+import java.io.Serial;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import one.x1f.sip.foundation.core.util.SIPExchangeHelper;
@@ -30,7 +31,12 @@ import tools.jackson.databind.json.JsonMapper;
 /** Utility class that changes the {@link Exchange} */
 @Slf4j
 public class TestKitHelper extends SIPExchangeHelper {
+  @Serial private static final long serialVersionUID = 1L;
 
+  /**
+   * Prefix that marks an expected body or header value as a JavaScript validation script instead of
+   * a literal value
+   */
   public static final String EVAL_PREFIX = "eval:";
 
   private static final ResourceLimits SCRIPT_LIMITS =
@@ -112,6 +118,17 @@ public class TestKitHelper extends SIPExchangeHelper {
     return exchangeBuilder.build();
   }
 
+  /**
+   * Create exchange from test definition and evaluate scripts.
+   *
+   * <p>In contrast to {@link #parseExchangeProperties(EndpointProperties, CamelContext)}, payloads
+   * defined via <code>eval</code> are evaluated immediately using {@link #evaluateScript(String)},
+   * and the result is placed in the body or header of the exchange.
+   *
+   * @param properties with route id and payload for exchange body
+   * @param camelContext camel context
+   * @return {@link Exchange}
+   */
   public static Exchange parseAndEvaluateExchangeProperties(
       EndpointProperties properties, CamelContext camelContext) {
     if (properties == null) {
@@ -149,6 +166,14 @@ public class TestKitHelper extends SIPExchangeHelper {
     return payloadProperties.getValue();
   }
 
+  /**
+   * Evaluates a JavaScript expression using the GraalVM polyglot engine, without access to the host
+   * environment.
+   *
+   * @param jsScript JavaScript expression
+   * @return Result of the script as string, or <code>null</code> if the script returns no value
+   * @throws SIPFrameworkException if the script fails or returns an unsupported type
+   */
   public static String evaluateScript(String jsScript) {
     try (Context context =
         Context.newBuilder()
@@ -194,6 +219,9 @@ public class TestKitHelper extends SIPExchangeHelper {
         return new ValidationResult(
             false, "Validation script must return true or false, but returned: " + value);
       }
+      if (value.isString()) {
+        return new ValidationResult(true, value.asString());
+      }
       boolean passed = value.asBoolean();
       return new ValidationResult(
           passed, passed ? "Validation script returned true" : "Validation script returned false");
@@ -213,7 +241,8 @@ public class TestKitHelper extends SIPExchangeHelper {
   }
 
   /**
-   * Checks if header is Test Kit specific header
+   * Converts the JSON body of the exchange to an instance of the given class and sets it as new
+   * body.
    *
    * @param inputExchange which body is converted from json to pojo
    * @param mapper for json unmarshalling
@@ -229,6 +258,13 @@ public class TestKitHelper extends SIPExchangeHelper {
     }
   }
 
+  /**
+   * Determines the type a route unmarshals JSON to, by looking for a JSON unmarshal step within the
+   * first choice of the route.
+   *
+   * @param routeDef Route definition to inspect
+   * @return Unmarshal type, or <code>null</code> if none is found
+   */
   public static Class<?> extractUnmarshalClass(RouteDefinition routeDef) {
     for (ProcessorDefinition<?> output : routeDef.getOutputs()) {
       if (output instanceof ChoiceDefinition choiceDef) {

@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.core.apps.declarative;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +28,8 @@ import org.apache.camel.builder.endpoint.StaticEndpointBuilders;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.ComponentScan.Filter;
 
+// some connectors still test the ConnectorOrchestrator API, which is marked for removal
+@SuppressWarnings("removal")
 @SIPIntegrationAdapter
 @ComponentScan(excludeFilters = @Filter(SIPIntegrationAdapter.class))
 public class ScenarioOrchestrationAdapter {
@@ -37,6 +40,7 @@ public class ScenarioOrchestrationAdapter {
   @Data
   @AllArgsConstructor
   public static class ScenarioResponse implements Serializable, Cloneable {
+    @Serial private static final long serialVersionUID = 1L;
 
     public ScenarioResponse(ScenarioResponse response) {
       this.id = response.id;

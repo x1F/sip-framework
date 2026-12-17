@@ -2,15 +2,14 @@ package one.x1f.sip.foundation.testkit.workflow.thenphase.validator.impl.compara
 
 import static java.lang.String.format;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.MapDifference;
 import com.google.common.collect.Maps;
 import java.util.HashMap;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * A comparator for comparing JSON strings, based on Jackson object mapper.
@@ -22,7 +21,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 public class JsonComparator implements StringComparator {
-  private final ObjectMapper mapper = new ObjectMapper();
+  private final JsonMapper mapper = new JsonMapper();
 
   /**
    * Compares two JSON strings for equality.
@@ -39,8 +38,7 @@ public class JsonComparator implements StringComparator {
     }
   }
 
-  private ComparatorResult doCompare(String expected, String actual)
-      throws JsonProcessingException {
+  private ComparatorResult doCompare(String expected, String actual) {
     log.trace(format("Comparing .%n Expected: %s %n Actual: %s ", expected, actual));
     TypeReference<HashMap<String, Object>> type = new TypeReference<>() {};
 

@@ -66,7 +66,7 @@ public class EndpointHealthRegistry {
   }
 
   Optional<EndpointHealthIndicator> healthIndicator(Endpoint endpoint) {
-    log.trace("sip.core.health.lookforindicator_{}", endpoint.getEndpointUri());
+    log.trace("Looking for health indicator for {}", endpoint.getEndpointUri());
 
     Optional<HealthIndicatorMatcher> factoryMatcher =
         healthIndicatorMatchers.stream()
@@ -81,7 +81,7 @@ public class EndpointHealthRegistry {
             .findFirst();
 
     if (!factoryMatcher.isPresent()) {
-      log.trace("sip.core.health.noindicator_{}", endpoint.getEndpointUri());
+      log.trace("No health indicator has been configured for {}", endpoint.getEndpointUri());
     }
 
     return factoryMatcher.map(m -> m.indicator(endpoint));

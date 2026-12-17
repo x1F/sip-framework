@@ -39,6 +39,8 @@ public non-sealed interface InboundConnectorDefinition<T extends OptionalIdentif
    *     org.apache.camel.model.RouteDefinition}).
    * @param routeRegistry Route registry that must be used to register routeIds for the inbound
    *     endpoint(s).
+   * @param declarationsRegistry Declarations registry, e.g. used to register the connector's
+   *     exception handlers
    * @param connectorRegistry Registry containing processors and extensions from connectors
    */
   void defineInboundEndpoints(

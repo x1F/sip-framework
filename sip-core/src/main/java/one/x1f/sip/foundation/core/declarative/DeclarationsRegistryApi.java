@@ -82,6 +82,13 @@ public sealed interface DeclarationsRegistryApi permits DeclarationsRegistry {
    */
   IntegrationScenarioDefinition getCompositeProcessProviderDefinition(String compositeProcessID);
 
+  /**
+   * Returns provider of the composite process as {@link IntegrationScenarioBase}
+   *
+   * @param compositeProcessID id of the process
+   * @return {@link IntegrationScenarioBase}
+   * @see #getCompositeProcessProviderDefinition(String)
+   */
   IntegrationScenarioBase getIntegrationScenarioBase(String compositeProcessID);
 
   /**

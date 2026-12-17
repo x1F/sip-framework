@@ -19,6 +19,8 @@ public interface EventLogCloner {
    */
   @Mapping(target = "message", ignore = true)
   @Mapping(target = "mdc", ignore = true)
+  @Mapping(target = "loggerContext", ignore = true)
+  @Mapping(target = "loggerContextRemoteView", ignore = true)
   @Mapping(
       source = "throwableProxy",
       target = "throwableProxy",

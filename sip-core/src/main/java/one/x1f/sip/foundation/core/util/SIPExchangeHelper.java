@@ -1,8 +1,8 @@
 package one.x1f.sip.foundation.core.util;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.Serial;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
@@ -11,11 +11,13 @@ import org.apache.camel.Exchange;
 import org.apache.camel.Message;
 import org.apache.camel.StreamCache;
 import org.apache.camel.support.DefaultExchangeHolder;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 
 /** Utility class that changes the {@link Exchange} */
 @Slf4j
 public class SIPExchangeHelper extends DefaultExchangeHolder {
+  @Serial private static final long serialVersionUID = 1L;
 
   private static final String SERIALIZABLE_DEFAULT_VALUE = "This is non serializable value";
 
@@ -73,11 +75,10 @@ public class SIPExchangeHelper extends DefaultExchangeHolder {
   }
 
   public static Object reassignNonSerializableValue(String headerName, Object value) {
-    ObjectMapper objectMapper = new ObjectMapper();
     try {
-      objectMapper.writeValue(new ByteArrayOutputStream(), value);
-    } catch (IOException e) {
-      log.debug("sip.core.util.nonserializablevalue_{}", headerName);
+      JSON_MAPPER.writeValue(new ByteArrayOutputStream(), value);
+    } catch (JacksonException e) {
+      log.debug("Value for header {} could not be serialized", headerName);
       return SERIALIZABLE_DEFAULT_VALUE;
     }
     return value;

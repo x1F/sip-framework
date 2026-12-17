@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import one.x1f.sip.foundation.testkit.workflow.thenphase.result.ValidationResult;
 import org.apache.camel.Exchange;
@@ -87,6 +88,28 @@ class CamelHeaderValidatorTest {
     List<ValidationResult> validationResultSubject = headerValidator.execute(result, expected);
 
     assertThat(validationResultSubject.get(0).isSuccess()).isEqualTo(expectedSuccess);
+  }
+
+  @Test
+  void When_execute_With_FailingHeaderBeforePassingScriptHeader_Expect_Fail() {
+    String script = EVAL_PREFIX + "input === 'other-value'";
+    Map<String, Object> headers = new LinkedHashMap<>();
+    headers.put(HEADER_KEY, HEADER_VALUE);
+    headers.put("scriptKey", script);
+    Message resultMessage = mock(Message.class);
+    Message expectedMessage = mock(Message.class);
+    when(result.getMessage()).thenReturn(resultMessage);
+    when(expected.getMessage()).thenReturn(expectedMessage);
+    when(expectedMessage.getHeaders()).thenReturn(headers);
+    when(expectedMessage.getHeader(HEADER_KEY, String.class)).thenReturn(HEADER_VALUE);
+    when(expectedMessage.getHeader("scriptKey", String.class)).thenReturn(script);
+    when(resultMessage.getHeader(HEADER_KEY, String.class)).thenReturn("not matching");
+    when(resultMessage.getHeader("scriptKey", String.class)).thenReturn("other-value");
+
+    var validationResultSubject = headerValidator.execute(result, expected);
+
+    assertThat(validationResultSubject)
+        .contains(new ValidationResult(false, "Header 'scriptKey' has no expected value"));
   }
 
   @Test

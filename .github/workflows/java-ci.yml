@@ -130,6 +130,17 @@ jobs:
           git commit -m "update javadocs"
           git push
 
+  check-archetype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/workflows/actions/java-maven-action
+        with:
+          gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
+      - name: Build adapters generated from the archetype
+        # the archetype integration test needs all other modules installed, see sip-archetype/pom.xml
+        run: mvn ${MAVEN_ARGS} install -DskipTests -Darchetype.test.skip=false
+
   check-spring-boot-version:
     runs-on: ubuntu-latest
     steps:
@@ -189,8 +200,12 @@ jobs:
       - check-snapshot-version
       - check-spring-boot-version
       - check-licenses
+      - check-archetype
     if: ${{ github.ref == 'refs/heads/develop' && github.event.inputs.do-release == 'true' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # OIDC token for the keyless Sigstore signatures
     outputs:
       release-version: ${{ steps.release-step.outputs.version }}
     steps:
@@ -237,7 +252,7 @@ jobs:
           git commit -m "Updated sip-framework version to ${RELEASE_VERSION}"
           git tag -a releases/${RELEASE_VERSION} -m "Released new sip-framework version ${RELEASE_VERSION}"
           echo "::set-output name=version::${RELEASE_VERSION}"
-          mvn ${MAVEN_ARGS} clean deploy -DskipTests -Ppackage-deployment
+          mvn ${MAVEN_ARGS} clean deploy -DskipTests -Ppackage-deployment -Dsigstore.skip=false
           mvn ${MAVEN_ARGS} versions:set -DnextSnapshot=true -DgenerateBackupPoms=false
           SNAPSHOT_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
           mvn ${MAVEN_ARGS} versions:set-property -Dproperty=sip-framework.version -DnewVersion=${SNAPSHOT_VERSION}

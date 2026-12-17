@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.core.declarative.utils;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import one.x1f.sip.foundation.core.declarative.model.ModelMapper;
 
@@ -40,7 +41,11 @@ public class DeclarativeHelperTestModels {
     }
   }
 
-  public static class MyIntegerList extends ArrayList<Integer> {}
+  public static class MyIntegerList extends ArrayList<Integer> {
+    @Serial private static final long serialVersionUID = 1L;
+  }
 
-  public static class MyExtendedIntegerList extends MyIntegerList {}
+  public static class MyExtendedIntegerList extends MyIntegerList {
+    @Serial private static final long serialVersionUID = 1L;
+  }
 }

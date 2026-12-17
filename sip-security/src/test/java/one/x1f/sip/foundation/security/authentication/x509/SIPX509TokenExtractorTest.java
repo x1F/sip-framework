@@ -72,7 +72,7 @@ class SIPX509TokenExtractorTest {
     assertThat(result.getPrincipal()).asString().isEqualTo(EXPECTED_DN);
     ILoggingEvent message = logsList.get(0);
     assertThat(message.getLevel()).isEqualTo(Level.TRACE);
-    assertThat(message.getMessage()).isEqualTo("sip.security.x509.clientcertificate_{}");
+    assertThat(message.getMessage()).isEqualTo("X.509 client authentication certificate: {}");
   }
 
   @Test

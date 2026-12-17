@@ -56,7 +56,7 @@ final class RouteGeneratorForForLoopCallScenarioConsumerDefinition<M> extends Ro
 
                   final var loopDef =
                       routeDefinition.loop(
-                          new ForLoopIterationsExpression(branchStatements.predicate()));
+                          new ForLoopIterationsExpression<>(branchStatements.predicate()));
                   branchStatements
                       .statements()
                       .forEach(statement -> buildRouteForStatement(loopDef, statement));
@@ -70,30 +70,32 @@ final class RouteGeneratorForForLoopCallScenarioConsumerDefinition<M> extends Ro
   }
 
   @RequiredArgsConstructor
-  static class ForLoopIterationsExpression extends ExpressionAdapter {
-    private final ScenarioStepIterations predicate;
+  static class ForLoopIterationsExpression<M> extends ExpressionAdapter {
+    private final ScenarioStepIterations<M> predicate;
 
     @Override
     public Object evaluate(Exchange exchange) {
       return handleIterations(exchange, predicate);
     }
 
-    private int handleIterations(final Exchange exchange, final ScenarioStepIterations iterations) {
-      return new IterationsHandler(iterations).executeIterations(exchange);
+    private int handleIterations(
+        final Exchange exchange, final ScenarioStepIterations<M> iterations) {
+      return new IterationsHandler<>(iterations).executeIterations(exchange);
     }
   }
 
   @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
-  static class IterationsHandler {
-    private final ScenarioStepIterations iterations;
+  static class IterationsHandler<M> {
+    private final ScenarioStepIterations<M> iterations;
 
     @Handler
     public int executeIterations(final Exchange exchange) {
-      final ScenarioOrchestrationContext context = retrieveOrchestrationContext(exchange);
+      final ScenarioOrchestrationContext<M> context = retrieveOrchestrationContext(exchange);
       return iterations.determineIterations(context);
     }
 
-    private ScenarioOrchestrationContext retrieveOrchestrationContext(final Exchange exchange) {
+    @SuppressWarnings("unchecked") // the exchange property holds the context of this scenario
+    private ScenarioOrchestrationContext<M> retrieveOrchestrationContext(final Exchange exchange) {
       final var context =
           Objects.requireNonNull(
               exchange.getProperty(

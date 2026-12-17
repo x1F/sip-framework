@@ -52,7 +52,7 @@ public class MarkdownFilesContributor implements InfoContributor {
     }
 
     if (mdFiles.isEmpty()) {
-      log.warn("sip.core.actuator.info.missingmdfiles");
+      log.warn("There are no markdown (.md) files");
     }
     return mdFiles;
   }

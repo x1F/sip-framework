@@ -24,8 +24,11 @@ import org.apache.camel.model.RoutesDefinition;
  * specify the connector. The configuration of the inbound endpoint is done by overriding {@link
  * #defineInitiatingEndpoint()}.
  *
- * @see ConnectorBase#defineTransformationOrchestrator() Infos on attaching transformation between
- *     domain models of connector and integration scenario
+ * @see one.x1f.sip.foundation.core.declarative.annotation.connector.extension.RequestExtension
+ *     Attaching steps to the request or response flow
+ * @see one.x1f.sip.foundation.core.declarative.annotation.connector.extension.RequestProcessor
+ *     Attaching processors, such as transformations between the domain models of connector and
+ *     integration scenario
  * @see InboundConnector
  */
 public abstract class GenericInboundConnectorBase extends InboundConnectorBase

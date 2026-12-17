@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.core.trace;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -8,6 +9,9 @@ import lombok.Data;
 /** Wraps a set of ordered exchange ids used for tracing */
 @Data
 public class TraceSet implements Serializable {
+  @Serial private static final long serialVersionUID = 1L;
+
+  @SuppressWarnings("serial") // always holds a LinkedHashSet
   private Set<String> exchangeIds = new LinkedHashSet<>();
 
   public TraceSet() {}
