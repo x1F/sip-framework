@@ -71,8 +71,16 @@ Set `spring.jackson.use-jackson2-defaults=true` to keep Spring Boot 3 behaviour 
 ### ObjectMapper to JsonMapper in the framework
 
 The framework now works with the Jackson 3 `JsonMapper` (`tools.jackson.databind.json.JsonMapper`) and the
-`camel-jackson3` data formats. `SIPExchangeHelper` uses its own `JsonMapper`, and the Test Kit uses the `JsonMapper`
-bean that Spring Boot auto-configures.
+`camel-jackson3` data formats. `SIPExchangeHelper`, the basic authentication file validator of `sip-security` and the
+JSON comparison of the Test Kit use their own `JsonMapper`, and the Test Kit otherwise uses the `JsonMapper` bean that
+Spring Boot auto-configures.
+
+`sip-integration-starter` no longer brings `jackson-datatype-jsr310`, and `sip-core` no longer brings
+`jackson-module-jsonSchema`; both are Jackson 2 modules. Jackson 2 itself (`com.fasterxml.jackson.databind`) is
+still on the classpath, because Camel's OpenAPI support (`camel-openapi-java`) depends on it. Code in your adapter
+that still uses Jackson 2 therefore compiles, but neither Spring Boot nor SIP uses it: a Jackson 2 `ObjectMapper`
+bean, a `JavaTimeModule` registration or a Jackson 2 serializer has no effect. Search your adapter for
+`com.fasterxml.jackson.databind` and `com.fasterxml.jackson.core` to find such code.
 
 ```java
 // Before (Jackson 2)

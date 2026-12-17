@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import org.apache.camel.*;
@@ -61,6 +62,18 @@ class SIPExchangeHelperTest {
 
     // assert
     assertThat(actual).isEqualTo(SERIALIZABLE_DEFAULT_VALUE);
+  }
+
+  @Test
+  void GIVEN_javaTimeValue_WHEN_reassignNonSerializableValue_THEN_expectValueKept() {
+    // arrange
+    LocalDate value = LocalDate.of(2026, 12, 17);
+
+    // act
+    Object actual = SIPExchangeHelper.reassignNonSerializableValue("test", value);
+
+    // assert
+    assertThat(actual).isSameAs(value);
   }
 
   @Test

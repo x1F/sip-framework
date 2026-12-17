@@ -1,6 +1,5 @@
 package one.x1f.sip.foundation.security.authentication.basic;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
@@ -12,6 +11,7 @@ import one.x1f.sip.foundation.security.config.SecurityConfigProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * The file-based basic auth validator reads a given json file in this format:
@@ -33,7 +33,7 @@ import org.springframework.stereotype.Component;
 public class SIPBasicAuthFileValidator
     implements SIPTokenValidator<SIPBasicAuthAuthenticationToken> {
 
-  private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+  private static final JsonMapper JSON_MAPPER = new JsonMapper();
 
   private final Map<String, String> userPwMap = new HashMap<>();
 
@@ -52,11 +52,10 @@ public class SIPBasicAuthFileValidator
               .getValidation()
               .getFilePath()
               .getFile();
-      OBJECT_MAPPER
+      JSON_MAPPER
           .readTree(file)
-          .elements()
-          .forEachRemaining(
-              e -> userPwMap.put(e.get("username").textValue(), e.get("password").textValue()));
+          .forEach(
+              e -> userPwMap.put(e.get("username").stringValue(), e.get("password").stringValue()));
     } catch (Exception e) {
       throw new SIPFrameworkException(
           "Basic authentication users file could not be parsed properly", e);

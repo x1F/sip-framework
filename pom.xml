@@ -60,7 +60,6 @@
         <!-- manage all versions via properties, so that they can be overridden in a project if necessary -->
         <spring.boot.version>4.2.0</spring.boot.version>
         <camel.version>4.22.3</camel.version>
-        <jackson-jsr310.version>2.21.8</jackson-jsr310.version> <!-- Maintain with jackson-2-bom.version of Spring Boot -->
         <springdoc-openapi-starter-common.version>3.0.3</springdoc-openapi-starter-common.version>
         <springdoc-openapi-starter-webmvc-ui.version>3.0.3</springdoc-openapi-starter-webmvc-ui.version>
         <swagger-annotation.version>2.2.54</swagger-annotation.version>
@@ -360,11 +359,6 @@
                 <groupId>javax.xml.bind</groupId>
                 <artifactId>jaxb-api</artifactId>
                 <version>${jaxb-api.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.datatype</groupId>
-                <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>${jackson-jsr310.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.springdoc</groupId>
