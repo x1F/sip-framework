@@ -11,7 +11,7 @@ sip.core:
       connector: false
       connector-extension: false
   actuator:
-    endpoints: adapterroutes,tracing
+    endpoints: adapterroutes
     adapter-routes:
       enabled: true
     extensions:

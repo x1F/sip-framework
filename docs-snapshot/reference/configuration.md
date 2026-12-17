@@ -69,7 +69,7 @@ and [SIP Details in actuator info endpoint](../operations/core-features.md#sip-d
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `sip.core.actuator.endpoints` | string | `adapterroutes,tracing` | Actuator endpoint ids that SIP appends to `management.endpoints.web.exposure.include`, unless that key is `*`. SIP reads this value from its shipped default file only, so setting it in your adapter has no effect. |
+| `sip.core.actuator.endpoints` | string | `adapterroutes` | Actuator endpoint ids that SIP appends to `management.endpoints.web.exposure.include`, unless that key is `*`. SIP reads this value from its shipped default file only, so setting it in your adapter has no effect. |
 | `sip.core.actuator.adapter-routes.enabled` | boolean | `true` | Registers the `/actuator/adapterroutes` endpoint, which lists the routes and starts, stops, suspends, resumes or resets them. |
 | `sip.core.actuator.extensions.health.enabled` | boolean | `true` | Registers the SIP health indicators for external endpoints (HTTP(S), JMS, FTP, SFTP and FTPS). Requires the Actuator health endpoint to be available. |
 | `sip.core.actuator.extensions.info.enabled` | boolean | `true` | Adds the adapter name, adapter version, SIP Framework version and the adapter's Markdown files to `/actuator/info`. Requires the Actuator info endpoint to be available. |

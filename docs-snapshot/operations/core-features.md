@@ -151,7 +151,7 @@ More detailed info view for only one exact route can be seen by providing route 
 GET /actuator/adapterroutes/{routeId}
 ```
 
-The following operations (case sensitive) can be executed per route, for all route:
+The following operations can be executed per route, or for all routes. The operation names are not case sensitive:
 
 - start
 - stop
