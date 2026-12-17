@@ -46,7 +46,7 @@ class CamelHeaderValidatorTest {
     when(resultMessage.getHeader(HEADER_KEY, String.class)).thenReturn(HEADER_VALUE);
     when(expectedMessage.getHeader(HEADER_KEY, String.class)).thenReturn(HEADER_VALUE);
     ValidationResult validationResultSuccessful =
-        new ValidationResult(true, "Header validation successful");
+        new ValidationResult(true, "Header validation successful: 0 passed, 0 failed");
 
     ValidationResult validationResultSubject = headerValidator.execute(result, expected);
 
@@ -62,7 +62,7 @@ class CamelHeaderValidatorTest {
     when(resultMessage.getHeader(HEADER_KEY, String.class)).thenReturn("none");
     when(expectedMessage.getHeaders()).thenReturn(expectedHeaders);
     ValidationResult validationResult =
-        new ValidationResult(false, "Header validation unsuccessful");
+        new ValidationResult(false, "Header validation unsuccessful: 0 passed, 1 failed");
 
     ValidationResult validationResultSubject = headerValidator.execute(result, expected);
 
@@ -99,7 +99,8 @@ class CamelHeaderValidatorTest {
     ValidationResult validationResultSubject = headerValidator.execute(result, expected);
 
     assertThat(validationResultSubject)
-        .isEqualTo(new ValidationResult(false, "Header validation unsuccessful"));
+        .isEqualTo(
+            new ValidationResult(false, "Header validation unsuccessful: 0 passed, 1 failed"));
   }
 
   @Test

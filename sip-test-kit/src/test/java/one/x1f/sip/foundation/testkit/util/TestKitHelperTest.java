@@ -239,13 +239,12 @@ class TestKitHelperTest {
 
     // assert
     assertThat(result.isSuccess()).isEqualTo(expected);
-    assertThat(result.getMessage()).isEqualTo("Validation script was evaluated as a boolean");
   }
 
   @Test
-  void GIVEN_noInput_WHEN_evaluateValidationScript_THEN_expectInputUndefined() {
+  void GIVEN_noInput_WHEN_evaluateValidationScript_THEN_expectInputNull() {
     // act
-    ValidationResult result = evaluateValidationScript("typeof input === 'undefined'", null);
+    ValidationResult result = evaluateValidationScript("input === null", null);
 
     // assert
     assertThat(result.isSuccess()).isTrue();
@@ -257,7 +256,11 @@ class TestKitHelperTest {
     ValidationResult result = evaluateValidationScript("'message: ' + input", "value");
 
     // assert
-    assertThat(result).isEqualTo(new ValidationResult(true, "message: value"));
+    assertThat(result)
+        .isEqualTo(
+            new ValidationResult(
+                false,
+                "Validation script must return true or false, but returned: message: value"));
   }
 
   @Test

@@ -22,6 +22,7 @@ import org.apache.camel.model.dataformat.JsonDataFormat;
 import org.apache.commons.lang3.StringUtils;
 import org.graalvm.polyglot.Context;
 import org.graalvm.polyglot.PolyglotException;
+import org.graalvm.polyglot.ResourceLimits;
 import org.graalvm.polyglot.Value;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
@@ -31,6 +32,9 @@ import tools.jackson.databind.json.JsonMapper;
 public class TestKitHelper extends SIPExchangeHelper {
 
   public static final String EVAL_PREFIX = "eval:";
+
+  private static final ResourceLimits SCRIPT_LIMITS =
+      ResourceLimits.newBuilder().statementLimit(1_000_000, null).build();
 
   /**
    * Get route id from the {@link Exchange}
@@ -179,19 +183,20 @@ public class TestKitHelper extends SIPExchangeHelper {
 
   public static ValidationResult evaluateValidationScript(String jsScript, String input) {
     try (Context context =
-        Context.newBuilder()
+        Context.newBuilder("js")
             .allowAllAccess(false)
+            .resourceLimits(SCRIPT_LIMITS)
             .option("engine.WarnInterpreterOnly", "false")
             .build()) {
-      if (StringUtils.isNotEmpty(input)) {
-        context.getBindings("js").putMember("input", input);
-      }
+      context.getBindings("js").putMember("input", input);
       Value value = context.eval("js", jsScript);
-      if (value.isBoolean()) {
+      if (!value.isBoolean()) {
         return new ValidationResult(
-            value.asBoolean(), "Validation script was evaluated as a boolean");
+            false, "Validation script must return true or false, but returned: " + value);
       }
-      return new ValidationResult(true, value.asString());
+      boolean passed = value.asBoolean();
+      return new ValidationResult(
+          passed, passed ? "Validation script returned true" : "Validation script returned false");
     } catch (PolyglotException e) {
       return new ValidationResult(false, e.getMessage());
     }

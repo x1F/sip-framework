@@ -3,7 +3,8 @@ package one.x1f.sip.foundation.testkit.workflow.thenphase.validator.impl;
 import static one.x1f.sip.foundation.testkit.util.TestKitHelper.EVAL_PREFIX;
 import static one.x1f.sip.foundation.testkit.util.TestKitHelper.evaluateValidationScript;
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import one.x1f.sip.foundation.testkit.util.RegexUtil;
 import one.x1f.sip.foundation.testkit.workflow.thenphase.result.ValidationResult;
@@ -25,31 +26,38 @@ public class CamelHeaderValidator implements ExchangeValidator {
    */
   @Override
   public ValidationResult execute(Exchange executionResult, Exchange expectedResponse) {
-    AtomicBoolean result = new AtomicBoolean(true);
-    expectedResponse
-        .getMessage()
-        .getHeaders()
-        .forEach(
-            (key, value) -> {
-              String expectedHeaderValue =
-                  expectedResponse.getMessage().getHeader(key, String.class);
-              String actualHeaderValue = executionResult.getMessage().getHeader(key, String.class);
-              if (expectedHeaderValue == null) {
-                result.set(false);
-              } else if (expectedHeaderValue.startsWith(EVAL_PREFIX)) {
-                var evaluationResult =
-                    evaluateValidationScript(
-                        expectedHeaderValue.substring(EVAL_PREFIX.length()), actualHeaderValue);
+    int passed = 0;
+    List<String> failedHeaders = new ArrayList<>();
 
-                result.set(evaluationResult.isSuccess());
-              } else if (!RegexUtil.compare((String) value, actualHeaderValue)) {
-                result.set(false);
-              }
-            });
+    for (String key : expectedResponse.getMessage().getHeaders().keySet()) {
+      String expectedHeaderValue = expectedResponse.getMessage().getHeader(key, String.class);
+      String actualHeaderValue = executionResult.getMessage().getHeader(key, String.class);
 
-    return new ValidationResult(
-        result.get(),
-        result.get() ? "Header validation successful" : "Header validation unsuccessful");
+      boolean headerPassed;
+      if (expectedHeaderValue == null) {
+        headerPassed = false;
+      } else if (expectedHeaderValue.startsWith(EVAL_PREFIX)) {
+        headerPassed =
+            evaluateValidationScript(
+                    expectedHeaderValue.substring(EVAL_PREFIX.length()), actualHeaderValue)
+                .isSuccess();
+      } else {
+        headerPassed = RegexUtil.compare(expectedHeaderValue, actualHeaderValue);
+      }
+
+      if (headerPassed) {
+        passed++;
+      } else {
+        failedHeaders.add(key);
+      }
+    }
+
+    boolean success = failedHeaders.isEmpty();
+    String message =
+        String.format(
+            "Header validation %s: %d passed, %d failed",
+            success ? "successful" : "unsuccessful", passed, failedHeaders.size());
+    return new ValidationResult(success, message);
   }
 
   @Override
