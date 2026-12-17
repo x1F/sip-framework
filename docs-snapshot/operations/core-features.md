@@ -332,7 +332,7 @@ SIP Framework - Adapter partner-adapter 2.3.0 started and ready
   Version          2.3.0
   SIP Framework    5.0.0
   Build time       2026-12-17T08:15:30.123Z
-  Build commit     3f2a9c1
+  Build commit     3f2a9c1 (branch main)
   Build SHA        3f2a9c1e5b7d4a0f9e8c6b2d1a7f5e3c9b8d4a2e
   Runtime          Java 21.0.5+11-LTS (Eclipse Adoptium), Spring Boot 4.2.0, Apache Camel 4.22.3
   Active profiles  prod
@@ -373,12 +373,31 @@ The `ADAPTER` part contains:
   creates. Adapters generated with the SIP archetype already contain this goal. Without the file,
   the name is taken from `spring.application.name`, and a `Build info` line explains what is
   missing.
-- **Build commit, build SHA and other build details**, if the build provides them. Every additional
-  property of `build-info.properties` is listed, except for unresolved placeholders such as
-  `${env.GIT_COMMIT}`. The keys `commit` and `sha` are shown as `Build commit` and `Build SHA`. If
-  the build does not set `commit` or `sha`, they are taken from `git.properties`, if the adapter
-  contains it, for example from the `git-commit-id-maven-plugin`. To pass the commit from the CI
-  pipeline, add it to the `additionalProperties` of the `build-info` goal:
+- **Build commit and build SHA**, if the adapter contains `git.properties`. The recommended way to
+  create it is the `git-commit-id-maven-plugin`. The `spring-boot-starter-parent`, which the
+  `sip-starter-parent` extends, already manages its version and configures it to write
+  `git.properties` into the adapter jar, so adding the plugin to the adapter's `pom.xml` is enough:
+
+    ```xml
+    <plugin>
+        <groupId>io.github.git-commit-id</groupId>
+        <artifactId>git-commit-id-maven-plugin</artifactId>
+        <configuration>
+            <!-- do not fail builds without a .git directory, for example in a Docker build -->
+            <failOnNoGitDirectory>false</failOnNoGitDirectory>
+        </configuration>
+    </plugin>
+    ```
+
+    The plugin reads the commit from the `.git` directory of the checkout, so the pipeline needs no
+    special handling. A shallow clone is enough. If the pipeline checks out a commit instead of a
+    branch, the plugin takes the branch name from the variables of common CI servers, such as
+    Jenkins, GitLab CI and GitHub Actions. Spring Boot also adds the commit to `/actuator/info`.
+
+- **Other build details**. Every additional property of `build-info.properties` is listed, except
+  for unresolved placeholders such as `${env.GIT_COMMIT}`. If the build has no `.git` directory, the
+  pipeline can pass the commit this way instead. The keys `commit` and `sha` are shown as
+  `Build commit` and `Build SHA`, and take precedence over `git.properties`:
 
     ```xml
     <plugin>
@@ -393,8 +412,9 @@ The `ADAPTER` part contains:
                 <configuration>
                     <additionalProperties>
                         <sipFrameworkVersion>${project.parent.version}</sipFrameworkVersion>
-                        <commit>${env.GIT_COMMIT_SHORT}</commit>
-                        <sha>${env.GIT_COMMIT}</sha>
+                        <!-- for example the GitLab CI variables -->
+                        <commit>${env.CI_COMMIT_SHORT_SHA}</commit>
+                        <sha>${env.CI_COMMIT_SHA}</sha>
                     </additionalProperties>
                 </configuration>
             </execution>
