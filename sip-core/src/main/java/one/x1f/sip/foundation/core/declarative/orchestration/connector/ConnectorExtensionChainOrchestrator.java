@@ -343,6 +343,8 @@ public final class ConnectorExtensionChainOrchestrator
         UseResponseModelMapper::value);
   }
 
+  @SuppressWarnings(
+      "rawtypes") // the value() of @UseRequestModelMapper/@UseResponseModelMapper is raw
   private <T extends Annotation> void registerMapperProcessor(
       ApplicationContext context,
       final ConnectorDefinition connector,
@@ -446,7 +448,7 @@ public final class ConnectorExtensionChainOrchestrator
       Map<String, ConnectorExtensionRegistryEntry> registry) {
     final var extension =
         ConnectorExtension.class.isAssignableFrom(method.getReturnType())
-            ? (ConnectorExtension) method.invoke(connector, null)
+            ? (ConnectorExtension) method.invoke(connector)
             : new MethodBasedConnectorExtension(connector, method);
     final var registryEntry = new ConnectorExtensionRegistryEntry(extension, method, registry);
     storeInRegistry(registryEntry, registry);
@@ -459,7 +461,7 @@ public final class ConnectorExtensionChainOrchestrator
       final Map<String, ConnectorExtensionRegistryEntry> registry) {
     final var processor =
         ConnectorProcessor.class.isAssignableFrom(method.getReturnType())
-            ? (ConnectorExtension) method.invoke(connector, null)
+            ? (ConnectorExtension) method.invoke(connector)
             : new MethodBasedConnectorProcessor(connector, method);
     final var registryEntry = new ConnectorExtensionRegistryEntry(processor, method, registry);
     storeInRegistry(registryEntry, registry);

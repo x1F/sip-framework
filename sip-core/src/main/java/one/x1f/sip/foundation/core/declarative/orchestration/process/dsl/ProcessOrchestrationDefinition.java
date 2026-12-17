@@ -129,7 +129,7 @@ public class ProcessOrchestrationDefinition
    */
   public ProcessOrchestrationDefinition process(CompositeProcessTransformer requestPreparation) {
     CallProcess<ProcessOrchestrationDefinition> def =
-        new CallProcess(self(), getCompositeProcess());
+        new CallProcess<>(self(), getCompositeProcess());
     steps.add(def);
     return def.process(requestPreparation);
   }
