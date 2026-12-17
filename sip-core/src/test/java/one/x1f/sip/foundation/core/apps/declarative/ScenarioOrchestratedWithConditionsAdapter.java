@@ -28,6 +28,8 @@ import org.apache.camel.builder.endpoint.StaticEndpointBuilders;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 
+// some connectors still test the ConnectorOrchestrator API, which is marked for removal
+@SuppressWarnings("removal")
 @SIPIntegrationAdapter
 @ComponentScan(excludeFilters = @ComponentScan.Filter(SIPIntegrationAdapter.class))
 public class ScenarioOrchestratedWithConditionsAdapter {

@@ -33,6 +33,15 @@ public class CDMValidator implements Processor {
   private final Class<?> centralDomainModel;
   private final String exceptionMessage;
 
+  /**
+   * Creates a validator for the given connector and model.
+   *
+   * @param scenario Id of the integration scenario
+   * @param connector Id of the connector
+   * @param centralDomainModel Expected model class
+   * @param exceptionMessage Message format used if validation fails, e.g. {@link
+   *     #TO_CDM_EXCEPTION_MESSAGE} or {@link #FROM_CDM_EXCEPTION_MESSAGE}
+   */
   public CDMValidator(
       String scenario, String connector, Class<?> centralDomainModel, String exceptionMessage) {
     this.scenario = scenario;

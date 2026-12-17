@@ -36,10 +36,24 @@ public final class CallForLoopStatement<R> extends ProcessDslBase<CallForLoopSta
     return getDslReturnDefinition();
   }
 
+  /**
+   * Holds the iterations expression and the statements of a for loop.
+   *
+   * <p><em>For internal use only</em>
+   *
+   * @param iterations Expression determining the number of iterations
+   * @param statements Statements to be executed in each iteration
+   */
   public record ProcessBranchStatements(
       CompositeProcessStepIterations iterations,
       List<CallableWithinProcessDefinition> statements) {}
 
+  /**
+   * DSL handle for the statements within a for loop. Consumers are called via {@link
+   * #callConsumer(Class)}.
+   *
+   * @param <I> DSL handle that is returned when the loop is ended
+   */
   public final class ProcessBranch<I> extends ProcessDslBase<ProcessBranch<I>, I>
       implements ProcessConsumerCalls<ProcessBranch<I>, I> {
 

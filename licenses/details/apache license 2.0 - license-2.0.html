@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="">
   <link rel="apple-touch-icon" sizes="57x57" href="/favicons/apple-touch-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="/favicons/apple-touch-icon-60x60.png">
   <link rel="apple-touch-icon" sizes="72x72" href="/favicons/apple-touch-icon-72x72.png">
@@ -26,7 +25,7 @@
   <meta name="msapplication-config" content="/favicons/browserconfig.xml">
   <meta name="theme-color" content="#282661">
 
-  <title>Apache License, Version 2.0 | Apache Software Foundations</title>
+  <title>Apache License, Version 2.0 | Apache Software Foundation</title>
   <link href="/css/Montserrat-300-600-800.css" async rel="stylesheet">
   <link href="/css/OpenSans.css" async rel="stylesheet">
   <link href="/css/min.bootstrap.css" async rel="stylesheet">
@@ -43,7 +42,7 @@ dt:hover > .headerlink, p:hover > .headerlink, td:hover > .headerlink, h1:hover 
 
   <!-- pagefind search -->
   <link href="/_pagefind/pagefind-ui.css" rel="stylesheet">
-  <script src="/_pagefind/pagefind-ui.js" defer type="text/javascript"></script>
+  <script src="/_pagefind/pagefind-ui.js" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', (event) => {
         new PagefindUI({ element: "#pagefind-search" });
@@ -89,8 +88,8 @@ s=d.getElementsByTagName('script')[0];
 <body >
   
   <!-- Navigation -->
-  <header id="top-header">
-    <div class="header-banner">
+  <header id="top-header" data-pagefind-ignore="all">
+    <div class="header-banner hidden">
         <div class="inner text-center">
             <p>Introducing The ASF’s New Logo <a href="https://news.apache.org/foundation/entry/introducing-the-asfs-new-logo" target="_blank">Read Now</a></p>
         </div>
@@ -122,6 +121,7 @@ s=d.getElementsByTagName('script')[0];
                     <li role="none"><a role="menuitem" href="/community-resources/">Community Resources</a></li>
                     <li role="none"><a role="menuitem" href="https://communityovercode.org/" target="_blank">Community Over Code</a></li>
                     <li role="none"><a role="menuitem" href="https://events.apache.org/" target="_blank">Events</a></li>
+                    <li role="none"><a role="menuitem" href="/foundation/buy_stuff">ASF Merchandise</a></li>
                 </ul>
                 </li>
                 <li class="dropdown">
@@ -140,8 +140,6 @@ s=d.getElementsByTagName('script')[0];
                 <ul class="dropdown-menu" role="menu">
                     <li role="none"><a role="menuitem" href="https://downloads.apache.org/" target="_blank">Distributions</a></li>
                     <li role="none"><a role="menuitem" href="https://projects.apache.org/releases.html" target="_blank">Releases</a></li>
-                    <li role="none"><a role="menuitem" href="https://status.apache.org/" target="_blank">Infrastructure Status</a></li>
-                    <li role="none"><a role="menuitem" href="https://infra-reports.apache.org/#uptime" target="_blank">Infrastructure Statistics</a></li>
                 </ul>
                 </li>
                 <li class="dropdown">
@@ -160,11 +158,14 @@ s=d.getElementsByTagName('script')[0];
                 <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button">Resources &amp; Tools&nbsp;<span class="caret"></span></a>
                 <ul class="dropdown-menu" role="menu">
                     <li role="none"><a role="menuitem" href="/dev/">Developer Information</a></li>
+                    <li role="none"><a role="menuitem" href="https://ospo.apache.org/" target="_blank">ASF OSPO</a></li>
                     <li role="none"><a role="menuitem" href="https://cwiki.apache.org/" target="_blank" >Wiki</a></li>
                     <li role="none"><a role="menuitem" href="https://issues.apache.org/" target="_blank" >Issues</a></li>
                     <li role="none"><a role="menuitem" href="https://infra.apache.org/slack.html" target="_blank" >Slack</a></li>
                     <li role="none"><a role="menuitem" href="https://selfserve.apache.org/" target="_blank" >Self Serve Portal</a></li>
                     <li role="none"><a role="menuitem" href="https://infra.apache.org/" target="_blank" >Infrastructure</a></li>
+                    <li role="none"><a role="menuitem" href="https://status.apache.org/" target="_blank">Infrastructure Status</a></li>
+                    <li role="none"><a role="menuitem" href="https://infra-reports.apache.org/#uptime" target="_blank">Infrastructure Statistics</a></li>
                     <li role="none"><a role="menuitem" href="https://whimsy.apache.org/" target="_blank" >Whimsy</a></li>
                     <li role="none"><a role="menuitem" href="/foundation/press/kit/">Brand Guidelines</a></li>
                     <li role="none"><a role="menuitem" href="/logos/">Project Logos</a></li>
@@ -202,7 +203,7 @@ s=d.getElementsByTagName('script')[0];
     </div>
   </header>
      <!-- Script is to make the input field ready as soon as user click the search button-->
-      <!-- script could be simplyfy and shorten in length bootstrap framework  -->
+      <!-- script could be simplified and shorten in length bootstrap framework  -->
      <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Using Bootstrap's event system for dropdowns
@@ -219,15 +220,15 @@ s=d.getElementsByTagName('script')[0];
     </script>
     <!-- 
          Default Page Hero section
-         Home page is exlcuded because it has a more custom design
+         Home page is excluded because it has a more custom design
      -->
-        <!-- If hero property is set in the markdown file, we use it in the hero section -->
+        <!-- If hero property is set in the Markdown file, we use it in the hero section -->
             <div class="hero bg-navy">
-        <!-- If no hero property is set in the markdown file, we check if a hero image is specified -->
+        <!-- If no hero property is set in the Markdown file, we check if a hero image is specified -->
                 <div class="inner inner--default py-large flex flex-vertical-center no-flex-600">
                     <div class="flex-2 hero-title">
-                        <!-- if page_heading property is set in markdown file, we use that for the h1 -->
-                        <!-- if no page_heading property is set in markdown file, we use page title for the h1 -->
+                        <!-- if page_heading property is set in Markdown file, we use that for the h1 -->
+                        <!-- if no page_heading property is set in Markdown file, we use page title for the h1 -->
                             <h1>Apache License, Version 2.0</h1>
                     </div>
                         <div class="flex-1 hero-image hero-icon hide-600"><img src="/images/oakleaf.svg" alt="ASF Oak Leaf Icon"></div>
@@ -244,6 +245,8 @@ s=d.getElementsByTagName('script')[0];
 reliable and long-lived software products through collaborative, open-source software development.</p>
 <p>All packages produced by the ASF are implicitly licensed under the Apache
 License, Version 2.0, unless otherwise explicitly stated.</p>
+<p>Only the English text of the Apache License is authoritative. See our FAQ for
+<a href="/foundation/license-faq.html#translations">translations provided for convenience without ASF endorsement</a>.</p>
 <div style="margin: 3em 10%; font-family:serif;text-align:justify; border: 1px solid black; padding: 2em;   box-shadow: 4px 8px #888888;">
 <p style="text-align:center">
 <strong>Apache License<br/>Version 2.0, January 2004<br/></strong>
@@ -432,12 +435,12 @@ limitations under the License.
   </div>
   <!-- Footer -->
    <!-- Bump -->
-  <footer class="bg-primary">
+  <footer class="bg-primary" data-pagefind-ignore="all">
     <div class="inner py-xl">
         <div class="flex gap-large mb-large flex-column-800">
             <div class="flex-1 flex flex-column gap-medium">
                 <img src="/images/asf_logo_full_horizontal_white.svg" width="300" alt="ASF White Logo">
-                <p>Apache and the Apache logo are trademarks of The Apache Software Foundation. </p>
+                <p>Apache and the Apache logo are registered trademarks of The Apache Software Foundation.</p>
                 <p>The Apache® Software Foundation is a 501(c)(3) nonprofit organization. Tax ID # 47-0825376</p>
                 <div class="mb-medium">
                     <a href="https://donate.apache.org/48ff" target="_blank" class="btn btn--white" onclick="_paq.push(['trackEvent', 'click', 'SponsorASF Button']);">Donate</a>
@@ -448,7 +451,8 @@ limitations under the License.
                     <a target="_blank" href="https://www.linkedin.com/company/the-apache-software-foundation/"><img src="/images/linkedin-icon.png" alt="linkedIn icon"></a>
                     <a target="_blank" href="https://www.youtube.com/c/TheApacheFoundation"><img src="/images/youtube-icon.svg" alt="youtube icon"></a>
                     <a target="_blank" href="https://twitter.com/TheASF"><img src="/images/x-icon.svg" alt="X icon"></a>
-                    <a target="_blank" href="https://bsky.app/profile/apache.org"><img src="/images/bluesky-icon.png" alt="Blueskey icon"></a>
+                    <a target="_blank" href="https://bsky.app/profile/apache.org"><img src="/images/bluesky-icon.png" alt="Bluesky icon"></a>
+                    <a target="_blank" href="https://fosstodon.org/@TheASF" rel="me"><img src="/images/mastodon-icon.png" alt="Mastodon icon"></a>
                 </div>
             </div>
             <div class="flex-1 flex gap-medium flex-column-600">
@@ -462,6 +466,7 @@ limitations under the License.
                             <li role="none"><a role="menuitem" href="/community-resources/">Community Resources</a></li>
                             <li role="none"><a role="menuitem" href="https://communityovercode.org/" target="_blank">Community Over Code</a></li>
                             <li role="none"><a role="menuitem" href="https://events.apache.org/" target="_blank">Events</a></li>
+                            <li role="none"><a role="menuitem" href="/foundation/buy_stuff">ASF Merchandise</a></li>
                         </ul>
                     </div>
                     <div class="footer-nav-group">
@@ -492,11 +497,14 @@ limitations under the License.
                         <h5 class="white">Resources &amp; Tools</h5>
                         <ul class="list-unstyled white" role="menu">
                             <li role="none"><a role="menuitem" href="/dev/">Developer Information</a></li>
+                            <li role="none"><a role="menuitem" href="https://ospo.apache.org/" target="_blank">ASF OSPO</a></li>
                             <li role="none"><a role="menuitem" href="https://cwiki.apache.org/" target="_blank" >Wiki</a></li>
                             <li role="none"><a role="menuitem" href="https://issues.apache.org/" target="_blank" >Issues</a></li>
                             <li role="none"><a role="menuitem" href="https://infra.apache.org/slack.html" target="_blank" >Slack</a></li>
                             <li role="none"><a role="menuitem" href="https://selfserve.apache.org/" target="_blank" >Self Serve Portal</a></li>
                             <li role="none"><a role="menuitem" href="https://infra.apache.org/" target="_blank" >Infrastructure</a></li>
+                             <li role="none"><a role="menuitem" href="https://status.apache.org/" target="_blank">Infrastructure Status</a></li>
+                            <li role="none"><a role="menuitem" href="https://infra-reports.apache.org/#uptime" target="_blank">Infrastructure Statistics</a></li>
                             <li role="none"><a role="menuitem" href="https://whimsy.apache.org/" target="_blank" >Whimsy</a></li>
                             <li role="none"><a role="menuitem" href="/foundation/press/kit/">Brand Guidelines</a></li>
                             <li role="none"><a role="menuitem" href="/logos/">Project Logos</a></li>
@@ -509,8 +517,6 @@ limitations under the License.
                         <ul class="list-unstyled white" role="menu">
                             <li role="none"><a role="menuitem" href="https://downloads.apache.org/" target="_blank">Distributions</a></li>
                             <li role="none"><a role="menuitem" href="https://projects.apache.org/releases.html" target="_blank">Releases</a></li>
-                            <li role="none"><a role="menuitem" href="https://status.apache.org/" target="_blank">Infrastructure Status</a></li>
-                            <li role="none"><a role="menuitem" href="https://infra-reports.apache.org/#uptime" target="_blank">Infrastructure Statistics</a></li>
                         </ul>
                     </div>
                     <div class="footer-nav-group">
@@ -531,7 +537,7 @@ limitations under the License.
                 </div>
             </div>
         </div>
-        <p class="text-center">Copyright &#169; 2025 The Apache Software Foundation, Licensed under the <a class="white" href="/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.</p>
+        <p class="text-center">Copyright &#169; 2026 The Apache Software Foundation, Licensed under the <a class="white" href="/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.</p>
     </div>
   </footer>
 

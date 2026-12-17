@@ -16,6 +16,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+@SuppressWarnings({"rawtypes", "unchecked"}) // generic framework types used raw or mocked in tests
 class BaseMappingRouteTransformerTest {
 
   static InboundConnectorDefinition inboundConnectorDefinition =

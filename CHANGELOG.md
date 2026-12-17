@@ -6,6 +6,81 @@ All notable changes to this project will be documented in this file.
 
 For unreleased changelogs look into the [changelogs](./changelogs) directory
 
+## 4.5.1 - 2026-10-29
+
+### 🐞 Bugfixes
+- Update Apache Camel to 4.18.5. Pinned transitive dependencies to newer versions to mitigate relevant CVEs. Please read docs/security-notes.md [#368](https://github.com/IKOR-GmbH/sip-framework/pull/368) by [MartinBuchheim](https://github.com/MartinBuchheim)
+
+
+## 4.5.0 - 2026-08-27
+
+### ⭐ Features
+- Composite tracer has been introduced that allows comprehensive logging capabilities for connector flows [#363](https://github.com/IKOR-GmbH/sip-framework/pull/363) by [malte-westendorf-ikor](https://github.com/malte-westendorf-ikor)
+- Add a process step with orchestration context available in scenario and process orchestration [#361](https://github.com/IKOR-GmbH/sip-framework/pull/361) by [Nemikor](https://github.com/Nemikor)
+- Use model defined in the the unmarshal definition of a connector instead of response model from annotation to read objects while executing a test case. [#359](https://github.com/IKOR-GmbH/sip-framework/pull/359) by [Nemikor](https://github.com/Nemikor)
+
+### 🐞 Bugfixes
+- Update Spring Boot version to 3.5.16, Apache Camel to 4.18.3 and other minor versions of dependencies and plugins [#360](https://github.com/IKOR-GmbH/sip-framework/pull/360) by [Nemikor](https://github.com/Nemikor)
+- Update minor versions of Apache Camel, Tomcat Embed and Swagger Annotations that will close known vulnerabilities [#365](https://github.com/IKOR-GmbH/sip-framework/pull/365) by [Nemikor](https://github.com/Nemikor)
+
+
+## 4.4.2 - 2026-05-26
+
+### 🐞 Bugfixes
+- Add missing library when running mkdocs. Fix links to javadocs. [#356](https://github.com/IKOR-GmbH/sip-framework/pull/356) by [Nemikor](https://github.com/Nemikor)
+- Update Spring Boot to 3.5.14, Apache Camel to 4.18.2 and other minor dependency versions. [#354](https://github.com/IKOR-GmbH/sip-framework/pull/354) by [Nemikor](https://github.com/Nemikor)
+
+
+## 4.4.1 - 2026-04-20
+
+### 🐞 Bugfixes
+- Add missing configuration IDs to processing/extension routes in connectors. [#352](https://github.com/IKOR-GmbH/sip-framework/pull/352) by [Nemikor](https://github.com/Nemikor)
+- Update Spring Boot to 3.5.13 and Apache camel to 4.18.1. Set tomcat version to 10.1.54 [#353](https://github.com/IKOR-GmbH/sip-framework/pull/353) by [Nemikor](https://github.com/Nemikor)
+
+
+## 4.4.0 - 2026-03-25
+
+### ⭐ Features
+- Update dependencies & temporarily pin specific dependencies for CVEs [#350](https://github.com/IKOR-GmbH/sip-framework/pull/350) by [MartinBuchheim](https://github.com/MartinBuchheim)
+- Build separate apache camel routes for each connector extension and processor. [#344](https://github.com/IKOR-GmbH/sip-framework/pull/344) by [Nemikor](https://github.com/Nemikor)
+- Update Apache Camel version to 4.18.0 LTS. Adjust ids of endpoint processor to avoid conflicts with route ids. [#347](https://github.com/IKOR-GmbH/sip-framework/pull/347) by [Nemikor](https://github.com/Nemikor)
+
+### 🐞 Bugfixes
+- Add back woodstox dependency in testkit. [#348](https://github.com/IKOR-GmbH/sip-framework/pull/348) by [Nemikor](https://github.com/Nemikor)
+- Remove cxf versioning from dependencyManagement. Use versions provided by Apache Camel. [#346](https://github.com/IKOR-GmbH/sip-framework/pull/346) by [Nemikor](https://github.com/Nemikor)
+- Update dependencies to their latest hotfix releases [#328](https://github.com/IKOR-GmbH/sip-framework/pull/328) by [MartinBuchheim](https://github.com/MartinBuchheim)
+
+
+## 4.3.1 - 2026-02-20
+
+### 🐞 Bugfixes
+- Update Spring Boot version to 3.5.11 and Apache Camel version to 4.14.5 [#345](https://github.com/IKOR-GmbH/sip-framework/pull/345) by [Nemikor](https://github.com/Nemikor)
+
+
+## 4.3.0 - 2026-01-29
+
+### ⭐ Features
+- Replace 'camel.rest.port' and 'camel.rest.host' with 'camel.rest.host-name-resolver' and 'use-x-forward-headers' in adapter's default configuration. [#338](https://github.com/IKOR-GmbH/sip-framework/pull/338) by [Nemikor](https://github.com/Nemikor)
+- Use logback-spring.xml instead of logback.xml in SIP Archetype and reflect log level to profile that is set. [#337](https://github.com/IKOR-GmbH/sip-framework/pull/337) by [Nemikor](https://github.com/Nemikor)
+
+### 🐞 Bugfixes
+- Use DEBUG level instead of WARN for messages in SIPExchangeHelper. [#339](https://github.com/IKOR-GmbH/sip-framework/pull/339) by [Nemikor](https://github.com/Nemikor)
+- Update versions of spring boot to 3.5.10 and apache camel to 4.14.4 [#342](https://github.com/IKOR-GmbH/sip-framework/pull/342) by [Nemikor](https://github.com/Nemikor)
+
+### 📔 Documentation
+- Add recommendation to use @DirtiesContext in TestKit batch/build tests. [#341](https://github.com/IKOR-GmbH/sip-framework/pull/341) by [Nemikor](https://github.com/Nemikor)
+
+
+## 4.2.0 - 2025-12-12
+
+### ⭐ Features
+- Optimize dependencies to reduce adapter footprint. [#333](https://github.com/IKOR-GmbH/sip-framework/pull/333) by [Nemikor](https://github.com/Nemikor)
+
+### 🐞 Bugfixes
+- Prevent compilation failure and instead print a warning in declarative-structure-check when there is class without matching annotation. [#318](https://github.com/IKOR-GmbH/sip-framework/pull/318) by [Nemikor](https://github.com/Nemikor)
+- Prevent NPE when using REST connector with empty path value in HTTP method. [#334](https://github.com/IKOR-GmbH/sip-framework/pull/334) by [Nemikor](https://github.com/Nemikor)
+
+
 ## 4.1.0 - 2025-11-05
 
 ### ⭐ Features

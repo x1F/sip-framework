@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import one.x1f.sip.foundation.testkit.configurationproperties.TestCaseDefinition;
 import one.x1f.sip.foundation.testkit.configurationproperties.models.EndpointProperties;
+import one.x1f.sip.foundation.testkit.configurationproperties.models.MessageProperties;
+import one.x1f.sip.foundation.testkit.configurationproperties.models.PayloadProperties;
 import one.x1f.sip.foundation.testkit.workflow.TestExecutionStatus;
 import org.apache.camel.CamelContext;
 import org.apache.camel.ExtendedCamelContext;
@@ -19,6 +21,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 class TestExecutionStatusFactoryTest {
 
   public static final String ENDPOINT_ID = "endpoint";
+  private static final String CONNECTOR_ID = "connector";
+  private static final String MOCK_ENDPOINT_ID = "mockEndpoint";
 
   private TestExecutionStatusFactory subject;
   private TestCaseDefinition testCaseDefinition;
@@ -50,6 +54,49 @@ class TestExecutionStatusFactoryTest {
     // assert
     assertThat(testExecutionStatus.getTestName()).isEqualTo("title");
     assertThat(testExecutionStatus.getAdapterReport().getExpectedResponse()).isNotNull();
+  }
+
+  @Test
+  void When_generateTestReport_With_ConnectorIds_Then_AdapterResponseMatchedByConnector() {
+    // arrange
+    testCaseDefinition.getWhenExecute().setConnectorId(CONNECTOR_ID);
+    EndpointProperties mockResponse = endpointProperties(MOCK_ENDPOINT_ID, "mockConnector", "mock");
+    EndpointProperties adapterResponse =
+        endpointProperties("connectorExternalEndpoint", CONNECTOR_ID, "adapter");
+    testCaseDefinition.setThenExpect(List.of(mockResponse, adapterResponse));
+
+    // act
+    TestExecutionStatus testExecutionStatus = subject.generateTestReport(testCaseDefinition);
+
+    // assert
+    assertThat(testExecutionStatus.getAdapterReport().getExpectedResponse().getMessage().getBody())
+        .isEqualTo("adapter");
+    assertThat(testExecutionStatus.getMockReports()).containsOnlyKeys(MOCK_ENDPOINT_ID);
+  }
+
+  @Test
+  void When_generateTestReport_With_EndpointIdsOnly_Then_AdapterResponseMatchedByEndpoint() {
+    // arrange
+    EndpointProperties mockResponse = endpointProperties(MOCK_ENDPOINT_ID, null, "mock");
+    EndpointProperties adapterResponse = endpointProperties(ENDPOINT_ID, null, "adapter");
+    testCaseDefinition.setThenExpect(List.of(mockResponse, adapterResponse));
+
+    // act
+    TestExecutionStatus testExecutionStatus = subject.generateTestReport(testCaseDefinition);
+
+    // assert
+    assertThat(testExecutionStatus.getAdapterReport().getExpectedResponse().getMessage().getBody())
+        .isEqualTo("adapter");
+    assertThat(testExecutionStatus.getMockReports()).containsOnlyKeys(MOCK_ENDPOINT_ID);
+  }
+
+  private static EndpointProperties endpointProperties(
+      String endpointId, String connectorId, String body) {
+    MessageProperties message = new MessageProperties();
+    PayloadProperties payload = new PayloadProperties();
+    payload.setValue(body);
+    message.setBody(payload);
+    return new EndpointProperties(endpointId, connectorId, message);
   }
 
   @Test

@@ -3,6 +3,7 @@ package one.x1f.sip.foundation.connectors.con1;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
+import one.x1f.sip.foundation.core.declarative.ConnectorRegistry;
 import one.x1f.sip.foundation.core.declarative.DeclarationsRegistry;
 import one.x1f.sip.foundation.core.declarative.RoutesRegistry;
 import one.x1f.sip.foundation.core.declarative.annotation.InboundConnector;
@@ -15,13 +16,15 @@ import org.apache.camel.model.OptionalIdentifiedDefinition;
     connectorGroup = "test",
     integrationScenario = "test",
     requestModel = Object.class)
+@SuppressWarnings({"rawtypes", "unchecked"}) // generic framework types used raw or mocked in tests
 public class ValidConnector implements InboundConnectorDefinition {
   @Override
   public void defineInboundEndpoints(
       OptionalIdentifiedDefinition definition,
       String targetToBase,
       RoutesRegistry routeRegistry,
-      DeclarationsRegistry declarationsRegistry) {
+      DeclarationsRegistry declarationsRegistry,
+      ConnectorRegistry connectorRegistry) {
     // test
   }
 

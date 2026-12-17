@@ -36,6 +36,7 @@ public class ScenarioOrchestrationContext<M> {
   public record OrchestrationStepResponse<M>(
       IntegrationScenarioConsumerDefinition consumer, M result) {}
 
+  /** Name of the exchange property the orchestration context is stored in */
   public static final String PROPERTY_NAME = "SipScenarioOrchestrationContext";
 
   @Getter private final IntegrationScenarioDefinition integrationScenario;

@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.security.authentication.x509;
 
+import java.io.Serial;
 import lombok.Getter;
 import lombok.NonNull;
 import one.x1f.sip.foundation.security.authentication.SIPAuthenticationToken;
@@ -12,6 +13,7 @@ import one.x1f.sip.foundation.security.authentication.SIPAuthenticationToken;
  */
 @Getter
 public class SIPX509AuthenticationToken extends SIPAuthenticationToken<SIPX509AuthenticationToken> {
+  @Serial private static final long serialVersionUID = 1L;
 
   private final String principal;
 

@@ -11,14 +11,14 @@ import org.apache.camel.test.spring.junit5.DisableJmx;
 import org.apache.camel.test.spring.junit5.MockEndpoints;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
+@AutoConfigureRestTestClient
 @CamelSpringBootTest
 @SpringBootTest(
     classes = {HeaderCleanupAdapter.class},
@@ -29,7 +29,7 @@ import org.springframework.test.annotation.DirtiesContext;
 @DirtiesContext
 class HeaderCleanupTest {
 
-  @Autowired private TestRestTemplate restTemplate;
+  @Autowired private RestTestClient restTestClient;
 
   @EndpointInject("mock:stub:http://somehost.here/header-test")
   private MockEndpoint mockedOutbound;
@@ -59,17 +59,22 @@ class HeaderCleanupTest {
           exchange.getMessage().setHeader("firstHeader", "firstModified");
         });
 
-    final var response =
-        restTemplate.exchange(
-            "/adapter/test", HttpMethod.GET, new HttpEntity<>(headers), String.class);
+    final var responseHeaders =
+        restTestClient
+            .get()
+            .uri("/adapter/test")
+            .headers(requestHeaders -> requestHeaders.addAll(headers))
+            .exchange()
+            .expectStatus()
+            .is2xxSuccessful()
+            .returnResult()
+            .getResponseHeaders();
 
-    assertThat(response).isNotNull();
-    assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();
-    assertThat(response.getHeaders()).containsEntry("firstHeader", List.of("firstModified"));
-    assertThat(response.getHeaders()).containsEntry("secondHeader", List.of("second"));
-    assertThat(response.getHeaders()).containsEntry("secondary", List.of("third"));
-    assertThat(response.getHeaders()).containsEntry("firstHiddenKey", List.of("hidden1"));
-    assertThat(response.getHeaders()).containsEntry("secondHiddenKey", List.of("hidden2"));
+    assertThat(responseHeaders.get("firstHeader")).isEqualTo(List.of("firstModified"));
+    assertThat(responseHeaders.get("secondHeader")).isEqualTo(List.of("second"));
+    assertThat(responseHeaders.get("secondary")).isEqualTo(List.of("third"));
+    assertThat(responseHeaders.get("firstHiddenKey")).isEqualTo(List.of("hidden1"));
+    assertThat(responseHeaders.get("secondHiddenKey")).isEqualTo(List.of("hidden2"));
 
     mockedOutbound.assertIsSatisfied();
   }

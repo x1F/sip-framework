@@ -10,6 +10,7 @@ import org.apache.camel.spi.DataFormat;
 /** Class providing various way to define an unmarshaller */
 public interface UnmarshallerDefinition extends RouteDefinitionConsumer {
 
+  /** Log message written when unmarshalling is skipped in test mode */
   String SKIP_UNMARSHAL_MESSAGE = "Skip unmarshal in test mode";
 
   /**

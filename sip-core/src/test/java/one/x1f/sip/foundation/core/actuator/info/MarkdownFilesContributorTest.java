@@ -84,7 +84,7 @@ class MarkdownFilesContributorTest {
     subject.contribute(builder);
 
     // assert
-    assertThat(logsList.get(0).getMessage()).isEqualTo("sip.core.actuator.info.missingmdfiles");
+    assertThat(logsList.get(0).getMessage()).isEqualTo("There are no markdown (.md) files");
   }
 
   private File createFile(String directory, String fileName, String fileContent)

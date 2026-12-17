@@ -1,0 +1,4 @@
+# Python packages for building the documentation site with tools/docs/build-docs.sh.
+# Install with: pip install -r tools/docs/requirements.txt
+mkdocs==1.6.1
+plantuml-markdown==3.11.3

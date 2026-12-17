@@ -38,7 +38,7 @@ import org.springframework.context.ApplicationContext;
 public class DeclarativeHelper {
 
   public static final String CONNECTOR_ID_FORMAT = "%s-%s-%s";
-  public static final String ERROR_HANDLER = "errorHandler";
+  public static final String ERROR_HANDLER = "_SipErrorHandler";
   public static final String SIP_INTERNAL_SET_PROPERTY = "sip-internal-set-property";
   private static final Pattern DOLLAR_PLACEHOLDER_PATTERN = Pattern.compile("\\$\\{[^}]+\\}");
   private static final Pattern DOUBLE_CURLY_PLACEHOLDER_PATTERN =
@@ -181,6 +181,8 @@ public class DeclarativeHelper {
    *
    * @param connectorDefinition {@link ConnectorDefinition}
    * @param routeDefinition {@link RouteDefinition}
+   * @param declarationsRegistry Registry used to register the connector class for each exception
+   *     handler, may be <code>null</code>
    */
   public static void appendOnException(
       ConnectorDefinition connectorDefinition,
@@ -193,8 +195,10 @@ public class DeclarativeHelper {
         try {
           var result = method.invoke(connectorDefinition);
           if (result instanceof ConnectorOnExceptionDefinition configurationDefinition) {
-            declarationsRegistry.registerClassForOnException(
-                onExceptionDefinition, connectorDefinition.getClass().getName());
+            if (declarationsRegistry != null) {
+              declarationsRegistry.registerClassForOnException(
+                  onExceptionDefinition, connectorDefinition.getClass().getName());
+            }
             configurationDefinition.define(onExceptionDefinition);
             onExceptionDefinition
                 .setProperty(ERROR_HANDLER, simple(connectorDefinition.getClass().getName()))

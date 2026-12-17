@@ -44,22 +44,33 @@ public class TestExecutionStatusFactory {
 
   private Exchange getExpectedAdapterResponse(TestCaseDefinition testCaseDefinition) {
     String startingEndpoint = testCaseDefinition.getWhenExecute().getEndpointId();
+    String startingConnector = testCaseDefinition.getWhenExecute().getConnectorId();
     EndpointProperties endpointProperties =
         IterableUtils.find(
             testCaseDefinition.getThenExpect(),
-            endpoint -> endpoint.getEndpointId().equals(startingEndpoint));
+            endpoint ->
+                isSameId(startingEndpoint, endpoint.getEndpointId())
+                    || isSameId(startingConnector, endpoint.getConnectorId()));
     return parseExchangeProperties(endpointProperties, camelContext);
   }
 
   private List<EndpointProperties> expectedEndpointResponses(
       TestCaseDefinition testCaseDefinition) {
     String expectedAdapterResponseId = testCaseDefinition.getWhenExecute().getEndpointId();
+    String expectedAdapterConnectorId = testCaseDefinition.getWhenExecute().getConnectorId();
     return testCaseDefinition.getThenExpect().isEmpty()
         ? new ArrayList<>()
         : testCaseDefinition.getThenExpect().stream()
             .filter(
                 endpointProperties ->
-                    !endpointProperties.getEndpointId().equals(expectedAdapterResponseId))
+                    !isSameId(expectedAdapterResponseId, endpointProperties.getEndpointId())
+                        && !isSameId(
+                            expectedAdapterConnectorId, endpointProperties.getConnectorId()))
             .toList();
+  }
+
+  // connectorId is only set if declarative structure is used, so a missing id never matches
+  private static boolean isSameId(String expectedId, String actualId) {
+    return expectedId != null && expectedId.equals(actualId);
   }
 }

@@ -1,0 +1,32 @@
+<configuration scan="true" scanPeriod="45 seconds">
+    <!--
+    We prefer logging to console instead of a File. Its very easy
+    to pipe console output to a file and most organizations already
+    have a log rotation setup in place. It can also be faster to use this
+    approach vs using a FileAppender directly
+    -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <!-- encoders are  by default assigned the type
+             ch.qos.logback.classic.encoder.PatternLayoutEncoder -->
+        <encoder class="one.x1f.sip.foundation.core.logging.SIPPatternLayoutEncoder">
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36}: %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+    <!-- Set level to DEBUG for debug profile -->
+    <springProfile name="debug">
+        <root level="DEBUG"/>
+    </springProfile>
+
+    <!-- Set level to TRACE for trace profile -->
+    <springProfile name="trace">
+        <root level="TRACE"/>
+    </springProfile>
+
+    <logger name="sun.rmi.transport.tcp" level="OFF"/>
+
+</configuration>

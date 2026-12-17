@@ -7,13 +7,17 @@
     <parent>
         <groupId>one.x1f.sip.foundation</groupId>
         <artifactId>sip-framework</artifactId>
-        <version>4.1.1-SNAPSHOT</version>
+        <version>4.5.2-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>sip-test-kit</artifactId>
     <name>SIP Test Kit</name>
     <description>Module providing test-kit functionality for SIP integration adapters</description>
+
+    <properties>
+        <graaljs.version>25.0.2</graaljs.version>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -49,6 +53,10 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -126,6 +134,22 @@
             <groupId>org.apache.camel.springboot</groupId>
             <artifactId>camel-kafka-starter</artifactId>
             <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.camel</groupId>
+            <artifactId>camel-jackson3</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.graalvm.polyglot</groupId>
+            <artifactId>polyglot</artifactId>
+            <version>${graaljs.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.graalvm.polyglot</groupId>
+            <artifactId>js</artifactId>
+            <version>${graaljs.version}</version>
+            <type>pom</type>
         </dependency>
     </dependencies>
 </project>

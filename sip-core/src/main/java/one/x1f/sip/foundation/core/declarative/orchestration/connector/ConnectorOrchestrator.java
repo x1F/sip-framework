@@ -19,21 +19,27 @@ import org.apache.camel.model.RouteDefinition;
  * RouteDefinition} handles.
  *
  * @see ConnectorOrchestrationInfo
- * @deprecated Use {@link ConnectorExtensionChainOrchestrator} based approach instead
+ * @deprecated Use {@link ConnectorExtensionChainOrchestrator} based approach instead. This class
+ *     will be removed in a future major release.
  */
 @Slf4j
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
 @Data
 @Accessors(chain = true)
-@Deprecated(since = "3.4.0")
+@Deprecated(since = "3.4.0", forRemoval = true)
 public class ConnectorOrchestrator implements Orchestrator<ConnectorOrchestrationInfo> {
   private final Supplier<ConnectorDefinition> relatedConnector;
   private Consumer<RouteDefinition> requestRouteTransformer = null;
   private Consumer<RouteDefinition> responseRouteTransformer = this::defaultResponseTransformer;
 
   /**
+   * Creates an orchestrator for the given connector.
+   *
+   * @param relatedConnector the connector to orchestrate
+   * @return the orchestrator
    * @deprecated Use {@link ConnectorExtensionChainOrchestrator} based approach instead
    */
+  @Deprecated(since = "3.4.0", forRemoval = true)
   public static ConnectorOrchestrator forConnector(final ConnectorDefinition relatedConnector) {
     return new ConnectorOrchestrator(() -> relatedConnector);
   }

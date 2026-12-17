@@ -22,6 +22,12 @@ public final class WhileLoopCallScenarioConsumerDefinition<R, M>
     super(dslReturnDefinition, integrationScenario);
   }
 
+  /**
+   * Adds a loop body that is executed as long as the given predicate matches.
+   *
+   * @param predicate Predicate to test for execution of the loop body
+   * @return The loop body
+   */
   protected Branch<WhileLoopCallScenarioConsumerDefinition<R, M>> doWhile(
       final Predicate<ScenarioOrchestrationContext<M>> predicate) {
     final var branch = new BranchStatements<>(predicate, new ArrayList<>());
@@ -37,6 +43,12 @@ public final class WhileLoopCallScenarioConsumerDefinition<R, M>
       Predicate<ScenarioOrchestrationContext<M>> predicate,
       List<CallableWithinProviderDefinition> statements) {}
 
+  /**
+   * Class representing the body of a while loop. Allows to add consumer-calls that are executed in
+   * each iteration using the statements defined in {@link ScenarioConsumerCalls}.
+   *
+   * @param <I> DSL handle that is returned when the loop is ended
+   */
   public final class Branch<I> extends ScenarioDslDefinitionBase<Branch<I>, I, M>
       implements ScenarioConsumerCalls<Branch<I>, I, M> {
 
@@ -52,6 +64,13 @@ public final class WhileLoopCallScenarioConsumerDefinition<R, M>
               statementsList, self(), getDslReturnDefinition(), getIntegrationScenario());
     }
 
+    /**
+     * Adds another loop to this statement, which is executed after the previous one as long as the
+     * given predicate matches.
+     *
+     * @param predicate Predicate to test for execution of the loop body
+     * @return The loop body
+     */
     protected Branch<WhileLoopCallScenarioConsumerDefinition<R, M>> doWhile(
         final Predicate<ScenarioOrchestrationContext<M>> predicate) {
       return WhileLoopCallScenarioConsumerDefinition.this.doWhile(predicate);

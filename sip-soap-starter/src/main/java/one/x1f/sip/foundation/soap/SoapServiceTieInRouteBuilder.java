@@ -38,6 +38,7 @@ class SoapServiceTieInRouteBuilder extends RouteBuilder {
   private final ApplicationContext applicationContext;
 
   @Override
+  @SuppressWarnings("rawtypes")
   public void configure() {
     final var inboundConnectors =
         declarationRegistry.getInboundConnectors().stream()

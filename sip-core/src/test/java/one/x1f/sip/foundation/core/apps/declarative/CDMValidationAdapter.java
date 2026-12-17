@@ -19,6 +19,8 @@ import org.apache.camel.model.RouteDefinition;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.ComponentScan.Filter;
 
+// some connectors still test the ConnectorOrchestrator API, which is marked for removal
+@SuppressWarnings("removal")
 @SIPIntegrationAdapter
 @ComponentScan(excludeFilters = @Filter(SIPIntegrationAdapter.class))
 public class CDMValidationAdapter {

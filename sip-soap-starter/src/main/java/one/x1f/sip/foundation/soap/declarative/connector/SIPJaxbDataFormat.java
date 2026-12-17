@@ -22,6 +22,11 @@ public class SIPJaxbDataFormat extends JaxbDataFormat {
     this.camelContext = camelContext;
   }
 
+  /**
+   * Creates the data format for the given JAXB context.
+   *
+   * @param jaxbContext JAXB context used for marshalling and unmarshalling
+   */
   public SIPJaxbDataFormat(JAXBContext jaxbContext) {
     super(jaxbContext);
   }

@@ -66,7 +66,7 @@ public class CompositeAuthenticationFilter extends GenericFilterBean {
           return;
 
         } catch (Exception e) {
-          log.info("sip.security.requestautherror_{}", e);
+          log.info("An error occurred while authenticating a request: {}", e);
           SecurityContextHolder.clearContext();
           httpResponse.setStatus(500);
           return;

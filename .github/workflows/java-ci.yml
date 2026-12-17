@@ -24,7 +24,7 @@ jobs:
     if: ${{ github.event.pull_request.head.repo.full_name == null || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Disabling shallow clone is recommended for improving relevancy of reporting
         with:
           fetch-depth: 0
@@ -32,7 +32,7 @@ jobs:
         with:
           gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
       - name: Cache SonarCloud packages
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
@@ -47,7 +47,7 @@ jobs:
     if: ${{ github.event.pull_request.head.repo.full_name != null && github.event.pull_request.head.repo.full_name != github.repository }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/workflows/actions/java-maven-action
       - name: Build and analyze
         run: mvn ${MAVEN_ARGS} verify -Psip-developer
@@ -56,7 +56,7 @@ jobs:
     if: ${{ github.ref != 'refs/heads/develop' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Install jq
@@ -67,7 +67,7 @@ jobs:
   check-snapshot-version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/workflows/actions/java-maven-action
         with:
           gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
@@ -77,7 +77,7 @@ jobs:
   check-formatting:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/workflows/actions/java-maven-action
         with:
           gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
@@ -87,7 +87,7 @@ jobs:
   check-javadocs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/workflows/actions/java-maven-action
         with:
           gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
@@ -95,7 +95,7 @@ jobs:
         run: mvn ${MAVEN_ARGS} javadoc:aggregate -Pjavadoc-lint-html
       - name: 'Upload Javadoc Artifact'
         if: ${{ github.ref == 'refs/heads/develop' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: javadoc
           path: target/site/apidocs/*
@@ -108,7 +108,7 @@ jobs:
     if: ${{ github.ref == 'refs/heads/develop'}}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: gh-pages
@@ -118,7 +118,7 @@ jobs:
           git rm -r javadoc/latest || true
           mkdir -p javadoc/latest
       - name: Download newer javadoc
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: javadoc
           path: javadoc/latest
@@ -130,10 +130,21 @@ jobs:
           git commit -m "update javadocs"
           git push
 
+  check-archetype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/workflows/actions/java-maven-action
+        with:
+          gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
+      - name: Build adapters generated from the archetype
+        # the archetype integration test needs all other modules installed, see sip-archetype/pom.xml
+        run: mvn ${MAVEN_ARGS} install -DskipTests -Darchetype.test.skip=false
+
   check-spring-boot-version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/workflows/actions/java-maven-action
         with:
           gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
@@ -143,7 +154,7 @@ jobs:
   check-licenses:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/workflows/actions/java-maven-action
         with:
           gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
@@ -157,7 +168,7 @@ jobs:
     if: ${{ github.ref == 'refs/heads/develop'}}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.GH_ADMIN_TOKEN }}
@@ -189,12 +200,16 @@ jobs:
       - check-snapshot-version
       - check-spring-boot-version
       - check-licenses
+      - check-archetype
     if: ${{ github.ref == 'refs/heads/develop' && github.event.inputs.do-release == 'true' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # OIDC token for the keyless Sigstore signatures
     outputs:
       release-version: ${{ steps.release-step.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.GH_ADMIN_TOKEN }}
@@ -220,15 +235,24 @@ jobs:
           mvn ${MAVEN_ARGS} versions:set -pl ${STARTER_POM} -DnewVersion=${RELEASE_VERSION} -DgenerateBackupPoms=false -DprocessDependencies=false
           cd changelogs && ./update-changelog.sh ${RELEASE_VERSION}
           cd ..
-          sed -i "/.*JAVADOC_RELEASES.*/a \ \ \ \ - JavaDoc ${RELEASE_VERSION}: './javadoc/${RELEASE_VERSION}/index.html'" mkdocs.yml
           git add .
-          git mv -fk docs-snapshot/*.yaml docs
-          git mv -fk docs-snapshot/*.md docs
-          git mv -fk docs-snapshot/img/* docs/img
+          # A docs-snapshot/ with its own mkdocs-snapshot.yml is a complete documentation tree that replaces docs/;
+          # otherwise docs-snapshot/ only holds changed pages, which are copied over docs/ keeping their subdirectory
+          if [ -f mkdocs-snapshot.yml ]; then
+            git rm -r -q docs && rm -rf docs
+            git mv docs-snapshot docs
+            git mv -f mkdocs-snapshot.yml mkdocs.yml
+            sed -i "s/^docs_dir: .*/docs_dir: 'docs'/" mkdocs.yml
+          elif [ -d docs-snapshot ]; then
+            cp -R docs-snapshot/. docs/
+            git rm -r -q -f docs-snapshot
+          fi
+          sed -i "/.*JAVADOC_RELEASES.*/a \ \ \ \ - JavaDoc ${RELEASE_VERSION}: 'https://x1f.github.io/sip-framework/javadoc/${RELEASE_VERSION}/index.html'" mkdocs.yml
+          git add .
           git commit -m "Updated sip-framework version to ${RELEASE_VERSION}"
           git tag -a releases/${RELEASE_VERSION} -m "Released new sip-framework version ${RELEASE_VERSION}"
           echo "::set-output name=version::${RELEASE_VERSION}"
-          mvn ${MAVEN_ARGS} clean deploy -DskipTests -Ppackage-deployment
+          mvn ${MAVEN_ARGS} clean deploy -DskipTests -Ppackage-deployment -Dsigstore.skip=false
           mvn ${MAVEN_ARGS} versions:set -DnextSnapshot=true -DgenerateBackupPoms=false
           SNAPSHOT_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
           mvn ${MAVEN_ARGS} versions:set-property -Dproperty=sip-framework.version -DnewVersion=${SNAPSHOT_VERSION}
@@ -244,7 +268,7 @@ jobs:
     needs: do-maven-release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: refs/tags/releases/${{ needs.do-maven-release.outputs.release-version }}
       - uses: ncipollo/release-action@v1
@@ -259,7 +283,7 @@ jobs:
     needs: do-maven-release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: refs/tags/releases/${{ needs.do-maven-release.outputs.release-version }}
       - uses: ./.github/workflows/actions/java-maven-action
@@ -267,7 +291,7 @@ jobs:
           gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
       - name: Aggregate javadoc
         run: mvn ${MAVEN_ARGS} javadoc:aggregate
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: gh-pages

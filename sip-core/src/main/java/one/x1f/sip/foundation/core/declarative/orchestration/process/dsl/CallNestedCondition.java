@@ -50,10 +50,25 @@ public final class CallNestedCondition<R> extends ProcessDslBase<CallNestedCondi
     return getDslReturnDefinition();
   }
 
+  /**
+   * Holds the condition and the statements of a conditional branch.
+   *
+   * <p><em>For internal use only</em>
+   *
+   * @param predicate Condition that needs to match for the branch to be executed
+   * @param statements Statements to be executed if the condition matches
+   */
   public record ProcessBranchStatements(
       CompositeProcessStepConditional predicate,
       List<CallableWithinProcessDefinition> statements) {}
 
+  /**
+   * DSL handle for the statements within a conditional branch. Consumers are called via {@link
+   * #callConsumer(Class)}, further branches are added via {@link
+   * #elseIfCase(CompositeProcessStepConditional)} or {@link #elseCase()}.
+   *
+   * @param <I> DSL handle that is returned when the conditional is ended
+   */
   public final class ProcessBranch<I> extends ProcessDslBase<ProcessBranch<I>, I>
       implements ProcessConsumerCalls<ProcessBranch<I>, I> {
 

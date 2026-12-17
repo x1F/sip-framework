@@ -4,11 +4,9 @@ import ${package}.scenarios.definitions.GetNobelPrizeByYearAndCategory;
 import ${package}.scenarios.models.NobelPrizeRequest;
 import ${package}.scenarios.models.nobelprize.NobelPrize;
 import one.x1f.sip.foundation.core.declarative.annotation.OutboundConnector;
+import one.x1f.sip.foundation.core.declarative.annotation.connector.extension.RequestExtension;
 import one.x1f.sip.foundation.core.declarative.connector.GenericOutboundConnectorBase;
 import one.x1f.sip.foundation.core.declarative.model.UnmarshallerDefinition;
-import one.x1f.sip.foundation.core.declarative.orchestration.Orchestrator;
-import one.x1f.sip.foundation.core.declarative.orchestration.connector.ConnectorOrchestrationInfo;
-import one.x1f.sip.foundation.core.declarative.orchestration.connector.ConnectorOrchestrator;
 import org.apache.camel.builder.EndpointProducerBuilder;
 import org.apache.camel.builder.endpoint.StaticEndpointBuilders;
 import org.apache.camel.model.RouteDefinition;
@@ -37,13 +35,9 @@ public class GetNobelPrizeByYearAndCategoryOutConnector extends GenericOutboundC
         .bridgeEndpoint(true);
   }
 
-  @Override
-  public Orchestrator<ConnectorOrchestrationInfo> getOrchestrator() {
-    return ConnectorOrchestrator.forConnector(this)
-        .setRequestRouteTransformer(this::setRequest);
-  }
-
-  private void setRequest(RouteDefinition routeDefinition) {
+  // Prepare the request before it is sent to the external endpoint
+  @RequestExtension
+  public void setRequestHeaders(RouteDefinition routeDefinition) {
     routeDefinition
         .setHeader("Accept-Charset", constant("UTF-8"))
         .process(

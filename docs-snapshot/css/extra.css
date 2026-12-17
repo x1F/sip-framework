@@ -1,0 +1,360 @@
+/*
+ * x1F site theme for the readthedocs mkdocs theme.
+ *
+ * Only colours and fonts are overridden here; the layout stays the theme's own.
+ * The palette is the one tools/docs/plantuml.config uses for diagrams:
+ *   #000000  text, headings, links, and the dark areas (sidebar, top bar, bottom bar)
+ *   #FFFFFF  page background, and text on the dark areas
+ *   #F2F2F2  code and table-row backgrounds, buttons
+ *   #808080  rules and borders only. Never text on white: it is below 4.5:1 there.
+ *   #DCFF4A  Neon Yellow, only ever on #000000: the site name, the current page in
+ *            the navigation, and hover/focus in the dark areas. Never on white.
+ *
+ * No web font: a system sans-serif stack, so nothing is fetched from a font server.
+ */
+:root {
+  --x1f-black: #000000;
+  --x1f-white: #FFFFFF;
+  --x1f-light-grey: #F2F2F2;
+  --x1f-mid-grey: #808080;
+  --x1f-neon-yellow: #DCFF4A;
+  --x1f-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", "Liberation Sans", sans-serif;
+}
+
+/* fonts */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+legend,
+.rst-content .toctree-wrapper > p.caption,
+.rst-versions,
+.btn,
+input,
+textarea {
+  font-family: var(--x1f-font);
+}
+
+/* page and text */
+body,
+.wy-body-for-nav,
+.wy-nav-content-wrap,
+.wy-nav-content {
+  background: var(--x1f-white);
+  color: var(--x1f-black);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+legend,
+p,
+ul,
+ol,
+dl,
+.rst-content .toctree-wrapper > p.caption,
+footer p {
+  color: var(--x1f-black);
+}
+
+hr,
+.rst-content hr {
+  border-top-color: var(--x1f-mid-grey);
+}
+
+/* main content */
+.wy-nav-content {
+  max-width: 1200px;
+}
+
+/*
+ * Links in the content area: black and underlined, so they are told apart from
+ * body text by the underline rather than by colour. Hover thickens the underline.
+ */
+.wy-nav-content a,
+.wy-nav-content a:link,
+.wy-nav-content a:visited,
+.wy-nav-content a:active {
+  color: var(--x1f-black);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.wy-nav-content a:hover,
+.wy-nav-content a:focus {
+  color: var(--x1f-black);
+  text-decoration-thickness: 2px;
+}
+
+/* link text that is inline code keeps the link colour, not the code colour */
+.wy-nav-content a code,
+.wy-nav-content a:visited code,
+.wy-nav-content a:hover code {
+  color: var(--x1f-black);
+}
+
+/* breadcrumbs and the footer navigation use the same links */
+.wy-breadcrumbs li a,
+.wy-breadcrumbs-aside a {
+  color: var(--x1f-black);
+}
+
+.rst-content footer .btn-neutral,
+.rst-content footer .btn-neutral:visited {
+  background-color: var(--x1f-light-grey) !important;
+  color: var(--x1f-black) !important;
+  border: 1px solid var(--x1f-mid-grey);
+  text-decoration: none;
+}
+
+.rst-content footer .btn-neutral:hover,
+.rst-content footer .btn-neutral:focus {
+  background-color: var(--x1f-white) !important;
+  color: var(--x1f-black) !important;
+  border-color: var(--x1f-black);
+}
+
+/* code */
+.rst-content code,
+.rst-content tt,
+.rst-content code.literal {
+  color: var(--x1f-black);
+  background: var(--x1f-light-grey);
+  border: 1px solid var(--x1f-mid-grey);
+}
+
+/*
+ * Code blocks stay white, framed by a grey rule: their token colours come from
+ * highlight.js's github style, and its comment grey drops below 4.5:1 on #F2F2F2.
+ */
+.rst-content pre code {
+  color: var(--x1f-black);
+  background: var(--x1f-white);
+  border: 1px solid var(--x1f-mid-grey);
+}
+
+/* tables */
+.rst-content table.docutils,
+.rst-content table.docutils th,
+.rst-content table.docutils td,
+td,
+th {
+  border-color: var(--x1f-mid-grey) !important;
+}
+
+.rst-content table.docutils thead th {
+  border-bottom: 2px solid var(--x1f-black) !important;
+}
+
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td {
+  background-color: var(--x1f-light-grey);
+}
+
+/* top bar: site name in Neon Yellow on black, no logo */
+.wy-side-nav-search,
+.wy-nav-top {
+  background-color: var(--x1f-black);
+  color: var(--x1f-white);
+}
+
+.wy-side-nav-search > a,
+.wy-side-nav-search .wy-dropdown > a,
+.wy-nav-top a {
+  color: var(--x1f-neon-yellow) !important;
+}
+
+.wy-side-nav-search > a:hover,
+.wy-side-nav-search .wy-dropdown > a:hover {
+  background: var(--x1f-black);
+  text-decoration: underline;
+}
+
+.wy-side-nav-search input[type=text] {
+  color: var(--x1f-black);
+  background: var(--x1f-white);
+  border-color: var(--x1f-mid-grey);
+}
+
+.wy-side-nav-search input[type=text]:focus {
+  /* offset so the yellow ring sits on the black bar, not against the white field */
+  outline: 2px solid var(--x1f-neon-yellow);
+  outline-offset: 2px;
+}
+
+/* navigation: white on black, the current page in Neon Yellow */
+.wy-nav-side {
+  background: var(--x1f-black);
+  color: var(--x1f-white);
+}
+
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+  color: var(--x1f-white);
+  border-top: 1px solid var(--x1f-mid-grey);
+}
+
+.wy-menu-vertical a,
+.wy-menu-vertical li ul li a,
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.on a,
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a,
+.wy-menu-vertical li.toctree-l4 a {
+  color: var(--x1f-white);
+  background: var(--x1f-black);
+  border: none;
+}
+
+.wy-menu-vertical li.current,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a,
+.wy-menu-vertical .current-section p {
+  background: var(--x1f-black);
+  color: var(--x1f-white);
+}
+
+/* the expanded section is set off by a rule on its left, not by a grey block */
+.wy-menu-vertical li.toctree-l1.current {
+  border-left: 1px solid var(--x1f-mid-grey);
+}
+
+.wy-menu-vertical li.toctree-l1.current > a {
+  border-top: none;
+  border-bottom: none;
+}
+
+/* the page being read */
+.wy-menu-vertical a.current,
+.wy-menu-vertical li.current > a.current {
+  color: var(--x1f-neon-yellow);
+  font-weight: bold;
+  box-shadow: inset 4px 0 0 var(--x1f-neon-yellow);
+}
+
+.wy-menu-vertical a:hover,
+.wy-menu-vertical a:focus,
+.wy-menu-vertical li.current a:hover,
+.wy-menu-vertical li.current > a:hover,
+.wy-menu-vertical li.on a:hover {
+  background: var(--x1f-black) !important;
+  color: var(--x1f-neon-yellow);
+  text-decoration: underline;
+}
+
+.wy-menu-vertical a:active {
+  background: var(--x1f-black);
+  color: var(--x1f-neon-yellow);
+}
+
+.wy-menu-vertical li button.toctree-expand,
+.wy-menu-vertical li.current > a button.toctree-expand,
+.wy-menu-vertical li.toctree-l2 button.toctree-expand,
+.wy-menu-vertical li.toctree-l3 button.toctree-expand,
+.wy-menu-vertical a:hover button.toctree-expand {
+  color: inherit;
+}
+
+/* JavaDoc entry, rebuilt by javascript/javadoc_menu_dropdown.js */
+.wy-menu-vertical #javadoc-nav span {
+  line-height: 18px;
+  padding: .4045em 1.618em;
+  display: block;
+  position: relative;
+  font-size: 90%;
+  color: var(--x1f-white);
+  box-sizing: border-box;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wy-menu-vertical #javadoc-nav.current span {
+  border: none;
+  padding: .4045em 1.618em;
+  font-weight: bold;
+  position: relative;
+  background: var(--x1f-black);
+  color: var(--x1f-neon-yellow);
+}
+
+.wy-menu-vertical #javadoc-nav span:hover {
+  background: var(--x1f-black);
+  color: var(--x1f-neon-yellow);
+  text-decoration: underline;
+}
+
+/* bottom bar: GitHub, Previous, Next */
+.rst-versions,
+.rst-versions .rst-current-version {
+  background: var(--x1f-black);
+  color: var(--x1f-white);
+  border-top: 1px solid var(--x1f-mid-grey);
+}
+
+/* the theme sets these links' colour inline, hence !important */
+.rst-versions a,
+.rst-versions .rst-current-version a {
+  color: var(--x1f-white) !important;
+}
+
+.rst-versions a:hover,
+.rst-versions a:focus {
+  color: var(--x1f-neon-yellow) !important;
+  text-decoration: underline;
+}
+
+/* copy-to-clipboard button on code blocks, see javascript/copy_to_clipboard.js */
+.copy-button {
+    background-image: url(/sip-framework/img/copy-button.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+    padding: 5px;
+    width: 30px;
+    height: 30px;
+    background-color: var(--x1f-light-grey);
+    top: 5px;
+    position: absolute;
+    right: 5px;
+    border: 2px var(--x1f-mid-grey);
+    border-radius: 3px;
+    border-style: solid;
+    visibility: hidden;
+}
+
+.copy-button:hover {
+    padding: 4px;
+    background-color: var(--x1f-white);
+    border-color: var(--x1f-black);
+}
+
+.copy-button:active {
+    padding: 4px;
+    background-color: var(--x1f-mid-grey);
+    border-color: var(--x1f-black);
+}
+
+pre.highlight {
+    position: relative;
+}
+
+
+.hljs:hover + .copy-button, .copy-button:hover {
+    visibility: visible;
+}
+
+/* PlantUML diagrams (inline SVG): natural size, shrunk to fit narrow screens, never stretched */
+.rst-content svg.uml {
+    max-width: 100%;
+    height: auto !important;
+}

@@ -1,6 +1,7 @@
 package one.x1f.sip.foundation.core.declarative.orchestration.scenario;
 
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -57,6 +58,11 @@ public class ScenarioOrchestrationHandlers {
     return new ContextPredicateHandler<>(predicate);
   }
 
+  public static <M> void handleContextConsumer(
+      final Consumer<ScenarioOrchestrationContext<M>> consumer, Exchange exchange) {
+    new ContextConsumerHandler<>(consumer).acceptConsumer(exchange);
+  }
+
   public static ThrowErrorOnUnhandledRequestHandler handleErrorThrownIfNoConsumerWasCalled() {
     return new ThrowErrorOnUnhandledRequestHandler();
   }
@@ -77,7 +83,7 @@ public class ScenarioOrchestrationHandlers {
   private static List<IntegrationScenarioConsumerDefinition> retrieveCalledConsumerList(
       final Exchange exchange) {
     return Objects.requireNonNull(
-        exchange.<List>getProperty(CALLED_CONSUMER_LIST_PROPERTY, List.class),
+        exchange.getProperty(CALLED_CONSUMER_LIST_PROPERTY, List.class),
         "Could not retrieve list of called consumers from Exchange");
   }
 
@@ -184,6 +190,16 @@ public class ScenarioOrchestrationHandlers {
     public boolean testPredicate(final Exchange exchange) {
       final ScenarioOrchestrationContext<M> context = retrieveOrchestrationContext(exchange);
       return predicate.test(context);
+    }
+  }
+
+  @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+  static class ContextConsumerHandler<M> {
+    private final Consumer<ScenarioOrchestrationContext<M>> consumer;
+
+    public void acceptConsumer(final Exchange exchange) {
+      final ScenarioOrchestrationContext<M> context = retrieveOrchestrationContext(exchange);
+      consumer.accept(context);
     }
   }
 

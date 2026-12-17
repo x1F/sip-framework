@@ -1,5 +1,5 @@
 one.x1f.sip.foundation.core.SIPCoreAutoConfiguration
-one.x1f.sip.foundation.core.translate.TranslationsAutoConfig
+one.x1f.sip.foundation.core.logging.LoggingAutoConfig
 one.x1f.sip.foundation.core.trace.TraceAutoConfig
 one.x1f.sip.foundation.core.proxies.ProxyAutoConfig
 one.x1f.sip.foundation.core.actuator.routes.ActuatorRoutesAutoConfig

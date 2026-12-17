@@ -6,6 +6,7 @@ import static one.x1f.sip.foundation.testkit.util.HttpInvokerHelper.prepareHeade
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import one.x1f.sip.foundation.testkit.config.AdapterConfigurationProperties;
 import one.x1f.sip.foundation.testkit.util.TestKitHelper;
 import one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.RouteInvoker;
 import org.apache.camel.CamelContext;
@@ -13,15 +14,14 @@ import org.apache.camel.Endpoint;
 import org.apache.camel.Exchange;
 import org.apache.camel.component.cxf.jaxws.CxfComponent;
 import org.apache.camel.component.cxf.jaxws.CxfEndpoint;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
 
 /** Invoker class for triggering Camel CXF(SOAP) route */
 @Component
@@ -32,10 +32,8 @@ public class CxfRouteInvoker implements RouteInvoker {
 
   private final CamelContext camelContext;
   private final Environment environment;
-  private final RestTemplateBuilder restTemplateBuilder;
-
-  @Value("${sip.adapter.camel-cxf-endpoint-context-path}")
-  private String cxfContextPath = "";
+  private final RestClient.Builder restClientBuilder;
+  private final AdapterConfigurationProperties adapterConfigurationProperties;
 
   @Override
   public Optional<Exchange> invoke(Exchange inputExchange) {
@@ -43,17 +41,17 @@ public class CxfRouteInvoker implements RouteInvoker {
     HttpEntity<String> request =
         new HttpEntity<>(
             inputExchange.getMessage().getBody(String.class), prepareHeaders(inputExchange));
-    log.trace("sip.testkit.workflow.whenphase.routeinvoker.soap.request_{}", request);
+    log.trace("SIP Test Kit sends request: {}", request);
 
     ResponseEntity<String> response =
-        restTemplateBuilder
+        restClientBuilder
             .build()
-            .exchange(
-                createAddressUri(endpoint),
-                HttpMethod.POST,
-                request,
-                new ParameterizedTypeReference<>() {});
-    log.trace("sip.testkit.workflow.whenphase.routeinvoker.soap.response_{}", response);
+            .method(HttpMethod.POST)
+            .uri(createAddressUri(endpoint))
+            .body(request)
+            .retrieve()
+            .toEntity(new ParameterizedTypeReference<>() {});
+    log.trace("SIP Test Kit receives response: {}", response);
 
     return Optional.of(createExchangeResponse(response, camelContext));
   }
@@ -67,7 +65,7 @@ public class CxfRouteInvoker implements RouteInvoker {
     return String.format(
         "http://localhost:%s%s/%s",
         environment.getProperty("local.server.port"),
-        trimAddressSuffix(cxfContextPath),
+        trimAddressSuffix(adapterConfigurationProperties.getCamelCxfEndpointContextPath()),
         trimAddressPrefix(getCxfEndpointAddress(endpoint)));
   }
 

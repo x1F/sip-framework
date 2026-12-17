@@ -9,6 +9,7 @@ import one.x1f.sip.foundation.core.declarative.scenario.IntegrationScenarioBase;
 import one.x1f.sip.foundation.core.util.exception.SIPFrameworkInitializationException;
 import org.junit.jupiter.api.Test;
 
+@SuppressWarnings({"rawtypes", "unchecked"}) // generic framework types used raw or mocked in tests
 class ScenarioConsumerCallsDelegateTest {
 
   @IntegrationScenario(scenarioId = "test", requestModel = String.class)

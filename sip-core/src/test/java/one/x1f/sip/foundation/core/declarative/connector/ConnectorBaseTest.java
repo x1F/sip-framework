@@ -58,7 +58,7 @@ class ConnectorBaseTest {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings({"deprecation", "removal"})
     protected Orchestrator<ConnectorOrchestrationInfo> defineTransformationOrchestrator() {
       return ConnectorOrchestrator.forConnector(this).setRequestRouteTransformer(this::setRequest);
     }
@@ -80,7 +80,7 @@ class ConnectorBaseTest {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings({"deprecation", "removal"})
     protected Orchestrator<ConnectorOrchestrationInfo> defineTransformationOrchestrator() {
       return ConnectorOrchestrator.forConnector(this).setRequestRouteTransformer(this::setRequest);
     }
@@ -102,7 +102,7 @@ class ConnectorBaseTest {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings({"deprecation", "removal"})
     protected Orchestrator<ConnectorOrchestrationInfo> defineTransformationOrchestrator() {
       return ConnectorOrchestrator.forConnector(this).setRequestRouteTransformer(this::setRequest);
     }

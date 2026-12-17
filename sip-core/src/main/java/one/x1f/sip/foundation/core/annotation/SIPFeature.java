@@ -9,7 +9,14 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface SIPFeature {
+
+  /**
+   * @return Name of the feature, see {@link one.x1f.sip.foundation.core.util.FoundationFeature}
+   */
   String name();
 
+  /**
+   * @return Versions of the feature provided by the annotated element
+   */
   int[] versions();
 }

@@ -33,6 +33,7 @@ public class TestCaseBatchDefinition implements Validator {
   static final String DUPLICATE_TEST_TITLE_MESSAGE =
       "Non unique test case titles detected: [\"%s\"]. Please assign a unique title to each test case.";
 
+  /** Test cases of a batch test, read from the file set in sip.testkit.test-cases-path. */
   @Valid private List<TestCaseDefinition> testCaseDefinitions = new ArrayList<>();
 
   @Override
