@@ -14,7 +14,7 @@ import org.springframework.util.FileCopyUtils;
 @Slf4j
 public class MarkdownObject {
 
-  private String name;
+  private final String name;
   @Setter private String content;
 
   public MarkdownObject(String name) {
