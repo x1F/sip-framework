@@ -41,7 +41,7 @@ public class CxfRouteInvoker implements RouteInvoker {
     HttpEntity<String> request =
         new HttpEntity<>(
             inputExchange.getMessage().getBody(String.class), prepareHeaders(inputExchange));
-    log.trace("sip.testkit.workflow.whenphase.routeinvoker.soap.request_{}", request);
+    log.trace("SIP Test Kit sends request: {}", request);
 
     ResponseEntity<String> response =
         restClientBuilder
@@ -51,7 +51,7 @@ public class CxfRouteInvoker implements RouteInvoker {
             .body(request)
             .retrieve()
             .toEntity(new ParameterizedTypeReference<>() {});
-    log.trace("sip.testkit.workflow.whenphase.routeinvoker.soap.response_{}", response);
+    log.trace("SIP Test Kit receives response: {}", response);
 
     return Optional.of(createExchangeResponse(response, camelContext));
   }

@@ -30,7 +30,7 @@ public @interface CompositeProcess {
   String processId();
 
   /**
-   * @return Class of the provider for this composite process
+   * @return Classes of the integration scenarios consumed by this composite process
    * @see CompositeProcessDefinition#getConsumerDefinitions()
    */
   Class<? extends IntegrationScenarioDefinition>[] consumers();

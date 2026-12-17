@@ -10,6 +10,10 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.ArgumentsProvider;
 import org.junit.jupiter.params.support.ParameterDeclarations;
 
+/**
+ * Provides the test cases collected for a {@link SIPBatchTest} as arguments of its parameterized
+ * test.
+ */
 public class SIPBatchTestArgumentSource implements ArgumentsProvider {
 
   @Override

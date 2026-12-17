@@ -15,6 +15,15 @@ import one.x1f.sip.foundation.core.util.StreamHelper;
 import one.x1f.sip.foundation.core.util.exception.SIPFrameworkInitializationException;
 import org.apache.logging.log4j.util.Strings;
 
+/**
+ * Entry of the extension registry built by {@link ConnectorExtensionChainOrchestrator}.
+ *
+ * <p>Holds a {@link ConnectorExtension} together with the element (method or class) that defines
+ * it, and resolves the ordering of the extension from the @{@link ExecutionOrder}, @{@link
+ * ExecuteBefore} and @{@link ExecuteAfter} annotations on that element.
+ *
+ * <p><em>For internal use only</em>
+ */
 @Value
 @RequiredArgsConstructor
 @ToString(onlyExplicitlyIncluded = true)
@@ -45,6 +54,10 @@ public class ConnectorExtensionRegistryEntry {
       resolveRelativePlacedExtension(
           ExecuteAfter.class, ExecuteAfter::value, ExecuteAfter::extensionName);
 
+  /**
+   * @return Name of the extension
+   * @see ConnectorExtension#getExtensionName()
+   */
   @ToString.Include
   public String getExtensionName() {
     return extension.getExtensionName();

@@ -41,7 +41,9 @@ public class CamelHeaderValidator implements ExchangeValidator {
                     evaluateValidationScript(
                         expectedHeaderValue.substring(EVAL_PREFIX.length()), actualHeaderValue);
 
-                result.set(evaluationResult.isSuccess());
+                if (!evaluationResult.isSuccess()) {
+                  result.set(false);
+                }
               } else if (!RegexUtil.compare((String) value, actualHeaderValue)) {
                 result.set(false);
               }

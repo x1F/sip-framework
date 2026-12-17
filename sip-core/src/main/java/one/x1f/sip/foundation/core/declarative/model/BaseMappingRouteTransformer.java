@@ -21,6 +21,9 @@ import org.apache.camel.model.RouteDefinition;
  * @param <T> Target model type
  */
 @Accessors(chain = true)
+// @Delegate also generates the deprecated getProcessorName(), which is still part of
+// ConnectorProcessor
+@SuppressWarnings("removal")
 abstract sealed class BaseMappingRouteTransformer<S, T>
     implements Consumer<RouteDefinition>, ConnectorProcessor
     permits RequestMappingRouteTransformer, ResponseMappingRouteTransformer {

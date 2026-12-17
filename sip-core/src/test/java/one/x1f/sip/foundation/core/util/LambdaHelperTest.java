@@ -3,6 +3,7 @@ package one.x1f.sip.foundation.core.util;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatRuntimeException;
 
+import java.io.Serial;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -13,7 +14,9 @@ import org.junit.jupiter.api.Test;
 class LambdaHelperTest {
 
   @StandardException
-  static class CheckedException extends Exception {}
+  static class CheckedException extends Exception {
+    @Serial private static final long serialVersionUID = 1L;
+  }
 
   @Test
   void GIVEN_string_comparator_WHEN_wrapping_as_lambda_VERIFY_order_is_equal() {

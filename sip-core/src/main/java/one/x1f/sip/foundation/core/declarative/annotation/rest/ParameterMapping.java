@@ -18,8 +18,9 @@ import one.x1f.sip.foundation.core.declarative.connector.RestInboundConnectorBas
  * annotation. Likewise, @{@link QueryParameter} and {@link PathParameter} annotations are aliases
  * for @{@link HeaderParameter}, as these parameters are placed in the message as headers by Camel.
  *
- * <p>Note that parameter-mapping using this approach only works if you don't overload {@link
- * RestInboundConnectorBase#defineTransformationOrchestrator()} in your connector.
+ * <p>Note that parameter-mapping using this approach only works if you don't override the
+ * deprecated {@link RestInboundConnectorBase#defineTransformationOrchestrator()} or {@link
+ * RestInboundConnectorBase#getOrchestrator()} in your connector.
  *
  * <p>Example:
  *

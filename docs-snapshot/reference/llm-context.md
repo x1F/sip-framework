@@ -589,9 +589,10 @@ connector` and `Order of response-extensions for connector`.
 
 ### Older connector orchestration
 
-Existing adapters may contain connectors that override `defineTransformationOrchestrator()`,
-deprecated since 3.4.0, or `getOrchestrator()`, and return a `ConnectorOrchestrator` with request
-and response route transformers. The archetype's demo connectors do the latter. Such a connector
+Existing adapters may contain connectors that override `defineTransformationOrchestrator()` or
+`getOrchestrator()` and return a `ConnectorOrchestrator` with request and response route
+transformers. `defineTransformationOrchestrator()` and `ConnectorOrchestrator` are deprecated since
+3.4.0 and marked for removal in a future major release. Such a connector
 does not run connector extensions: the framework builds the extension chain only for a connector
 that keeps the default `getOrchestrator()`. A connector that overrides
 `defineTransformationOrchestrator()` together with `@UseRequestModelMapper` or
@@ -1022,10 +1023,12 @@ an adapter with one scenario and two connectors, with complete files.
 - **Older adapters may use the `de.ikor.sip.foundation` packages** of SIP Framework 3.x. The
   [upgrade guide](../operations/upgrading.md) lists the renames to `one.x1f.sip.foundation`.
 - **Adapters built for SIP Framework 4.x** need the changes of version 5.0 before they compile and
-  their tests run: Java 21, Spring Boot 4, Jackson 3 (`tools.jackson.*`), the logback encoder
-  `one.x1f.sip.foundation.core.logging.SIPPatternLayoutEncoder`, no message translation, and the
-  `value`/`eval` format of Test Kit test cases. The [upgrade guide](../operations/upgrading.md)
-  lists them.
+  their tests run: Java 21, Spring Boot 4 (moved health API, split test modules, `@MockitoBean`),
+  Jackson 3 (`tools.jackson.*`, and `lombok.jacksonized.jacksonVersion += 3` in `lombok.config`),
+  Spring Security 7 (`PathPatternRequestMatcher`; SIP's `matcher-patterns` include `/adapter`), the
+  logback encoder `one.x1f.sip.foundation.core.logging.SIPPatternLayoutEncoder` in `logback-spring.xml`
+  and `logback-test.xml`, no message translation, and the `value`/`eval` format of Test Kit test
+  cases. The [upgrade guide](../operations/upgrading.md) lists them.
 
 ## Startup errors
 

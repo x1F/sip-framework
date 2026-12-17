@@ -23,8 +23,12 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class CamelBodyValidator implements ExchangeValidator {
+  /** Message of the validation result if the body validation failed */
   public static final String BODY_VALIDATION_UNSUCCESSFUL = "Body validation unsuccessful";
+
+  /** Message of the validation result if the body validation succeeded */
   public static final String BODY_VALIDATION_SUCCESSFUL = "Body validation successful";
+
   private final List<StringComparator> comparators;
 
   /**

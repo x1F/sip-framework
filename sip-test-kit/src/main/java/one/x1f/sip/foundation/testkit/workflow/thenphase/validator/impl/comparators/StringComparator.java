@@ -8,5 +8,15 @@ import one.x1f.sip.foundation.testkit.workflow.thenphase.validator.impl.CamelBod
  * instantiated in {@link CamelBodyValidator} in order to take part in body validation process.
  */
 public interface StringComparator {
+
+  /**
+   * Compares the expected with the actual body.
+   *
+   * @param expected Expected body
+   * @param actual Actual body
+   * @return Result of the comparison
+   * @throws IncompatibleStringComparator if the comparator can not handle the given content, e.g.
+   *     because it is not in the format the comparator expects
+   */
   ComparatorResult compare(String expected, String actual);
 }

@@ -130,6 +130,17 @@ jobs:
           git commit -m "update javadocs"
           git push
 
+  check-archetype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/workflows/actions/java-maven-action
+        with:
+          gpg-key: ${{ secrets.MVN_GPG_PRIVATE_KEY }}
+      - name: Build adapters generated from the archetype
+        # the archetype integration test needs all other modules installed, see sip-archetype/pom.xml
+        run: mvn ${MAVEN_ARGS} install -DskipTests -Darchetype.test.skip=false
+
   check-spring-boot-version:
     runs-on: ubuntu-latest
     steps:
@@ -189,6 +200,7 @@ jobs:
       - check-snapshot-version
       - check-spring-boot-version
       - check-licenses
+      - check-archetype
     if: ${{ github.ref == 'refs/heads/develop' && github.event.inputs.do-release == 'true' }}
     runs-on: ubuntu-latest
     outputs:

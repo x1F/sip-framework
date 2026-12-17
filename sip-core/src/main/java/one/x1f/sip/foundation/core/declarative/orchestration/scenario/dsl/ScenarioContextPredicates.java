@@ -5,6 +5,11 @@ import java.util.function.Predicate;
 import lombok.experimental.UtilityClass;
 import one.x1f.sip.foundation.core.declarative.orchestration.scenario.ScenarioOrchestrationContext;
 
+/**
+ * Factory methods for common predicates on the {@link ScenarioOrchestrationContext}, to be used for
+ * conditions in the scenario orchestration DSL, e.g. with {@link
+ * ForScenarioProvidersBaseDefinition#ifCase(Predicate)}.
+ */
 @UtilityClass
 public class ScenarioContextPredicates {
 
@@ -15,6 +20,7 @@ public class ScenarioContextPredicates {
    * @param expectedValue Expected value to test for
    * @return <code>true</code> if this header exists and is of expected value
    * @param <T> Header type
+   * @param <M> Response model type
    */
   public static <T, M> Predicate<ScenarioOrchestrationContext<M>> headerEquals(
       final String headerName, final T expectedValue) {
@@ -31,6 +37,7 @@ public class ScenarioContextPredicates {
    *
    * @param headerName Name of the header
    * @return <code>true</code> if a header with that name exists
+   * @param <M> Response model type
    */
   public static <M> Predicate<ScenarioOrchestrationContext<M>> hasHeader(final String headerName) {
     return context -> context.getHeader(headerName, Object.class).isPresent();
@@ -40,6 +47,7 @@ public class ScenarioContextPredicates {
    * Tests the original request using the given predicate
    *
    * @param <T> Request type
+   * @param <M> Response model type
    * @param requestType Request type class
    * @param requestPredicate Predicate to test against the original request
    * @return Test result

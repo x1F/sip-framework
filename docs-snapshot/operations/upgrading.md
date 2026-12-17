@@ -16,6 +16,8 @@ definitions.
 | Spring Boot        | 3.5.x                         | 4.2.0 (Spring Framework 7.1, Spring Security 7.2)            |
 | Apache Camel       | 4.18.x                        | 4.22.3                                                       |
 | Jackson            | 2.x (`com.fasterxml.jackson`) | 3.x (`tools.jackson`)                                        |
+| Embedded Tomcat    | 10.1 (Servlet 6.0)            | 11.0 (Servlet 6.1)                                           |
+| springdoc-openapi  | 2.8                           | 3.0                                                          |
 | Framework JSON API | `ObjectMapper`                | `JsonMapper`                                                 |
 | Test Kit payloads  | plain strings                 | `value` / `eval` objects, see [Test Kit](#test-kit-test-case-definitions) |
 
@@ -68,11 +70,32 @@ Set `spring.jackson.use-jackson2-defaults=true` to keep Spring Boot 3 behaviour 
 | `MappingJackson2HttpMessageConverter`   | `JacksonJsonHttpMessageConverter`             |
 | `spring.jackson.read.*` / `write.*`     | `spring.jackson.json.read.*` / `json.write.*` |
 
+#### Lombok `@Jacksonized`
+
+Lombok's `@Jacksonized` generates Jackson 2 annotations unless it is told otherwise. Add this line to the
+`lombok.config` of your adapter (usually `src/main/java/lombok.config`):
+
+```properties
+lombok.jacksonized.jacksonVersion += 3
+```
+
+Without it, builders annotated with `@Jacksonized` still compile, because Jackson 2 is still on the classpath (see
+below), but Jackson 3 ignores the generated annotations and fails to deserialize these classes at runtime. Adapters
+generated from the SIP 5 archetype already contain the line.
+
 ### ObjectMapper to JsonMapper in the framework
 
 The framework now works with the Jackson 3 `JsonMapper` (`tools.jackson.databind.json.JsonMapper`) and the
-`camel-jackson3` data formats. `SIPExchangeHelper` uses its own `JsonMapper`, and the Test Kit uses the `JsonMapper`
-bean that Spring Boot auto-configures.
+`camel-jackson3` data formats. `SIPExchangeHelper`, the basic authentication file validator of `sip-security` and the
+JSON comparison of the Test Kit use their own `JsonMapper`, and the Test Kit otherwise uses the `JsonMapper` bean that
+Spring Boot auto-configures.
+
+`sip-integration-starter` no longer brings `jackson-datatype-jsr310`, and `sip-core` no longer brings
+`jackson-module-jsonSchema`; both are Jackson 2 modules. Jackson 2 itself (`com.fasterxml.jackson.databind`) is
+still on the classpath, because Camel's OpenAPI support (`camel-openapi-java`) depends on it. Code in your adapter
+that still uses Jackson 2 therefore compiles, but neither Spring Boot nor SIP uses it: a Jackson 2 `ObjectMapper`
+bean, a `JavaTimeModule` registration or a Jackson 2 serializer has no effect. Search your adapter for
+`com.fasterxml.jackson.databind` and `com.fasterxml.jackson.core` to find such code.
 
 ```java
 // Before (Jackson 2)
@@ -116,11 +139,40 @@ the framework's translation bundles are gone.
 - Change the encoder class in your `logback-spring.xml` (or `logback.xml`) from
   `one.x1f.sip.foundation.core.translate.logging.SIPPatternLayoutEncoder` to
   `one.x1f.sip.foundation.core.logging.SIPPatternLayoutEncoder`. The old class no longer exists.
+- Adapters generated from a SIP 4 archetype also use the old encoder in `src/test/resources/logback-test.xml`. Change
+  it there as well, or use Logback's `ch.qos.logback.classic.encoder.PatternLayoutEncoder`, as the SIP 5 archetype
+  does. Otherwise the tests fail to start.
+- If your adapter used the translation classes directly, remove those uses: `SIPTranslateMessageService`,
+  `TranslationsAutoConfig` and `TranslateMessageLayout` are gone. `TranslateMessageLayout` became
+  `one.x1f.sip.foundation.core.logging.LoggingMessageLayout`, which no longer translates.
 - Remove every `sip.core.translation.*` key from your configuration.
 - Delete the `translations/` bundles from your adapter's resources, for example `translated-messages.properties`, and
   log plain messages instead of message keys. A key is now logged as it is.
 
 See [Logging](core-features.md#logging) for what the encoder does in SIP 5.
+
+### Trace output leaves out the message body
+
+`sip-core` now sets `sip.core.tracing.exchange-formatter.show-body` to `false`, because message bodies can contain
+personal data and can be large. Before, Camel's trace log lines included the body by default. Set the key to `true` in
+the configurations where the trace output should show the body again. The connector and connector processor log lines
+of the SIP tracers follow the same key.
+
+### Deprecated connector orchestration marked for removal
+
+`ConnectorBase.defineTransformationOrchestrator()` and `ConnectorOrchestrator`, deprecated since 3.4.0, and
+`ConnectorProcessor.getProcessorName()`, deprecated since 4.0.0, are now marked for removal in a future major release.
+They still work in SIP 5, but the compiler warns about every use.
+
+- Replace a `ConnectorOrchestrator` request or response route transformer with a method annotated with
+  `@RequestExtension` or `@ResponseExtension`, which receives the same `RouteDefinition` handle. See
+  [Attaching connector extensions](../guides/building-adapters.md#attaching-connector-extensions).
+- Replace a transformation between the connector model and the integration scenario model with a model mapper
+  (`@UseRequestModelMapper`, `@UseResponseModelMapper`) or a method annotated with `@RequestProcessor` or
+  `@ResponseProcessor`.
+- Override `getExtensionName()` instead of `getProcessorName()`.
+
+Adapters generated from the SIP 5 archetype use `@RequestExtension` in their demo connectors.
 
 ### Security matcher patterns include `/adapter`
 
@@ -136,6 +188,43 @@ path `/adapter`, which SIP 4 left out.
 - The default `/**` and the per-provider `ignored-endpoints` and `included-endpoints` are not affected.
 
 See [SIP Security](../guides/security.md) for the details.
+
+### Own Spring Security configuration
+
+Spring Security 7 removed `AntPathRequestMatcher` and `MvcRequestMatcher`. If your adapter defines its own
+`SecurityFilterChain` and uses them, switch to `PathPatternRequestMatcher`
+(`org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher`), for example
+`PathPatternRequestMatcher.withDefaults().matcher("/adapter/orders/**")`. Its patterns are Spring `PathPattern`s:
+`**` is only allowed at the end of a pattern. See the
+[Spring Security 7 migration guide](https://docs.spring.io/spring-security/reference/migration/index.html).
+
+### Custom health checks
+
+Spring Boot 4 moved its health API out of the Actuator module. If your adapter registers custom health checks with
+`EndpointHealthRegistry` or implements its own health indicators, change the imports:
+
+| Spring Boot 3                                             | Spring Boot 4                                                  |
+|-----------------------------------------------------------|----------------------------------------------------------------|
+| `org.springframework.boot.actuate.health.Health`          | `org.springframework.boot.health.contributor.Health`           |
+| `org.springframework.boot.actuate.health.Status`          | `org.springframework.boot.health.contributor.Status`           |
+| `org.springframework.boot.actuate.health.HealthIndicator` | `org.springframework.boot.health.contributor.HealthIndicator`  |
+| `org.springframework.boot.actuate.health.HealthEndpoint`  | `org.springframework.boot.health.actuate.endpoint.HealthEndpoint` |
+
+`CamelEndpointHealthMonitor`, a `CompositeHealthContributor`, returns its contributors with `stream()` instead of
+`iterator()`.
+
+### Tests of your adapter
+
+Spring Boot 4 split its test support into modules per technology. Adapters with their own Spring Boot tests need:
+
+- **MockMvc:** add `spring-boot-starter-webmvc-test` (test scope). `@AutoConfigureMockMvc` moved to
+  `org.springframework.boot.webmvc.test.autoconfigure`.
+- **REST calls against the running adapter:** `TestRestTemplate` moved to the `spring-boot-resttestclient` module
+  (`org.springframework.boot.resttestclient.TestRestTemplate`) and needs `@AutoConfigureTestRestTemplate`. The
+  framework itself switched to Spring's `RestTestClient` (`org.springframework.test.web.servlet.client.RestTestClient`)
+  with `@AutoConfigureRestTestClient` from the same module. Add `spring-boot-resttestclient` (test scope) for either.
+- **Mocks:** `@MockBean` and `@SpyBean` no longer exist. Use `@MockitoBean` and `@MockitoSpyBean` from
+  `org.springframework.test.context.bean.override.mockito`.
 
 ### Test Kit test case definitions
 
@@ -182,6 +271,7 @@ to a `body` or header object. See
 - [Spring Boot 4.2 Release Notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes)
 - [Upgrading to Spring Framework 7.x](https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-7.x)
 - [Introducing Jackson 3 support in Spring](https://spring.io/blog/2025/10/07/introducing-jackson-3-support-in-spring/)
+- [Spring Security 7 migration guide](https://docs.spring.io/spring-security/reference/migration/index.html)
 
 #### Jackson
 

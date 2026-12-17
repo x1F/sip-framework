@@ -62,6 +62,7 @@ public class ScenarioOrchestrationDefinition<M>
    * @return DSL handle for specifying consumer calls
    */
   @SafeVarargs
+  @SuppressWarnings("varargs") // Set.of copies the array
   public final ForScenarioProvidersByClassDefinition<ScenarioOrchestrationDefinition<M>, M>
       forScenarioProviders(
           final Class<? extends IntegrationScenarioProviderDefinition>... providerClass) {

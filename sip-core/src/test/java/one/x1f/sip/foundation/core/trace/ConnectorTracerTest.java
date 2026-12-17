@@ -53,4 +53,20 @@ class ConnectorTracerTest {
     // assert
     assertThat(logsList).isNotEmpty();
   }
+
+  @Test
+  void When_formatterDefaults_Then_BodyIsLeftOut() {
+    // arrange
+    List<ILoggingEvent> logsList = listAppender.list;
+
+    // act
+    producerTemplate.requestBody(
+        "direct:" + ConnectorProcessorExtensionsAdapter.INBOUND_DIRECT_OK, "start", String.class);
+
+    // assert
+    assertThat(logsList)
+        .map(ILoggingEvent::getFormattedMessage)
+        .anySatisfy(message -> assertThat(message).contains("exchangeId=", "headers="))
+        .allSatisfy(message -> assertThat(message).doesNotContain("body="));
+  }
 }

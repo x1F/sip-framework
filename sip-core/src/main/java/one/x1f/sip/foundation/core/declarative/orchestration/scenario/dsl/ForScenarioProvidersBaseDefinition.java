@@ -126,6 +126,13 @@ public abstract sealed class ForScenarioProvidersBaseDefinition<
     return getDslReturnDefinition();
   }
 
+  /**
+   * Attaches a custom processing step that is executed with the current orchestration context at
+   * this position, e.g. to inspect or modify the context between consumer calls.
+   *
+   * @param consumer Consumer that is invoked with the current orchestration context
+   * @return DSL handle for further call instructions
+   */
   public S process(final Consumer<ScenarioOrchestrationContext<M>> consumer) {
     ProcessCallScenarioConsumerDefinition<S, M> def =
         new ProcessCallScenarioConsumerDefinition<>(self(), getIntegrationScenario());

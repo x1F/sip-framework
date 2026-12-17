@@ -27,9 +27,13 @@ public interface ConnectorProcessor extends ConnectorExtension, Processor {
   }
 
   /**
-   * @deprecated Override {@link #getExtensionName()} instead where necessary
+   * Returns the name of this processor.
+   *
+   * @return the simple class name
+   * @deprecated Override {@link #getExtensionName()} instead where necessary. This method will be
+   *     removed in a future major release.
    */
-  @Deprecated(since = "4.0.0")
+  @Deprecated(since = "4.0.0", forRemoval = true)
   @SuppressWarnings("java:S1133")
   default String getProcessorName() {
     return getClass().getSimpleName();

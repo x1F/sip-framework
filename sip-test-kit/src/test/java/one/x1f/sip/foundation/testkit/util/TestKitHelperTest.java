@@ -33,6 +33,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import tools.jackson.databind.json.JsonMapper;
 
+@SuppressWarnings({"rawtypes", "unchecked"}) // generic framework types used raw or mocked in tests
 class TestKitHelperTest {
 
   private static final String BODY = "body";
@@ -258,6 +259,19 @@ class TestKitHelperTest {
 
     // assert
     assertThat(result).isEqualTo(new ValidationResult(true, "message: value"));
+  }
+
+  @ParameterizedTest(name = "Script {0} fails the check")
+  @ValueSource(strings = {"const ok = input === 'value';", "42", "({ ok: true })", "null"})
+  void GIVEN_nonBooleanNonStringValidationScript_WHEN_evaluateValidationScript_THEN_expectFailure(
+      String script) {
+    // act
+    ValidationResult result = evaluateValidationScript(script, "value");
+
+    // assert
+    assertThat(result.isSuccess()).isFalse();
+    assertThat(result.getMessage())
+        .startsWith("Validation script must return a boolean or a string");
   }
 
   @Test

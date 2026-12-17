@@ -30,7 +30,7 @@ public class AddProxyInterceptStrategy implements InterceptStrategy {
       CamelContext context, NamedNode definition, Processor target, Processor nextTarget)
       throws Exception {
     String processorId = definition.getId();
-    log.debug("sip.core.proxy.register.info_{}", processorId);
+    log.debug("Registering a processor proxy with the id: {}", processorId);
 
     ProcessorProxy processorProxy = new ProcessorProxy(definition, target, extensions);
     proxyRegistry.register(processorId, processorProxy);

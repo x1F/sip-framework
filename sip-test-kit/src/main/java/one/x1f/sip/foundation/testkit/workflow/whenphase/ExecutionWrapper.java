@@ -25,7 +25,7 @@ public class ExecutionWrapper {
    * @return {@link Exchange}
    */
   public Optional<Exchange> execute() {
-    log.info("sip.testkit.workflow.startcamelrequest");
+    log.info("Starting Batch Test request execution");
     enrichWithTestHeaders();
     return invoker.invoke(whenDefinitionExchange);
   }

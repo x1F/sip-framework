@@ -3,14 +3,12 @@ package ${package}.connectorgroups.${connectorGroup2}.connectors;
 import ${package}.scenarios.definitions.GetLaureateById;
 import ${package}.scenarios.models.laureate.Laureate;
 import one.x1f.sip.foundation.core.declarative.annotation.OutboundConnector;
+import one.x1f.sip.foundation.core.declarative.annotation.connector.extension.RequestExtension;
 import one.x1f.sip.foundation.core.declarative.connector.GenericOutboundConnectorBase;
 import one.x1f.sip.foundation.core.declarative.model.UnmarshallerDefinition;
-import one.x1f.sip.foundation.core.declarative.orchestration.Orchestrator;
-import one.x1f.sip.foundation.core.declarative.orchestration.connector.ConnectorOrchestrationInfo;
-import one.x1f.sip.foundation.core.declarative.orchestration.connector.ConnectorOrchestrator;
 import org.apache.camel.builder.EndpointProducerBuilder;
 import org.apache.camel.builder.endpoint.StaticEndpointBuilders;
-import org.apache.camel.component.jackson.JacksonDataFormat;
+import org.apache.camel.component.jackson3.JacksonDataFormat;
 import org.apache.camel.model.RouteDefinition;
 
 import java.util.Optional;
@@ -35,13 +33,9 @@ public class GetLaureateByIdOutConnector extends GenericOutboundConnectorBase {
         .bridgeEndpoint(true);
   }
 
-  // Define request/response transformation
-  @Override
-  public Orchestrator<ConnectorOrchestrationInfo> getOrchestrator() {
-    return ConnectorOrchestrator.forConnector(this).setRequestRouteTransformer(this::setRequest);
-  }
-
-  private void setRequest(RouteDefinition routeDefinition) {
+  // Prepare the request before it is sent to the external endpoint
+  @RequestExtension
+  public void setRequestHeaders(RouteDefinition routeDefinition) {
     routeDefinition.process(
         exchange -> {
           // Required by Nobel Prize API, otherwise the response is compressed and cannot be processed

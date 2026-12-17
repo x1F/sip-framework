@@ -8,10 +8,30 @@ import org.apache.camel.component.cxf.common.DataFormat;
 import org.apache.camel.component.cxf.jaxws.CxfEndpoint;
 import org.apache.commons.lang3.StringUtils;
 
+/**
+ * Helper to create the CXF endpoint used by SOAP outbound connectors.
+ *
+ * <p><em>For internal use only</em>
+ */
 public class SOAPEndpointBuilder {
 
   private SOAPEndpointBuilder() {}
 
+  /**
+   * Creates the CXF endpoint for a SOAP service.
+   *
+   * <p>If a {@link CxfEndpoint} bean named after the simple name of the service class exists, that
+   * bean is used and completed with the service class, address and data format where required.
+   * Otherwise, an endpoint is created for the given address.
+   *
+   * @param connectorID Id of the connector using the endpoint
+   * @param cxfBeans CXF endpoint beans by bean name
+   * @param serviceClassName Simple name of the service class
+   * @param serviceClassQualifiedName Fully qualified name of the service class
+   * @param address Address of the SOAP service
+   * @param dataFormat CXF data format of the endpoint
+   * @return Endpoint builder for the CXF endpoint
+   */
   public static CxfEndpointBuilder generateCXFEndpoint(
       String connectorID,
       Map<String, CxfEndpoint> cxfBeans,

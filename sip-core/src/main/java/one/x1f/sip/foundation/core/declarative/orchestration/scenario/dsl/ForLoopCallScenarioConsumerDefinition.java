@@ -35,6 +35,12 @@ public final class ForLoopCallScenarioConsumerDefinition<R, M>
   record BranchStatements<M>(
       ScenarioStepIterations<M> predicate, List<CallableWithinProviderDefinition> statements) {}
 
+  /**
+   * Class representing the body of a for loop. Allows to add consumer-calls that are executed in
+   * each iteration using the statements defined in {@link ScenarioConsumerCalls}.
+   *
+   * @param <I> DSL handle that is returned when the loop is ended
+   */
   public final class Branch<I> extends ScenarioDslDefinitionBase<Branch<I>, I, M>
       implements ScenarioConsumerCalls<Branch<I>, I, M> {
 

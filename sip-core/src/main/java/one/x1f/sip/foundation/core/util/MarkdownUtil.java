@@ -22,11 +22,11 @@ public class MarkdownUtil {
           + // Captures alt text
           "\\("
           + // Opening parenthesis
-          "(?<uri>[^\\\"\\)]+)"
-          + // Captures filename (up to " or ))
-          "(?:\\s*\"(?<optionalpart>[^\"]*)\")?"
-          + // Captures optional title
-          "\\)"; // Closing parenthesis
+          "(?<uri>[^\\s\"\\)]+)"
+          + // Captures filename (up to whitespace, " or ))
+          "(?:\\s++\"(?<optionalpart>[^\"]*+)\")?"
+          + // Captures optional title, separated by whitespace
+          "\\s*+\\)"; // Closing parenthesis; possessive quantifiers keep matching linear
 
   private static final Pattern MARKDOWN_IMAGE_PATTERN = Pattern.compile(MARKDOWN_IMAGE_REGEX);
 

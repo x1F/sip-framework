@@ -425,7 +425,9 @@ fails it.
 ```
 
 Return a boolean from a validator. If the script returns a string instead, the check counts as passed, and for a body
-the string is shown in the validation details of the report. In the report, the expected value of a script check is
+the string is shown in the validation details of the report. Any other result fails the check, for example a number,
+an object or `undefined`, which a script returns if its last statement is a declaration such as
+`const ok = input === "A";`. In the report, the expected value of a script check is
 shown as `eval:` followed by the script.
 
 #### Loading scripts from files

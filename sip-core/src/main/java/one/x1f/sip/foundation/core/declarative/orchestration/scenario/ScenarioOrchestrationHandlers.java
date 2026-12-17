@@ -76,7 +76,7 @@ public class ScenarioOrchestrationHandlers {
   private static List<IntegrationScenarioConsumerDefinition> retrieveCalledConsumerList(
       final Exchange exchange) {
     return Objects.requireNonNull(
-        exchange.<List>getProperty(CALLED_CONSUMER_LIST_PROPERTY, List.class),
+        exchange.getProperty(CALLED_CONSUMER_LIST_PROPERTY, List.class),
         "Could not retrieve list of called consumers from Exchange");
   }
 
