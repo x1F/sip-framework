@@ -64,6 +64,7 @@
         <cxf.version>4.2.3</cxf.version>                                            <!-- keep in sync with cxf version used by camel in framework -->
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>                  <!-- keep in sync with framework, for maven central deployment -->
+        <sigstore-maven-plugin.version>2.4.0</sigstore-maven-plugin.version>        <!-- keep in sync with framework, for maven central deployment -->
         <sonatype-central-publishing-plugin.version>0.12.0</sonatype-central-publishing-plugin.version>  <!-- keep in sync with framework, for maven central deployment -->
         <spotless-maven-plugin.version>3.8.0</spotless-maven-plugin.version>       <!-- keep in sync with spotless version in framework pom -->
         <apache-commons-lang3.version>3.20.0</apache-commons-lang3.version>
@@ -250,8 +251,27 @@
     <profiles>
         <profile>
             <id>package-deployment</id>
+            <properties>
+                <!-- Sigstore signing needs the OIDC token of GitHub Actions; the release job turns it on -->
+                <sigstore.skip>true</sigstore.skip>
+            </properties>
             <build>
                 <plugins>
+                    <plugin>
+                        <!-- keyless Sigstore signatures (.sigstore.json) in addition to the PGP signatures -->
+                        <groupId>dev.sigstore</groupId>
+                        <artifactId>sigstore-maven-plugin</artifactId>
+                        <version>${sigstore-maven-plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>sigstore-sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>

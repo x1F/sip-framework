@@ -1,0 +1,5 @@
+{
+  "author": "MartinBuchheim",
+  "pullrequestId": "375",
+  "message": "Released artifacts are also signed with Sigstore in addition to PGP signatures"
+}
