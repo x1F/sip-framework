@@ -562,7 +562,9 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>${maven-compiler-plugin.version}</version>
                     <configuration>
-                        <compilerArgument>-Xlint:all</compilerArgument>
+                        <!-- this-escape: the declarative base classes call overridable methods from their constructors by
+                             design; processing: only lists annotations that no annotation processor handles -->
+                        <compilerArgument>-Xlint:all,-this-escape,-processing</compilerArgument>
                         <source>${java.version}</source>
                         <target>${java.version}</target>
                         <annotationProcessorPaths>
