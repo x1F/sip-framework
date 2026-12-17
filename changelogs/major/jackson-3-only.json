@@ -1,5 +1,5 @@
 {
   "author": "MartinBuchheim",
-  "pullrequestId": "XXX",
+  "pullrequestId": "373",
   "message": "The framework uses Jackson 3 throughout. sip-integration-starter no longer brings jackson-datatype-jsr310 and sip-core no longer brings jackson-module-jsonSchema (both Jackson 2)."
 }

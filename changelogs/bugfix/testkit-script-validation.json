@@ -1,5 +1,5 @@
 {
   "author": "MartinBuchheim",
-  "pullrequestId": "XXX",
+  "pullrequestId": "373",
   "message": "Test Kit: a passing eval header no longer hides a failed header check, and a validation script that returns neither a boolean nor a string fails the check instead of passing or erroring."
 }

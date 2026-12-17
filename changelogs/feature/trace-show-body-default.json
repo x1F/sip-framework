@@ -1,5 +1,5 @@
 {
   "author": "MartinBuchheim",
-  "pullrequestId": "XXX",
+  "pullrequestId": "373",
   "message": "Trace output leaves out the message body by default (sip.core.tracing.exchange-formatter.show-body: false), for Camel's trace log and the SIP connector tracers alike."
 }
