@@ -16,6 +16,7 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.support.ParameterDeclarations;
 
+@SuppressWarnings({"rawtypes", "unchecked"}) // generic framework types used raw or mocked in tests
 class SIPBatchTestArgumentSourceTest {
 
   @Test

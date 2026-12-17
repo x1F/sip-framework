@@ -1,5 +1,6 @@
 package one.x1f.sip.foundation.core.apps.declarative;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +40,7 @@ public class ScenarioOrchestrationAdapter {
   @Data
   @AllArgsConstructor
   public static class ScenarioResponse implements Serializable, Cloneable {
+    @Serial private static final long serialVersionUID = 1L;
 
     public ScenarioResponse(ScenarioResponse response) {
       this.id = response.id;
