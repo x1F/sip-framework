@@ -816,9 +816,8 @@ These keys belong to your adapter. Keys of the SIP Framework that adapters often
 | `sip.security.authentication.auth-providers` | empty | Authentication providers of `sip-security` |
 | `sip.security.ssl.enabled` | `false` | SSL for the adapter's HTTP server |
 
-Write the keys in kebab-case, as shown. A few keys are camelCase, the formatter options
-`sip.core.tracing.exchange-formatter.showHeaders` and `showExchangeId`; write them as the
-[configuration reference](./configuration.md) lists them.
+Write the keys in kebab-case, as shown and as the [configuration reference](./configuration.md)
+lists them.
 
 To use a further Camel component, add its Spring Boot starter without a version; the parent POM
 manages it:

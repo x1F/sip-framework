@@ -13,19 +13,32 @@ import org.springframework.context.annotation.Configuration;
 @EnableConfigurationProperties
 @ConfigurationProperties(prefix = "sip.core.tracing")
 public class SIPTraceConfig {
-  /** Enable logging tracing in console */
-  private boolean log;
 
-  /** Enable SIP tracing and trace history */
-  private boolean enabled;
+  /** Turns on Camel tracing with the SIP tracers, and adds the traceSet header to exchanges. */
+  private boolean enabled = false;
 
-  private SIPTraceConfigLogging logging;
+  /** Writes every traced step to the log through Camel's default tracer. */
+  private boolean log = true;
+
+  /** Additional log output of the SIP tracers. */
+  private SIPTraceConfigLogging logging = new SIPTraceConfigLogging();
 
   @Getter
   @Setter
   public static class SIPTraceConfigLogging {
-    private boolean basic;
-    private boolean connector;
-    private boolean connectorExtension;
+    /** Reserved for the basic tracer. No part of the framework reads it in this release. */
+    private boolean basic = true;
+
+    /**
+     * Logs one line when a message enters and when it leaves a connector, with the integration
+     * scenario id and connector id.
+     */
+    private boolean connector = false;
+
+    /**
+     * Logs one line when a message enters and when it leaves a connector processor, with the
+     * integration scenario id, connector id, extension name and the method's annotations.
+     */
+    private boolean connectorExtension = false;
   }
 }

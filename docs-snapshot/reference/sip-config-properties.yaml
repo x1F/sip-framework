@@ -26,8 +26,8 @@ sip:
     tracing:
       enabled: false
       exchange-formatter:
-        showExchangeId: true
-        showHeaders: true
+        show-exchange-id: true
+        show-headers: true
       log: true
       logging:
         basic: true

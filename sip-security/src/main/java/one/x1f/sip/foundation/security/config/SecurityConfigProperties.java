@@ -32,8 +32,17 @@ import org.springframework.util.PathMatcher;
 @AllArgsConstructor
 public class SecurityConfigProperties {
 
+  /**
+   * Patterns of the request paths that the SIP security filter chain handles, in Spring's
+   * PathPattern syntax. They are matched against the path after server.servlet.context-path, so
+   * include the Camel servlet path, for example /adapter/hello/**.
+   */
   private String[] matcherPatterns = {"/**"};
 
+  /**
+   * Order of the SIP security filter chain. If Spring Boot's default filter chain is also created,
+   * this value must be lower than its order.
+   */
   private int order = 1;
 
   /** endpoints that should be left out of the complete authentication checks */
@@ -105,6 +114,7 @@ public class SecurityConfigProperties {
     /** endpoints that should be checked with the current provider, overrides blacklist settings. */
     private List<String> includedEndpoints = Collections.emptyList();
 
+    /** The validation settings of the current provider */
     private ValidationSettings validation;
 
     /**

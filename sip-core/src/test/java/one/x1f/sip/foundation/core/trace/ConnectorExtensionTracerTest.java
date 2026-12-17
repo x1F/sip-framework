@@ -24,7 +24,9 @@ import org.springframework.test.annotation.DirtiesContext;
       "camel.openapi.enabled=false",
       "sip.core.tracing.enabled=true",
       "sip.core.tracing.logging.connector-extension=true",
-      "sip.core.tracing.log=false"
+      "sip.core.tracing.log=false",
+      "sip.core.tracing.exchange-formatter.showBody=true",
+      "sip.core.tracing.exchange-formatter.showHeaders=false"
     })
 @DirtiesContext
 class ConnectorExtensionTracerTest {
@@ -53,5 +55,22 @@ class ConnectorExtensionTracerTest {
         "direct:" + ConnectorProcessorExtensionsAdapter.INBOUND_DIRECT_OK, "start", String.class);
     // assert
     assertThat(logsList).isNotEmpty();
+  }
+
+  @Test
+  void When_formatterOptionsSetInCamelCase_Then_TheyApplyAndOverrideKebabCaseDefaults() {
+    // arrange: sip-core-default-config.yaml sets show-exchange-id and show-headers to true in
+    // kebab-case, the test properties set showBody and override showHeaders in camelCase
+    List<ILoggingEvent> logsList = listAppender.list;
+
+    // act
+    producerTemplate.requestBody(
+        "direct:" + ConnectorProcessorExtensionsAdapter.INBOUND_DIRECT_OK, "start", String.class);
+
+    // assert
+    assertThat(logsList)
+        .map(ILoggingEvent::getFormattedMessage)
+        .anySatisfy(message -> assertThat(message).contains("exchangeId=", "body="))
+        .allSatisfy(message -> assertThat(message).doesNotContain("headers="));
   }
 }

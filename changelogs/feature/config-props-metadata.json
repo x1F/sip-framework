@@ -1,0 +1,5 @@
+{
+  "author": "Nemikor",
+  "pullrequestId": "351",
+  "message": "The framework jars contain Spring Boot configuration metadata, so IDEs complete the sip.* configuration keys and show their description and default."
+}
