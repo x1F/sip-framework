@@ -191,7 +191,13 @@ public class TestKitHelper extends SIPExchangeHelper {
         return new ValidationResult(
             value.asBoolean(), "Validation script was evaluated as a boolean");
       }
-      return new ValidationResult(true, value.asString());
+      if (value.isString()) {
+        return new ValidationResult(true, value.asString());
+      }
+      return new ValidationResult(
+          false,
+          String.format(
+              "Validation script must return a boolean or a string, but returned: %s", value));
     } catch (PolyglotException e) {
       return new ValidationResult(false, e.getMessage());
     }
