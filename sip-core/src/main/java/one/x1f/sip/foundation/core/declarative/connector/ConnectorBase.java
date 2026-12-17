@@ -130,7 +130,7 @@ public abstract non-sealed class ConnectorBase
         .warn(
             "Connector {} is overloading deprecated defineTransformationOrchestrator() method. Consider using connector-processor extensions instead.",
             getClass().getName());
-    @Deprecated final var transformationOrchestrator = defineTransformationOrchestrator();
+    final var transformationOrchestrator = defineTransformationOrchestrator();
 
     if (transformationOrchestrator instanceof ConnectorOrchestrator) {
       DeclarativeReflectionUtils.getAnnotationIfPresent(UseRequestModelMapper.class, this)
