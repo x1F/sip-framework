@@ -19,7 +19,7 @@ public class SIPAlwaysAllowValidator<T extends SIPAuthenticationToken<T>>
 
   @Override
   public boolean isValid(T token) {
-    log.warn("sip.security.alwaysvalid");
+    log.warn("Always-allow validation lets the request pass without further checks");
     return true;
   }
 }

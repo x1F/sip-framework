@@ -76,7 +76,7 @@ public class SIPExchangeHelper extends DefaultExchangeHolder {
     try {
       JSON_MAPPER.writeValue(new ByteArrayOutputStream(), value);
     } catch (JacksonException e) {
-      log.debug("sip.core.util.nonserializablevalue_{}", headerName);
+      log.debug("Value for header {} could not be serialized", headerName);
       return SERIALIZABLE_DEFAULT_VALUE;
     }
     return value;

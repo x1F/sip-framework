@@ -38,7 +38,7 @@ public class AdapterInfoContributor implements InfoContributor {
     if (buildInfo != null) {
       collectAdapterInfo(buildInfo);
     } else {
-      log.warn("sip.core.actuator.info.missingbuildinfo");
+      log.warn("Missing adapter data. There is no generated build-info file");
     }
   }
 

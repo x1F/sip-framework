@@ -41,7 +41,7 @@ public class RestRouteInvoker implements RouteInvoker {
     var headers = prepareHeaders(inputExchange);
     HttpEntity<String> testRequest =
         new HttpEntity<>(inputExchange.getMessage().getBody(String.class), headers);
-    log.trace("sip.testkit.workflow.whenphase.routeinvoker.rest.request_{}", testRequest);
+    log.trace("SIP Test Kit sends request: {}", testRequest);
 
     ResponseEntity<String> response =
         restClientBuilder
@@ -51,7 +51,7 @@ public class RestRouteInvoker implements RouteInvoker {
             .body(testRequest)
             .retrieve()
             .toEntity(new ParameterizedTypeReference<>() {});
-    log.trace("sip.testkit.workflow.whenphase.routeinvoker.rest.response_{}", response);
+    log.trace("SIP Test Kit receives response: {}", response);
 
     return Optional.of(createExchangeResponse(response, camelContext));
   }

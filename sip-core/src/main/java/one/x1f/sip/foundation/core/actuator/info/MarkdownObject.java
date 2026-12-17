@@ -33,7 +33,7 @@ public class MarkdownObject {
         new BufferedReader(new InputStreamReader(resource.getInputStream()))) {
       mdObject.setContent(FileCopyUtils.copyToString(reader));
     } catch (Exception e) {
-      log.warn("sip.core.actuator.info.filebadcontent_{}", mdObject.getName());
+      log.warn("Cannot read markdown file: {}", mdObject.getName());
     }
     return Optional.of(mdObject);
   }

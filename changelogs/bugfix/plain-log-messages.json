@@ -1,0 +1,5 @@
+{
+  "author": "MartinBuchheim",
+  "pullrequestId": "XXX",
+  "message": "Framework log messages are plain text again instead of untranslated message keys; the unused translation bundles are removed."
+}
