@@ -1,0 +1,165 @@
+{
+  "properties": [
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-exchange-id",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the exchange id in trace output. SIP sets it to true.",
+      "defaultValue": true
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-headers",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the message headers in trace output. SIP sets it to true.",
+      "defaultValue": true
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-body",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the message body in trace output.",
+      "defaultValue": true
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-body-type",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the Java type of the message body in trace output.",
+      "defaultValue": true
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-exchange-pattern",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the exchange pattern (InOnly or InOut) in trace output.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-properties",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the exchange properties set by the adapter in trace output.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-all-properties",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes all exchange properties in trace output, including Camel's internal ones.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-variables",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the exchange variables in trace output.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-route-id",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the id of the current route in trace output.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-route-group",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the group of the current route in trace output.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-exception",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the exception message in trace output, if the exchange failed. Without stack trace.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-caught-exception",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the message of an exception that was caught, for example by doCatch, in trace output. Without stack trace.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-stack-trace",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the stack trace of the exception in trace output. Only effective if show-all, show-exception or show-caught-exception is turned on.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-cached-streams",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the body if it is a stream that Camel has cached, so it can be read again.",
+      "defaultValue": true
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-streams",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the body if it is a stream. Reading the stream may consume it, so the next step cannot read it again.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-files",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Includes the body if it is a file.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-future",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "If the body is a Future, waits for it to complete and includes its result in trace output.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.show-all",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Turns on all the show options. Does not change multiline and max-chars.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.multiline",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Writes each part of the trace output on its own line.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.plain",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Writes the body only, without the other parts and their labels.",
+      "defaultValue": false
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.skip-body-line-separator",
+      "type": "java.lang.Boolean",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Removes line separators from the body, so that it is written on one line.",
+      "defaultValue": true
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.max-chars",
+      "type": "java.lang.Integer",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Limits the number of characters per line of trace output.",
+      "defaultValue": 10000
+    },
+    {
+      "name": "sip.core.tracing.exchange-formatter.style",
+      "type": "org.apache.camel.support.processor.DefaultExchangeFormatter$OutputStyle",
+      "sourceType": "one.x1f.sip.foundation.core.trace.SIPExchangeFormatter",
+      "description": "Layout of the trace output: default, tab or fixed.",
+      "defaultValue": "default"
+    }
+  ]
+}

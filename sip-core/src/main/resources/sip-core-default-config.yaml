@@ -2,8 +2,8 @@ sip.core:
   tracing:
     enabled: false
     exchange-formatter:
-      showHeaders: true
-      showExchangeId: true
+      show-headers: true
+      show-exchange-id: true
     log: true
     logging:
       basic: true

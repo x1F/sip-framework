@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import one.x1f.sip.foundation.testkit.config.AdapterConfigurationProperties;
 import one.x1f.sip.foundation.testkit.workflow.givenphase.Mock;
 import org.apache.camel.*;
 import org.apache.camel.builder.ExchangeBuilder;
@@ -60,7 +61,9 @@ class CxfRouteInvokerTest {
     when(environment.getProperty("local.server.port")).thenReturn("8081");
     when(restClientBuilder.build()).thenReturn(restClient);
 
-    CxfRouteInvoker subject = new CxfRouteInvoker(camelContext, environment, restClientBuilder);
+    CxfRouteInvoker subject =
+        new CxfRouteInvoker(
+            camelContext, environment, restClientBuilder, createAdapterConfigurationProperties());
 
     Exchange exchange = createExchange(new HashMap<>());
     CxfRouteInvoker spySubject = spy(subject);
@@ -79,5 +82,12 @@ class CxfRouteInvokerTest {
     headers.forEach(exchangeBuilder::withHeader);
     exchangeBuilder.withProperty(Mock.ENDPOINT_ID_EXCHANGE_PROPERTY, ROUTE_ID);
     return exchangeBuilder.build();
+  }
+
+  private AdapterConfigurationProperties createAdapterConfigurationProperties() {
+    var adapterConfigurationProperties = new AdapterConfigurationProperties();
+    adapterConfigurationProperties.setCamelCxfEndpointContextPath("");
+    adapterConfigurationProperties.setCamelEndpointContextPath("");
+    return adapterConfigurationProperties;
   }
 }

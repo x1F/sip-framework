@@ -251,10 +251,10 @@ sip:
       log: true
       exchange-formatter:
         multiline: true
-        showHeaders: true
-        showExchangeId: true
-        showProperties: true
-        maxChars: 100
+        show-headers: true
+        show-exchange-id: true
+        show-properties: true
+        max-chars: 100
 ```
 
 Exchanges will contain the "traceSet" header, which appears as a list of ordered exchange Ids,

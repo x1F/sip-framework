@@ -11,10 +11,14 @@ Each module loads its default configuration file as a property source with the l
 Any value you set in your adapter's `application.yml`, in a profile or as an environment variable
 overrides the default. You only need to set the keys you want to change.
 
-Keys are written here as the framework binds them: dot-separated and in kebab-case. A few keys in
-the shipped defaults are camelCase, and they are marked as such below. Spring Boot's relaxed binding
-accepts either form, but keep the spelling used here so that your configuration matches the
-documentation.
+Keys are written here as the framework binds them: dot-separated and in kebab-case. Spring Boot's
+relaxed binding also accepts other forms, such as camelCase, but keep the spelling used here so that
+your configuration matches the documentation.
+
+The `sip-core`, `sip-security` and `sip-test-kit` jars contain Spring Boot configuration metadata
+(`META-INF/spring-configuration-metadata.json`). IDEs with Spring Boot support, such as IntelliJ IDEA
+and VS Code with the Spring Boot Tools, use it to complete these keys in `application.yml` and to show
+their description and default.
 
 In YAML, nest the parts of a key. For example, `sip.core.tracing.enabled: true` becomes:
 
@@ -48,12 +52,12 @@ when tracing is enabled.
 | `sip.core.tracing.logging.basic` | boolean | `true` | Bound by `SIPTraceConfig`, but no part of the framework reads it in this release. Setting it has no effect. |
 | `sip.core.tracing.logging.connector` | boolean | `false` | Logs one line when a message enters and when it leaves a connector, with the integration scenario id and connector id. |
 | `sip.core.tracing.logging.connector-extension` | boolean | `false` | Logs one line when a message enters and when it leaves a connector processor, with the integration scenario id, connector id, extension name and the method's annotations. |
-| `sip.core.tracing.exchange-formatter.showHeaders` | boolean | `true` | Includes the message headers in trace output. The key is camelCase. |
-| `sip.core.tracing.exchange-formatter.showExchangeId` | boolean | `true` | Includes the exchange id in trace output. The key is camelCase. |
-| `sip.core.tracing.exchange-formatter.{property}` | — | Camel's default | Sets any other property of Camel's [`DefaultExchangeFormatter`](https://www.javadoc.io/doc/org.apache.camel/camel-support/latest/org/apache/camel/support/processor/DefaultExchangeFormatter.html), for example `multiline`, `showBody` or `maxChars`. Property names are camelCase, as in that class. |
+| `sip.core.tracing.exchange-formatter.show-headers` | boolean | `true` | Includes the message headers in trace output. |
+| `sip.core.tracing.exchange-formatter.show-exchange-id` | boolean | `true` | Includes the exchange id in trace output. |
+| `sip.core.tracing.exchange-formatter.{property}` | — | Camel's default | Sets any other property of Camel's [`DefaultExchangeFormatter`](https://www.javadoc.io/doc/org.apache.camel/camel-support/latest/org/apache/camel/support/processor/DefaultExchangeFormatter.html), for example `multiline`, `show-body` or `max-chars`. Write the property names of that class in kebab-case. |
 
 The connector and connector processor log lines also include the exchange id, body and headers when
-`showExchangeId`, `showBody` and `showHeaders` are `true`.
+`show-exchange-id`, `show-body` and `show-headers` are `true`.
 
 ### Actuator
 

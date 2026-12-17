@@ -52,10 +52,6 @@ This guide is not part of the site itself. Paths below are relative to the repos
 - Write configuration keys exactly as the framework binds them, in the form used by the shipped
   `*-default-config.yaml` files of the modules: dot-separated and in kebab-case, for example
   `sip.core.metrics.external-endpoint-health-check.enabled`.
-- A few keys in the shipped defaults are camelCase, such as the formatter options under
-  `sip.core.tracing.exchange-formatter`, for example `showHeaders` and `showExchangeId`. Write them
-  as they are, and say that they are camelCase where a reader would otherwise expect kebab-case. Do
-  not normalise them.
 - Every public key used on a page also appears in the configuration reference,
   `docs/reference/configuration.md`. When you document a new key, add it there too.
 

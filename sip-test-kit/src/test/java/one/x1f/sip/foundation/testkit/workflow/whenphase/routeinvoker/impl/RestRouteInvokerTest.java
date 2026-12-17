@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import one.x1f.sip.foundation.core.proxies.ProcessorProxy;
+import one.x1f.sip.foundation.testkit.config.AdapterConfigurationProperties;
 import one.x1f.sip.foundation.testkit.workflow.givenphase.Mock;
 import one.x1f.sip.foundation.testkit.workflow.whenphase.routeinvoker.RouteInvoker;
 import org.apache.camel.CamelContext;
@@ -42,7 +43,11 @@ class RestRouteInvokerTest {
     RestClient.Builder restClientBuilder = mock(RestClient.Builder.class);
     restClient = mock(RestClient.class);
     restRouteInvoker =
-        new RestRouteInvoker(camelContext, mock(Environment.class), restClientBuilder);
+        new RestRouteInvoker(
+            camelContext,
+            mock(Environment.class),
+            restClientBuilder,
+            createAdapterConfigurationProperties());
     exchange = mock(Exchange.class, RETURNS_DEEP_STUBS);
     ResponseEntity<String> routeExpectedResponse =
         new ResponseEntity<>(TEST_RESPONSE, HttpStatus.OK);
@@ -134,5 +139,12 @@ class RestRouteInvokerTest {
     // assert
     assertThat(target).isPresent();
     verify(restClient).method(HttpMethod.GET);
+  }
+
+  private AdapterConfigurationProperties createAdapterConfigurationProperties() {
+    var adapterConfigurationProperties = new AdapterConfigurationProperties();
+    adapterConfigurationProperties.setCamelCxfEndpointContextPath("");
+    adapterConfigurationProperties.setCamelEndpointContextPath("");
+    return adapterConfigurationProperties;
   }
 }

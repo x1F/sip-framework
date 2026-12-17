@@ -23,13 +23,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class ConnectorExtensionTracer implements TraceSupport {
 
-  @Value("${sip.core.tracing.exchange-formatter.showExchangeId:false}")
+  @Value("${sip.core.tracing.exchange-formatter.show-exchange-id:false}")
   private boolean showExchangeId;
 
-  @Value("${sip.core.tracing.exchange-formatter.showBody:false}")
+  @Value("${sip.core.tracing.exchange-formatter.show-body:false}")
   private boolean showBody;
 
-  @Value("${sip.core.tracing.exchange-formatter.showHeaders:false}")
+  @Value("${sip.core.tracing.exchange-formatter.show-headers:false}")
   private boolean showHeaders;
 
   @Override

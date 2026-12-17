@@ -39,7 +39,11 @@ class CamelContextLifecycleHandlerTest {
     routes.add(route);
 
     RestRouteInvoker restRouteInvoker =
-        new RestRouteInvoker(camelContext, mock(Environment.class), mock(RestClient.Builder.class));
+        new RestRouteInvoker(
+            camelContext,
+            mock(Environment.class),
+            mock(RestClient.Builder.class),
+            new AdapterConfigurationProperties());
     FileRouteInvoker fileRouteInvoker = new FileRouteInvoker(camelContext);
     FtpRouteInvoker ftpRouteInvoker = new FtpRouteInvoker(camelContext);
     JmsRouteInvoker jmsRouteInvoker = new JmsRouteInvoker(camelContext);
