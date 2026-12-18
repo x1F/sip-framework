@@ -16,7 +16,7 @@
     <description>Module providing test-kit functionality for SIP integration adapters</description>
 
     <properties>
-        <graaljs.version>25.0.2</graaljs.version>
+        <graaljs.version>25.0.5.1</graaljs.version>
     </properties>
 
     <dependencies>

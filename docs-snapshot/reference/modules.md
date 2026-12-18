@@ -60,7 +60,7 @@ soap --> core
 
 This project takes care of versions (transitive dependencies) for SIP, Spring Boot and Camel dependencies.
 
-It inherits spring-boot-starter-parent (Spring Boot 4.2.0 in SIP Framework 5.0.0), so that it will, by default, bring everything needed for comfortable development of Spring Boot applications.
+It inherits spring-boot-starter-parent (Spring Boot 4.2.1 in SIP Framework 5.0.0), so that it will, by default, bring everything needed for comfortable development of Spring Boot applications.
 This includes transitive dependency management of all dependencies used by the Spring Boot starters, but also other dependencies for SIP Adapters,
 plus additional Maven plugin management and configuration.
 
