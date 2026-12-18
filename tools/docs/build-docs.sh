@@ -2,7 +2,7 @@
 #
 # Builds the documentation site into site/, exactly as the publish workflow does.
 #
-# Requirements: Python with the packages from tools/docs/requirements.txt, and Java 21 or newer
+# Requirements: Python with the locked packages from tools/docs/requirements.txt, and Java 21 or newer
 # on the PATH. The pinned PlantUML jar is downloaded into .cache/plantuml/ on first use and its
 # checksum is verified on every run. Extra arguments are passed on to `mkdocs build`.
 #

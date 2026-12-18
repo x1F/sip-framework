@@ -1,0 +1,5 @@
+# Top-level Python packages for building the documentation site with tools/docs/build-docs.sh.
+# requirements.txt is generated from this file and locks every package with its hashes. After a change here, run:
+#   uv pip compile tools/docs/requirements.in --universal --python-version 3.10 --generate-hashes -o tools/docs/requirements.txt
+mkdocs==1.6.1
+plantuml-markdown==3.11.3

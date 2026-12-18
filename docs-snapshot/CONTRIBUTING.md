@@ -55,6 +55,9 @@ tools/docs/build-docs.sh
 You need Java 21 or newer on the `PATH`. On the first run the script downloads the pinned PlantUML jar into
 `.cache/plantuml/` and checks its checksum. The site is written to `site/`.
 
+`tools/docs/requirements.txt` locks every Python package with its hashes. To add or update a package, change
+`tools/docs/requirements.in` and regenerate the lock file with the command given there.
+
 Write and change pages according to the
 [documentation style guide](https://github.com/x1F/sip-framework/blob/develop/tools/docs/STYLE_GUIDE.md) in
 `tools/docs/STYLE_GUIDE.md`. It covers headings, code fences, names and configuration keys, links, diagrams and
