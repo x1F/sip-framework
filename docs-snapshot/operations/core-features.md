@@ -317,6 +317,145 @@ springdoc:
 
 Based on this configuration the custom Swagger documentation is accessible by `/adapter/api-docs`.
 
+### Adapter startup info
+
+Once the adapter has started, SIP Core logs one message with the details of the adapter and its
+structure. It is logged at level `INFO` by the logger
+`one.x1f.sip.foundation.core.startup.AdapterStartupInfoLogger`, after all other listeners of
+Spring Boot's `ApplicationReadyEvent`:
+
+```text
+SIP Framework - Adapter partner-adapter 2.3.0 started and ready
+════════════════════════════════════════════════════════════════════════════════════════════════════
+ ADAPTER
+  Name             partner-adapter
+  Version          2.3.0
+  SIP Framework    5.0.0
+  Build time       2026-12-17T08:15:30.123Z
+  Build commit     3f2a9c1 (branch main)
+  Build SHA        3f2a9c1e5b7d4a0f9e8c6b2d1a7f5e3c9b8d4a2e
+  Runtime          Java 21.0.5+11-LTS (Eclipse Adoptium), Spring Boot 4.2.0, Apache Camel 4.22.3
+  Active profiles  prod
+  SIP modules      sip-core, sip-security (on the classpath, but not active: sip-test-kit)
+  SIP features     adapter-routes v2, health v1, info v1
+────────────────────────────────────────────────────────────────────────────────────────────────────
+ STRUCTURE
+  2 connector groups, 1 integration scenario, 0 composite processes, 3 connectors (1 inbound, 2 outbound)
+
+  Integration scenarios
+  └─ create-partner  (request PartnerRequest, response PartnerResponse, custom orchestration)
+     ├─ provided by
+     │  └─ inbound connector create-partner-in  [group crm]
+     │     ├─ endpoint  post:/partners
+     │     ├─ request   validateRequest → PartnerRequestMapper
+     │     └─ response  PartnerResponseMapper
+     └─ consumed by
+        ├─ outbound connector create-partner-archive-out  [group erp]
+        │  └─ endpoint  file://archive/partners
+        └─ outbound connector create-partner-erp-out  [group erp]
+           ├─ endpoint  https://erp.example.com/api/partners
+           ├─ request   ErpPartnerMapper → marshal
+           └─ response  unmarshal → ErpResponseMapper
+
+  Connector groups
+  ├─ crm
+  │  └─ inbound  create-partner-in → create-partner
+  └─ erp
+     ├─ outbound create-partner-archive-out ← create-partner
+     └─ outbound create-partner-erp-out ← create-partner
+════════════════════════════════════════════════════════════════════════════════════════════════════
+```
+
+The `ADAPTER` part contains:
+
+- **Name, version and build time** of the adapter, and the **SIP Framework** version. They are read
+  from `META-INF/build-info.properties`, which the `build-info` goal of the `spring-boot-maven-plugin`
+  creates. Adapters generated with the SIP archetype already contain this goal. Without the file,
+  the name is taken from `spring.application.name`, and a `Build info` line explains what is
+  missing.
+- **Build commit and build SHA**, if the adapter contains `git.properties`. The
+  `git-commit-id-maven-plugin` creates it, and adapters generated with the SIP archetype already
+  contain the plugin. The `sip-starter-parent` configures it to write `git.properties` into the
+  adapter jar, and not to fail builds without a `.git` directory, for example a Docker build. Other
+  adapters only need to add the plugin to their `pom.xml`:
+
+    ```xml
+    <plugin>
+        <groupId>io.github.git-commit-id</groupId>
+        <artifactId>git-commit-id-maven-plugin</artifactId>
+    </plugin>
+    ```
+
+    The plugin reads the commit from the `.git` directory of the checkout, so the pipeline needs no
+    special handling. A shallow clone is enough. If the pipeline checks out a commit instead of a
+    branch, the plugin takes the branch name from the variables of common CI servers, such as
+    Jenkins, GitLab CI and GitHub Actions. Without a `.git` directory, the commit is left out. Spring
+    Boot also adds the commit to `/actuator/info`.
+
+- **Other build details**. Every additional property of `build-info.properties` is listed, except
+  for unresolved placeholders such as `${env.GIT_COMMIT}`. If the build has no `.git` directory, the
+  pipeline can pass the commit this way instead. The keys `commit` and `sha` are shown as
+  `Build commit` and `Build SHA`, and take precedence over `git.properties`:
+
+    ```xml
+    <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <executions>
+            <execution>
+                <goals>
+                    <goal>repackage</goal>
+                    <goal>build-info</goal>
+                </goals>
+                <configuration>
+                    <additionalProperties>
+                        <sipFrameworkVersion>${project.parent.version}</sipFrameworkVersion>
+                        <!-- for example the GitLab CI variables -->
+                        <commit>${env.CI_COMMIT_SHORT_SHA}</commit>
+                        <sha>${env.CI_COMMIT_SHA}</sha>
+                    </additionalProperties>
+                </configuration>
+            </execution>
+        </executions>
+    </plugin>
+    ```
+
+- **Runtime**: the versions of Java, Spring Boot and Apache Camel, and the active Spring profiles.
+- **SIP modules** that are active in the adapter. A module that is on the classpath but has turned
+  itself off is listed separately. For example, the Test Kit is only active with the profile `test`
+  or when runtime tests are enabled.
+- **SIP features** that are turned on, with their version.
+
+The `STRUCTURE` part shows how the declared elements are connected:
+
+- **Integration scenarios** with their request and response models. `custom orchestration` marks a
+  scenario that overrides `getOrchestrator()`. Below each scenario are the connectors and composite
+  processes that provide its requests and those that consume them.
+- For every **connector**, its connector group, its external endpoint and the steps that run on the
+  request and on the response, in the order in which they run: the connector extensions and
+  processors, ordered as described in [Attaching Connector Extensions](../guides/building-adapters.md#attaching-connector-extensions),
+  and the marshalling and unmarshalling of the connector. Endpoints are shown without their query
+  parameters and with credentials masked. Property placeholders are resolved.
+- **Connector groups** with their connectors. A group that no `@ConnectorGroup` class defines is
+  marked as created implicitly.
+- **Composite processes**, with the scenario they serve and the scenarios they call. Only listed if
+  the adapter has composite processes.
+- **Disabled** elements, which are annotated with `@Disabled` or belong to a disabled scenario or
+  connector group. Only listed if there are any.
+
+The startup info never stops the adapter. If a detail cannot be determined, a note takes its place
+and the rest is still logged. The cause is logged at level `DEBUG` by the loggers in
+`one.x1f.sip.foundation.core.startup`.
+
+To log only the line `SIP Framework - Adapter <name> <version> started and ready`, set:
+
+```yaml
+sip:
+  core:
+    startup-info:
+      enabled: false
+```
+
 ### SIP Details in actuator info endpoint
 
 Under actuator endpoint `/actuator/info` there is basic information about the adapter (`adapter-name`, `adapter-version`,

@@ -67,23 +67,33 @@ Step by step:
    under the processor's id.
 6. **Endpoint mapping.** When the Camel context has started, the `RoutesRegistry` receives a
    `CamelContextStartedEvent` and records which endpoints each route uses.
-7. **Ready.** On Spring Boot's `ApplicationReadyEvent`, `DeclarativeStructureDetailsOnStartup` logs
-   the declared elements, and `HealthMonitorSetup` sets up the health indicators of the external
-   endpoints.
+7. **Ready.** On Spring Boot's `ApplicationReadyEvent`, `HealthMonitorSetup` sets up the health
+   indicators of the external endpoints. After all other listeners, `AdapterStartupInfoLogger` logs
+   the [adapter startup info](../operations/core-features.md#adapter-startup-info): the adapter and
+   build details and the declared elements.
 
 The log of step 7 is the quickest check that the framework found every part you declared. For the
-adapter of [Your first adapter](../getting-started/first-adapter.md) it reads:
+adapter of [Your first adapter](../getting-started/first-adapter.md) its structure part reads:
 
 ```text
-SIP Framework Status:
-Connectors (2): archive-greeting-out, say-hello-in
-Integration Scenarios (1): say-hello
-Composite Processes (0):
-Connector Groups (2): archive, frontend
-SIP Framework - Adapter started and ready
+SIP Framework - Adapter hello-adapter 1.0.0-SNAPSHOT started and ready
+...
+ STRUCTURE
+  2 connector groups, 1 integration scenario, 0 composite processes, 2 connectors (1 inbound, 1 outbound)
+
+  Integration scenarios
+  └─ say-hello  (request HelloRequest, response String)
+     ├─ provided by
+     │  └─ inbound connector say-hello-in  [group frontend]
+     │     └─ endpoint  post:/hello
+     └─ consumed by
+        └─ outbound connector archive-greeting-out  [group archive]
+           ├─ endpoint  file://target/greetings
+           └─ request   toGreeting
+...
 ```
 
-A class that is missing from this list was not picked up as a bean. Usually, it lies outside the
+A class that is missing from this tree was not picked up as a bean. Usually, it lies outside the
 packages that Spring scans.
 
 ## How routes are assembled
