@@ -1,7 +1,7 @@
 # System Integration Platform (SIP)
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=IKOR-GmbH_sip-framework&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=IKOR-GmbH_sip-framework)
-[![Impressum](https://img.shields.io/badge/Imprint-x1f.one-blue)](https://www.x1f.one/impressum/)
+[![Impressum](https://img.shields.io/badge/Imprint-x1f.one-blue)](https://www.x1f.one/imprint/)
 
 SIP is an open-source Java foundation for building standardised integration adapters on Apache
 Camel and Spring Boot. x1F actively develops it as open source (Apache License 2.0).
