@@ -1,0 +1,86 @@
+sip:
+  adapter:
+    camel-endpoint-context-path: ${server.servlet.context-path}${camel.servlet.mapping.context-path}
+    camel-cxf-endpoint-context-path: ${server.servlet.context-path}${cxf.path:"/services"}
+
+  core:
+    actuator:
+      adapter-routes:
+        enabled: true
+      endpoints: adapterroutes
+      extensions:
+        health:
+          enabled: true
+        info:
+          enabled: true
+
+    metrics:
+      external-endpoint-health-check:
+        enabled: true
+        scheduler:
+          fixed-delay: 900000
+          initial-delay: 5000
+      gauge:
+        name: sip.core.metrics.health
+
+    startup-info:
+      enabled: true
+
+    tracing:
+      enabled: false
+      exchange-formatter:
+        show-body: false
+        show-exchange-id: true
+        show-headers: true
+      log: true
+      logging:
+        basic: true
+        connector: false
+        connector-extension: false
+
+  security:
+    authentication:
+      matcher-patterns:
+        - "/**"
+      order: 1
+      disable-csrf: true
+      ignored-endpoints: []
+      # No authentication provider is configured by default. Example with both providers:
+      # auth-providers:
+      #   - classname: one.x1f.sip.foundation.security.authentication.basic.SIPBasicAuthAuthenticationProvider
+      #     ignored-endpoints:
+      #       - /actuator/health
+      #       - /actuator/env
+      #     validation:
+      #       classname: one.x1f.sip.foundation.security.authentication.basic.SIPBasicAuthFileValidator
+      #       file-path: classpath:basic-auth-users.json
+      #
+      #   - classname: one.x1f.sip.foundation.security.authentication.x509.SIPX509AuthenticationProvider
+      #     ignored-endpoints:
+      #       - /favicon.ico
+      #       - /actuator/env
+      #     validation:
+      #       classname: one.x1f.sip.foundation.security.authentication.x509.SIPX509FileValidator
+      #       file-path: classpath:client-certs.acl
+      auth-providers: []
+
+    ssl:
+      enabled: false
+      client:
+        enabled: false
+        key-store: ${sip.security.ssl.server.key-store}
+        key-store-password: ${sip.security.ssl.server.key-store-password}
+        key-store-type: ${sip.security.ssl.server.key-store-type}
+        key-alias: ${sip.security.ssl.server.key-alias}
+        key-password: ${sip.security.ssl.server.key-password}
+      server:
+        client-auth: none
+        key-store:
+        key-store-password:
+        key-store-type:
+        key-alias:
+        key-password:
+
+  testkit:
+    enabled: true
+    test-cases-path: test-case-definition.yml

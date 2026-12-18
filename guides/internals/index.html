@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="x1F" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Framework Internals - SIP Framework Documentation</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Framework Internals";
+        var mkdocs_page_input_path = "guides/internals.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> SIP Framework Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Introduction</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../..#what-sip-is-for">What SIP is for</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../..#the-challenges-it-addresses">The challenges it addresses</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../..#the-key-concepts">The key concepts</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../..#who-it-is-for">Who it is for</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../..#the-sip-family">The SIP family</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../..#support-from-x1f">Support from x1F</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../..#where-to-start">Where to start</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../overview/">Why SIP</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../overview/#the-problem-sip-solves">The problem SIP solves</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../overview/#how-it-works">How it works</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../overview/#describe-the-integration-dont-just-code-it">Describe the integration, don't just code it</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../overview/#a-shared-data-language-is-the-integration-contract">A shared data language is the integration contract</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../overview/#what-sip-is-and-isnt">What SIP is and isn't</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../overview/#who-uses-sip">Who uses SIP</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../overview/#the-sip-family">The SIP family</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../overview/#sip-framework">SIP Framework</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../overview/#sip-cloud-framework">SIP Cloud Framework</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../overview/#sip-cockpit">SIP Cockpit</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../overview/#sip-intellij-plugin">SIP IntelliJ Plugin</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../overview/#sip-as-a-service">SIP as a Service</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../overview/#where-it-runs">Where it runs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../overview/#licensing-and-support">Licensing and support</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Getting Started</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/installation/">Installation Guide</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation/#software-requirements">Software requirements</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../getting-started/installation/#java-virtual-machine">Java Virtual Machine</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../getting-started/installation/#maven">Maven</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../getting-started/installation/#ide">IDE</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../getting-started/installation/#plugins">Plugins</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation/#create-a-sip-adapter-using-sip-archetype">Create a SIP Adapter using SIP Archetype</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/create-an-adapter/">Archetype</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/create-an-adapter/#description">Description</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/create-an-adapter/#how-to-create-a-sip-adapter-using-sip-archetype">How to create a SIP Adapter using SIP Archetype</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../getting-started/first-adapter/">Your First Adapter</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/first-adapter/#1-generate-the-project-with-the-archetype">1. Generate the project with the archetype</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/first-adapter/#2-define-the-integration-scenario">2. Define the integration scenario</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/first-adapter/#3-define-the-connector-groups-and-connectors">3. Define the connector groups and connectors</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../getting-started/first-adapter/#connector-groups">Connector groups</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../getting-started/first-adapter/#inbound-connector">Inbound connector</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../getting-started/first-adapter/#outbound-connector">Outbound connector</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/first-adapter/#4-configure-the-adapter">4. Configure the adapter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/first-adapter/#5-run-the-adapter">5. Run the adapter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/first-adapter/#6-call-the-adapter">6. Call the adapter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../getting-started/first-adapter/#7-assert-the-result-with-the-test-kit">7. Assert the result with the Test Kit</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Guides</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../building-adapters/">Building Adapters</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#introduction">Introduction</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#finding-your-way-around-this-page">Finding your way around this page</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#concepts">Concepts</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#common-domain-model-cdm">Common domain model (CDM)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#integration-scenario">Integration scenario</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#connector-group">Connector group</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#connector">Connector</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#composite-process">Composite process</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#orchestration">Orchestration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#request-flow">Request flow</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#project-structure">Project structure</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#adding-new-connector-groups">Adding new connector groups</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#integration-scenarios">Integration scenarios</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#defining-an-integration-scenario">Defining an integration scenario</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#scenario-orchestration">Scenario orchestration</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#a-simple-flow">A simple flow</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#conditions-request-preparation-and-response-handling">Conditions, request preparation and response handling</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#connector-groups">Connector groups</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#connectors">Connectors</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#inbound-connectors">Inbound connectors</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#defining-the-endpoint">Defining the endpoint</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#rest-connector">REST connector</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#outbound-connectors">Outbound connectors</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#header-cleanup">Header cleanup</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#connector-orchestration">Connector orchestration</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#attaching-connector-extensions">Attaching connector extensions</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#using-model-mappers">Using model mappers</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#attaching-extensions-via-methods-inside-a-connector-class">Attaching extensions via methods inside a connector class</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#attaching-processors-via-methods-inside-a-connector-class">Attaching processors via methods inside a connector class</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#attaching-an-extension-bean-to-a-connector">Attaching an extension bean to a connector</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#attaching-a-processor-bean-to-a-connector">Attaching a processor bean to a connector</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#ordering-connector-extensions">Ordering connector extensions</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#absolute-ordering">Absolute ordering</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../building-adapters/#relative-ordering">Relative ordering</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#deprecated-orchestration-via-definetransformationorchestrator">Deprecated: orchestration via defineTransformationOrchestrator()</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#composite-processes">Composite processes</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#defining-a-composite-process">Defining a composite process</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#process-orchestration">Process orchestration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#conditionals">Conditionals</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#loops">Loops</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#configuration-and-exception-handling">Configuration and exception handling</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#scenario-and-connector-level-handlers">Scenario and connector level handlers</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#connector-level-exception-handlers">Connector level exception handlers</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../building-adapters/#development-tips">Development tips</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#endpoint-configuration">Endpoint configuration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#adding-additional-camel-starters">Adding additional Camel starters</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../building-adapters/#building-a-docker-image">Building a Docker image</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../security/">Security</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../security/#introduction">Introduction</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../security/#installation">Installation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../security/#configuration">Configuration</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../security/#common-properties">Common properties</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../security/#ssl">SSL</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../security/#authentication">Authentication</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="../security/#definitions">Definitions</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../security/#examples">Examples</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../security/#additional-information">Additional information</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../testing/">Test Kit</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../testing/#description">Description</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../testing/#features">Features</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#external-endpoint-mocking">External endpoint mocking</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#validation">Validation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#reports">Reports</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#endpoint-reports">Endpoint reports</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../testing/#how-to-use">How to use</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../testing/#defining-a-test-case">Defining a Test Case</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#when-execute">WHEN-execute</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#with-mocks">WITH-mocks</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#then-expect">THEN-expect</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#regex-validation">Regex validation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#javascript-in-test-case-definitions">JavaScript in test case definitions</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="../testing/#generating-payloads-and-headers">Generating payloads and headers</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../testing/#javascript-as-a-validator">JavaScript as a validator</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../testing/#loading-scripts-from-files">Loading scripts from files</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../testing/#sandbox-and-errors">Sandbox and errors</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#payloads-and-connector-models">Payloads and connector models</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../testing/#supported-camel-components">Supported Camel components</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#rest">REST</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#soap">SOAP</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#file">File</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#ftp-ftps-sftp">FTP, FTPS, SFTP</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#jms">JMS</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#mail">Mail</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../testing/#kafka">Kafka</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../testing/#complete-example">Complete example</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../soap/">SOAP Starter</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../soap/#description">Description</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../soap/#features">Features</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../soap/#installation">Installation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../soap/#usage">Usage</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../soap/#inbound-connector">Inbound connector</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../soap/#outbound-connector">Outbound connector</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../soap/#bean-based-configuration">Bean based configuration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../soap/#cxf-generator-plugin">CXF generator plugin</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../docker/">Docker Images</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../docker/#add-the-jib-plugin">Add the Jib plugin</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../docker/#build-the-image-locally">Build the image locally</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../docker/#push-the-image-to-a-registry">Push the image to a registry</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Framework Internals</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#introduction">Introduction</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#startup-sequence">Startup sequence</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#how-routes-are-assembled">How routes are assembled</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#routes-of-an-inbound-connector">Routes of an inbound connector</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#routes-of-an-outbound-connector">Routes of an outbound connector</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#connector-extensions">Connector extensions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#integration-scenarios-and-composite-processes">Integration scenarios and composite processes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#example">Example</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#registries">Registries</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#model-transformation">Model transformation</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#checking-the-cdm">Checking the CDM</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#model-mappers">Model mappers</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#marshalling-and-unmarshalling">Marshalling and unmarshalling</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#diagnosing-startup-failures">Diagnosing startup failures</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#performance-characteristics">Performance characteristics</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Operations</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../operations/core-features/">Core</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../operations/core-features/#description">Description</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../operations/core-features/#usage">Usage</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../operations/core-features/#features">Features</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#actuator-health-check-and-metrics">Actuator health check and metrics</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#adapter-lifecycle-manipulation-in-runtime">Adapter lifecycle manipulation in runtime</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#logging">Logging</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#changing-log-level-programmatically">Changing log level programmatically</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#tracing">Tracing</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#openapi-descriptor">OpenAPI Descriptor</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#adapter-startup-info">Adapter startup info</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#sip-details-in-actuator-info-endpoint">SIP Details in actuator info endpoint</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/core-features/#exception-handling">Exception handling</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../operations/upgrading/">Framework Version Upgrade</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../operations/upgrading/#upgrade-from-45x-to-500">Upgrade from 4.5.x to 5.0.0</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#java-21">Java 21</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#jackson-3-breaking-changes">Jackson 3 breaking changes</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="../../operations/upgrading/#default-changes">Default changes</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../../operations/upgrading/#spring-boot-integration">Spring Boot integration</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../../operations/upgrading/#lombok-jacksonized">Lombok @Jacksonized</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#objectmapper-to-jsonmapper-in-the-framework">ObjectMapper to JsonMapper in the framework</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#camel-jackson-components">Camel Jackson components</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#log-message-translation-removed">Log message translation removed</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#trace-output-leaves-out-the-message-body">Trace output leaves out the message body</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#deprecated-connector-orchestration-marked-for-removal">Deprecated connector orchestration marked for removal</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#security-matcher-patterns-include-adapter">Security matcher patterns include /adapter</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#own-spring-security-configuration">Own Spring Security configuration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#custom-health-checks">Custom health checks</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#tests-of-your-adapter">Tests of your adapter</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#test-kit-test-case-definitions">Test Kit test case definitions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#official-upgrade-guides">Official upgrade guides</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="../../operations/upgrading/#spring">Spring</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../../operations/upgrading/#jackson">Jackson</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="../../operations/upgrading/#camel">Camel</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../operations/upgrading/#upgrade-from-362-to-400">Upgrade from 3.6.2 to 4.0.0</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#update-maven-dependencies-to-x1f-namespace">Update Maven dependencies to x1f namespace</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#update-imported-framework-classes-to-x1f-namespace">Update imported framework classes to x1f namespace</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#update-annotation-class-imports-due-to-typo">Update annotation class imports due to typo</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#update-connector-processors-annotation-imports-to-extensions">Update connector processors annotation imports to extensions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/upgrading/#attribute-name-change-in-connectorprocessor-ordering-annotations">Attribute name change in ConnectorProcessor ordering annotations</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../operations/security-notes/">Security Notes</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../operations/security-notes/#known-issues-in-sip-5x">Known Issues in SIP 5.x</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../operations/security-notes/#known-issues-in-sip-4x">Known Issues in SIP 4.x</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/security-notes/#impact">Impact</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../operations/security-notes/#mitigation">Mitigation</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/configuration/">Configuration</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/configuration/#how-the-defaults-work">How the defaults work</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/configuration/#sip-core">sip-core</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/configuration/#tracing">Tracing</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/configuration/#actuator">Actuator</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/configuration/#startup-info">Startup info</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/configuration/#health-checks-and-metrics">Health checks and metrics</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/configuration/#spring-boot-springdoc-and-camel-defaults">Spring Boot, springdoc and Camel defaults</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/configuration/#sip-security">sip-security</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/configuration/#authentication">Authentication</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/configuration/#ssl">SSL</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/configuration/#keys-derived-from-the-ssl-settings">Keys derived from the SSL settings</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/configuration/#sip-soap-starter">sip-soap-starter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/configuration/#sip-test-kit">sip-test-kit</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/modules/">Modules</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/modules/#overview">Overview</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/modules/#sip-starter-parent">SIP Starter Parent</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/modules/#description">Description</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/modules/#usage">Usage</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/modules/#sip-integration-starter">SIP Integration Starter</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/modules/#description_1">Description</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/modules/#includes">Includes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/modules/#usage_1">Usage</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/modules/#sip-maven-plugin">SIP Maven Plugin</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/modules/#description_2">Description</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/modules/#goals-overview">Goals Overview</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/modules/#usage_2">Usage</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/llm-context/">LLM context</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#how-to-use-this-page">How to use this page</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#what-a-sip-adapter-is">What a SIP adapter is</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#common-domain-model-cdm">Common domain model (CDM)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#request-flow">Request flow</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#orchestration">Orchestration</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#project-layout">Project layout</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#ids-and-naming">Ids and naming</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#where-the-types-live">Where the types live</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#integration-scenarios">Integration scenarios</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#connector-groups">Connector groups</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#connectors">Connectors</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#inbound-connectors">Inbound connectors</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#outbound-connectors">Outbound connectors</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#header-cleanup">Header cleanup</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#soap-connectors">SOAP connectors</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#connector-extensions">Connector extensions</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#model-mappers">Model mappers</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#processor-methods">Processor methods</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#route-extensions">Route extensions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#extensions-from-outside-the-connector">Extensions from outside the connector</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#ordering-extensions">Ordering extensions</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../reference/llm-context/#older-connector-orchestration">Older connector orchestration</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#scenario-orchestration">Scenario orchestration</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#composite-processes">Composite processes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#error-handling">Error handling</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#configuration">Configuration</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#modules">Modules</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#testing-with-the-test-kit">Testing with the Test Kit</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#recipe-build-a-new-adapter">Recipe: build a new adapter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#recipe-work-with-an-existing-adapter">Recipe: work with an existing adapter</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#startup-errors">Startup errors</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../reference/llm-context/#rules-and-pitfalls">Rules and pitfalls</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../license/">License</a>
+    <ul>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING/">Contribution Guidelines</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../CONTRIBUTING/#code-of-conduct">Code of conduct</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../CONTRIBUTING/#how-can-i-contribute">How can I contribute</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../CONTRIBUTING/#reporting-bugs">Reporting bugs</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../CONTRIBUTING/#reporting-security-vulnerabilities">Reporting security vulnerabilities</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../CONTRIBUTING/#requesting-features">Requesting features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../CONTRIBUTING/#pull-requests-to-get-your-contribution-merged">Pull requests (to get YOUR contribution merged)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../CONTRIBUTING/#building-the-documentation">Building the documentation</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../CONTRIBUTING/#documentation-for-the-next-release">Documentation for the next release</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../CONTRIBUTING/#guidelines">Guidelines</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../CONTRIBUTING/#coding">Coding</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../CONTRIBUTING/#pull-request-process">Pull request process</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../CODE_OF_CONDUCT/">Code Of Conduct</a>
+    <ul>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../changelog/">Changelog</a>
+    <ul>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#unreleased">[Unreleased]</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#500-2026-12-18">5.0.0 - 2026-12-18</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#major-changes">🚀 Major Changes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#451-2026-10-29">4.5.1 - 2026-10-29</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_1">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#450-2026-08-27">4.5.0 - 2026-08-27</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_1">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_2">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#442-2026-05-26">4.4.2 - 2026-05-26</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_3">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#441-2026-04-20">4.4.1 - 2026-04-20</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_4">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#440-2026-03-25">4.4.0 - 2026-03-25</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_2">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_5">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#431-2026-02-20">4.3.1 - 2026-02-20</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_6">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#430-2026-01-29">4.3.0 - 2026-01-29</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_3">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_7">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_1">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#420-2025-12-12">4.2.0 - 2025-12-12</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_4">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_8">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#410-2025-11-05">4.1.0 - 2025-11-05</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_5">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_9">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#401-2025-10-01">4.0.1 - 2025-10-01</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_10">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_2">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#400-2025-08-15">4.0.0 - 2025-08-15</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#major-changes_1">🚀 Major Changes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_6">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_11">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_3">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#362-2025-03-27">3.6.2 - 2025-03-27</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_12">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#361-2024-11-08">3.6.1 - 2024-11-08</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_13">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_4">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#360-2024-11-05">3.6.0 - 2024-11-05</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_7">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_14">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_5">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#350-2024-09-13">3.5.0 - 2024-09-13</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_8">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_15">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#340-2024-07-01">3.4.0 - 2024-07-01</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_9">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_16">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_6">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#330-2024-01-31">3.3.0 - 2024-01-31</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_10">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_17">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_7">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#320-2023-09-22">3.2.0 - 2023-09-22</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_11">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_18">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_8">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#310-2023-05-30">3.1.0 - 2023-05-30</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_12">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_19">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_9">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#300-2023-04-13">3.0.0 - 2023-04-13</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#major-changes_2">🚀 Major Changes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_13">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_20">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#240-2023-01-16">2.4.0 - 2023-01-16</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_14">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_21">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#230-2022-09-08">2.3.0 - 2022-09-08</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_15">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_22">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_10">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#220-2022-08-03">2.2.0 - 2022-08-03</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_16">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_23">🐞 Bugfixes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#210-2022-06-01">2.1.0 - 2022-06-01</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_17">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_24">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_11">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#202-2022-03-25">2.0.2 - 2022-03-25</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_25">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_12">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#200-2022-03-14">2.0.0 - 2022-03-14</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#major-changes_3">🚀 Major Changes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#features_18">⭐ Features</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#bugfixes_26">🐞 Bugfixes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#documentation_13">📔 Documentation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="../../changelog/#100-2021-11-18">1.0.0 - 2021-11-18</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="../../changelog/#major-changes_4">🚀 Major Changes</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/latest/index.html">JavaDoc Latest Development</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/5.0.0/index.html">JavaDoc 5.0.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.5.1/index.html">JavaDoc 4.5.1</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.5.0/index.html">JavaDoc 4.5.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.4.2/index.html">JavaDoc 4.4.2</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.4.1/index.html">JavaDoc 4.4.1</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.4.0/index.html">JavaDoc 4.4.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.3.1/index.html">JavaDoc 4.3.1</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.3.0/index.html">JavaDoc 4.3.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.2.0/index.html">JavaDoc 4.2.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.1.0/index.html">JavaDoc 4.1.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.0.1/index.html">JavaDoc 4.0.1</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/4.0.0/index.html">JavaDoc 4.0.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.6.2/index.html">JavaDoc 3.6.2</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.6.1/index.html">JavaDoc 3.6.1</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.6.0/index.html">JavaDoc 3.6.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.5.0/index.html">JavaDoc 3.5.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.4.0/index.html">JavaDoc 3.4.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.3.0/index.html">JavaDoc 3.3.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.2.0/index.html">JavaDoc 3.2.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.1.0/index.html">JavaDoc 3.1.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/3.0.0/index.html">JavaDoc 3.0.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/2.4.0/index.html">JavaDoc 2.4.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/2.3.0/index.html">JavaDoc 2.3.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/2.2.0/index.html">JavaDoc 2.2.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/2.1.0/index.html">JavaDoc 2.1.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/2.0.2/index.html">JavaDoc 2.0.2</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/2.0.0/index.html">JavaDoc 2.0.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://x1f.github.io/sip-framework/javadoc/1.0.0/index.html">JavaDoc 1.0.0</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://www.x1f.one">Find out more about x1F</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://www.x1f.one/impressum/">Impressum</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">SIP Framework Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Guides</li>
+      <li class="breadcrumb-item active">Framework Internals</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/x1F/sip-framework/edit/develop/docs/guides/internals.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="framework-internals">Framework internals</h1>
+<div class="toc">
+<ul>
+<li><a href="#framework-internals">Framework internals</a><ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#startup-sequence">Startup sequence</a></li>
+<li><a href="#how-routes-are-assembled">How routes are assembled</a><ul>
+<li><a href="#routes-of-an-inbound-connector">Routes of an inbound connector</a></li>
+<li><a href="#routes-of-an-outbound-connector">Routes of an outbound connector</a></li>
+<li><a href="#connector-extensions">Connector extensions</a></li>
+<li><a href="#integration-scenarios-and-composite-processes">Integration scenarios and composite processes</a></li>
+<li><a href="#example">Example</a></li>
+</ul>
+</li>
+<li><a href="#registries">Registries</a></li>
+<li><a href="#model-transformation">Model transformation</a><ul>
+<li><a href="#checking-the-cdm">Checking the CDM</a></li>
+<li><a href="#model-mappers">Model mappers</a></li>
+<li><a href="#marshalling-and-unmarshalling">Marshalling and unmarshalling</a></li>
+</ul>
+</li>
+<li><a href="#diagnosing-startup-failures">Diagnosing startup failures</a></li>
+<li><a href="#performance-characteristics">Performance characteristics</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="introduction">Introduction</h2>
+<p>This page describes what the SIP Framework does behind the annotations: how an adapter starts, how
+its Camel routes are assembled from the declared classes, which registries keep track of them, and
+where data is transformed between models. You do not need any of it to build an adapter, which
+<a href="../building-adapters/">Building adapters</a> describes. It helps when you:</p>
+<ul>
+<li>debug unexpected behaviour and need to know which route a message is in,</li>
+<li>write an extension that works with the framework's infrastructure,</li>
+<li>diagnose a failed startup, or</li>
+<li>reason about the performance of an adapter.</li>
+</ul>
+<p>The classes named on this page live in <code>sip-core</code>. Most of them are marked <em>for internal use only</em>
+in their Javadoc. They are not a public API: their names and behaviour can change between releases
+without notice, so read them to understand an adapter, but do not build adapter code on them.</p>
+<h2 id="startup-sequence">Startup sequence</h2>
+<p>The following diagram shows what happens between the start of the Spring Boot application and the
+moment the adapter is ready.</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-diagram-type="SEQUENCE" style="width:1294px;height:581px;background:#FFFFFF" width="100%" viewBox="0 0 1294 581" zoomAndPan="magnify" preserveAspectRatio="xMaxYMax meet" contentStyleType="text/css" class="uml" alt="uml diagram" title=""><defs /><g font-family="sans-serif" lengthAdjust="spacing"><g><title>Spring Boot</title><rect x="54.427" y="41.297" width="8" height="529.344" fill="#000" fill-opacity="0" /><line x1="57.927" y1="41.297" x2="57.927" y2="570.641" style="stroke:#808080;stroke-width:1;stroke-dasharray:5,5;" /></g><g><title>DeclarationsRegistry</title><rect x="312.981" y="41.297" width="8" height="529.344" fill="#000" fill-opacity="0" /><line x1="316.481" y1="41.297" x2="316.481" y2="570.641" style="stroke:#808080;stroke-width:1;stroke-dasharray:5,5;" /></g><g><title>AdapterBuilder</title><rect x="543.291" y="41.297" width="8" height="529.344" fill="#000" fill-opacity="0" /><line x1="546.791" y1="41.297" x2="546.791" y2="570.641" style="stroke:#808080;stroke-width:1;stroke-dasharray:5,5;" /></g><g><title>Apache Camel</title><rect x="756.606" y="41.297" width="8" height="529.344" fill="#000" fill-opacity="0" /><line x1="760.106" y1="41.297" x2="760.106" y2="570.641" style="stroke:#808080;stroke-width:1;stroke-dasharray:5,5;" /></g><g><title>RoutesRegistry</title><rect x="1016.003" y="41.297" width="8" height="529.344" fill="#000" fill-opacity="0" /><line x1="1019.503" y1="41.297" x2="1019.503" y2="570.641" style="stroke:#808080;stroke-width:1;stroke-dasharray:5,5;" /></g><rect x="10" y="10" width="95.854" height="30.297" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="17" y="29.995" fill="#000" font-size="14" textLength="81.854">Spring Boot</text><rect x="236.508" y="10" width="159.947" height="30.297" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="243.508" y="29.995" fill="#000" font-size="14" textLength="145.947">DeclarationsRegistry</text><rect x="487.141" y="10" width="119.301" height="30.297" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="494.141" y="29.995" fill="#000" font-size="14" textLength="105.301">AdapterBuilder</text><rect x="702.521" y="10" width="115.172" height="30.297" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="709.521" y="29.995" fill="#000" font-size="14" textLength="101.172">Apache Camel</text><rect x="959.251" y="10" width="120.504" height="30.297" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="966.251" y="29.995" fill="#000" font-size="14" textLength="106.504">RoutesRegistry</text><line x1="57.927" y1="87.891" x2="99.927" y2="87.891" style="stroke:#000;stroke-width:1;" /><line x1="99.927" y1="87.891" x2="99.927" y2="100.891" style="stroke:#000;stroke-width:1;" /><line x1="58.927" y1="100.891" x2="99.927" y2="100.891" style="stroke:#000;stroke-width:1;" /><polygon points="68.927,96.891,58.927,100.891,68.927,104.891,64.927,100.891" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><text x="64.927" y="66.292" fill="#000" font-size="14" textLength="210.055">apply SIP auto-configurations,</text><text x="64.927" y="82.589" fill="#000" font-size="14" textLength="240.488">create a bean per annotated class</text><polygon points="304.481,127.188,314.481,131.188,304.481,135.188,308.481,131.188" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><line x1="57.927" y1="131.188" x2="310.481" y2="131.188" style="stroke:#000;stroke-width:1;" /><text x="64.927" y="125.886" fill="#000" font-size="14" textLength="234.555">create with all declared elements</text><line x1="316.481" y1="194.078" x2="358.481" y2="194.078" style="stroke:#000;stroke-width:1;" /><line x1="358.481" y1="194.078" x2="358.481" y2="207.078" style="stroke:#000;stroke-width:1;" /><line x1="317.481" y1="207.078" x2="358.481" y2="207.078" style="stroke:#000;stroke-width:1;" /><polygon points="327.481,203.078,317.481,207.078,327.481,211.078,323.481,207.078" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><text x="323.481" y="156.183" fill="#000" font-size="14" textLength="169.395">drop disabled elements,</text><text x="323.481" y="172.479" fill="#000" font-size="14" textLength="216.31">add missing connector groups,</text><text x="323.481" y="188.776" fill="#000" font-size="14" textLength="151.929">validate the structure</text><polygon points="534.791,233.375,544.791,237.375,534.791,241.375,538.791,237.375" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><line x1="57.927" y1="237.375" x2="540.791" y2="237.375" style="stroke:#000;stroke-width:1;" /><text x="64.927" y="232.073" fill="#000" font-size="14" textLength="212.878">create (a Camel RouteBuilder)</text><polygon points="557.791,263.672,547.791,267.672,557.791,271.672,553.791,267.672" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><line x1="551.791" y1="267.672" x2="759.106" y2="267.672" style="stroke:#000;stroke-width:1;" /><text x="563.791" y="262.37" fill="#000" font-size="14" textLength="77.007">configure()</text><line x1="546.791" y1="330.563" x2="588.791" y2="330.563" style="stroke:#000;stroke-width:1;" /><line x1="588.791" y1="330.563" x2="588.791" y2="343.563" style="stroke:#000;stroke-width:1;" /><line x1="547.791" y1="343.563" x2="588.791" y2="343.563" style="stroke:#000;stroke-width:1;" /><polygon points="557.791,339.563,547.791,343.563,557.791,347.563,553.791,343.563" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><text x="553.791" y="292.667" fill="#000" font-size="14" textLength="172.84">build the routes of every</text><text x="553.791" y="308.964" fill="#000" font-size="14" textLength="199.315">integration scenario, then of</text><text x="553.791" y="325.261" fill="#000" font-size="14" textLength="175.198">every composite process</text><line x1="760.106" y1="390.156" x2="802.106" y2="390.156" style="stroke:#000;stroke-width:1;" /><line x1="802.106" y1="390.156" x2="802.106" y2="403.156" style="stroke:#000;stroke-width:1;" /><line x1="761.106" y1="403.156" x2="802.106" y2="403.156" style="stroke:#000;stroke-width:1;" /><polygon points="771.106,399.156,761.106,403.156,771.106,407.156,767.106,403.156" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><text x="767.106" y="368.558" fill="#000" font-size="14" textLength="129.37">create processors,</text><text x="767.106" y="384.854" fill="#000" font-size="14" textLength="245.396">wrap each one in a ProcessorProxy</text><polygon points="1007.503,429.453,1017.503,433.453,1007.503,437.453,1011.503,433.453" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><line x1="760.106" y1="433.453" x2="1013.503" y2="433.453" style="stroke:#000;stroke-width:1;" /><text x="767.106" y="428.151" fill="#000" font-size="14" textLength="191.393">CamelContextStartedEvent</text><line x1="1019.503" y1="463.75" x2="1061.503" y2="463.75" style="stroke:#000;stroke-width:1;" /><line x1="1061.503" y1="463.75" x2="1061.503" y2="476.75" style="stroke:#000;stroke-width:1;" /><line x1="1020.503" y1="476.75" x2="1061.503" y2="476.75" style="stroke:#000;stroke-width:1;" /><polygon points="1030.503,472.75,1020.503,476.75,1030.503,480.75,1026.503,476.75" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><text x="1026.503" y="458.448" fill="#000" font-size="14" textLength="250.216">record the endpoints of every route</text><line x1="57.927" y1="539.641" x2="99.927" y2="539.641" style="stroke:#000;stroke-width:1;" /><line x1="99.927" y1="539.641" x2="99.927" y2="552.641" style="stroke:#000;stroke-width:1;" /><line x1="58.927" y1="552.641" x2="99.927" y2="552.641" style="stroke:#000;stroke-width:1;" /><polygon points="68.927,548.641,58.927,552.641,68.927,556.641,64.927,552.641" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><text x="64.927" y="501.745" fill="#000" font-size="14" textLength="167.139">ApplicationReadyEvent:</text><text x="64.927" y="518.042" fill="#000" font-size="14" textLength="169.565">log the structure, set up</text><text x="64.927" y="534.339" fill="#000" font-size="14" textLength="163.577">endpoint health checks</text></g></svg></p>
+<p>Step by step:</p>
+<ol>
+<li><strong>Auto-configuration.</strong> <code>sip-core</code> registers its Spring Boot auto-configurations. One of them,
+   <code>SIPCoreAutoConfiguration</code>, adds the framework defaults from <code>sip-core-default-config.yaml</code>.
+   Others switch on the declarative structure, the processor proxies, tracing and the actuator
+   endpoints.</li>
+<li><strong>Discovery.</strong> <code>@IntegrationScenario</code>, <code>@InboundConnector</code>, <code>@OutboundConnector</code>,
+   <code>@ConnectorGroup</code> and <code>@CompositeProcess</code> are themselves annotated with Spring's <code>@Component</code>.
+   Spring therefore creates a bean for every annotated class it finds in the component scan of the
+   adapter. There is no separate SIP scanning step.</li>
+<li><strong>Registration and validation.</strong> The <code>DeclarationsRegistry</code> receives all these beans. It drops
+   the elements annotated with <code>@Disabled</code>, creates a <code>DefaultConnectorGroup</code> for every connector
+   group that a connector refers to but no class defines, and then validates the structure (see
+   <a href="#diagnosing-startup-failures">Diagnosing startup failures</a>).</li>
+<li><strong>Route building.</strong> <code>AdapterBuilder</code> is a Camel <code>RouteBuilder</code>. When Camel calls its
+   <code>configure()</code> method, it builds the routes of every integration scenario together with their
+   connectors, and then the routes of every composite process. How it does that is described in
+   <a href="#how-routes-are-assembled">How routes are assembled</a>.</li>
+<li><strong>Proxies.</strong> While Camel creates the processors of these routes, <code>AddProxyInterceptStrategy</code>
+   wraps every processor in a <code>ProcessorProxy</code> and registers it in the <code>ProcessorProxyRegistry</code>
+   under the processor's id.</li>
+<li><strong>Endpoint mapping.</strong> When the Camel context has started, the <code>RoutesRegistry</code> receives a
+   <code>CamelContextStartedEvent</code> and records which endpoints each route uses.</li>
+<li><strong>Ready.</strong> On Spring Boot's <code>ApplicationReadyEvent</code>, <code>HealthMonitorSetup</code> sets up the health
+   indicators of the external endpoints. After all other listeners, <code>AdapterStartupInfoLogger</code> logs
+   the <a href="../../operations/core-features/#adapter-startup-info">adapter startup info</a>: the adapter and
+   build details and the declared elements.</li>
+</ol>
+<p>The log of step 7 is the quickest check that the framework found every part you declared. For the
+adapter of <a href="../../getting-started/first-adapter/">Your first adapter</a> its structure part reads:</p>
+<pre><code class="language-text">SIP Framework - Adapter hello-adapter 1.0.0-SNAPSHOT started and ready
+...
+ STRUCTURE
+  2 connector groups, 1 integration scenario, 0 composite processes, 2 connectors (1 inbound, 1 outbound)
+
+  Integration scenarios
+  └─ say-hello  (request HelloRequest, response String)
+     ├─ provided by
+     │  └─ inbound connector say-hello-in  [group frontend]
+     │     └─ endpoint  post:/hello
+     └─ consumed by
+        └─ outbound connector archive-greeting-out  [group archive]
+           ├─ endpoint  file://target/greetings
+           └─ request   toGreeting
+...
+</code></pre>
+<p>A class that is missing from this tree was not picked up as a bean. Usually, it lies outside the
+packages that Spring scans.</p>
+<h2 id="how-routes-are-assembled">How routes are assembled</h2>
+<p><code>AdapterBuilder</code> turns every connector into a small chain of Camel routes, each with a fixed role.
+The routes are connected through Camel <code>direct</code> endpoints. The <code>RoutesRegistry</code> generates every
+route id from the connector id and the role:</p>
+<pre><code class="language-text">sip-connector_&lt;connectorId&gt;_&lt;role&gt;
+</code></pre>
+<h3 id="routes-of-an-inbound-connector">Routes of an inbound connector</h3>
+<table>
+<thead>
+<tr>
+<th>Route role</th>
+<th>What the route does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>externalEndpoint</code></td>
+<td>Starts at the endpoint from <code>defineInitiatingEndpoint()</code>, or at the REST service from <code>configureRest(RestDefinition)</code>. Runs the optional request unmarshalling, hands the message to <code>requestOrchestration</code>, and runs the optional response marshalling on the way back.</td>
+</tr>
+<tr>
+<td><code>requestOrchestration</code></td>
+<td>Runs the request extensions of the connector, such as model mappers and processors, then hands the message to <code>scenarioHandoff</code>.</td>
+</tr>
+<tr>
+<td><code>scenarioHandoff</code></td>
+<td>Removes headers if the connector has <code>@CleanupHeaders</code>, checks that the body is the request model of the integration scenario, and passes it to the scenario. On the way back, it checks the scenario's response model, restores the headers and hands the response to <code>responseOrchestration</code>.</td>
+</tr>
+<tr>
+<td><code>responseOrchestration</code></td>
+<td>Runs the response extensions of the connector.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="routes-of-an-outbound-connector">Routes of an outbound connector</h3>
+<table>
+<thead>
+<tr>
+<th>Route role</th>
+<th>What the route does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scenarioTakeover</code></td>
+<td>Takes the message over from the integration scenario, checks that the body is the request model of the scenario, and hands it to <code>requestOrchestration</code>.</td>
+</tr>
+<tr>
+<td><code>requestOrchestration</code></td>
+<td>Runs the request extensions of the connector, then hands the message to <code>externalEndpoint</code>.</td>
+</tr>
+<tr>
+<td><code>externalEndpoint</code></td>
+<td>Removes headers if the connector has <code>@CleanupHeaders</code>, runs the optional request marshalling, calls the endpoint from <code>defineOutgoingEndpoint()</code>, runs the optional response unmarshalling, restores the headers and hands the response to <code>responseOrchestration</code>.</td>
+</tr>
+<tr>
+<td><code>responseOrchestration</code></td>
+<td>Runs the response extensions of the connector and, if the scenario has a response model, checks that the body is of that type.</td>
+</tr>
+</tbody>
+</table>
+<p>The step that calls the external system in the <code>externalEndpoint</code> route gets the id
+<code>sip-connector_&lt;connectorId&gt;_externalEndpoint_processor</code>. The <a href="../testing/">Test Kit</a> uses this id
+to mock the external system. If the endpoint URI contains placeholders, this step is a dynamic
+<code>toD</code> instead of a <code>to</code>.</p>
+<h3 id="connector-extensions">Connector extensions</h3>
+<p>Every connector extension gets a route of its own, named after the connector and the extension:</p>
+<pre><code class="language-text">&lt;connectorId&gt;-extension-request-&lt;extensionName&gt;
+&lt;connectorId&gt;-extension-response-&lt;extensionName&gt;
+</code></pre>
+<p>The <code>requestOrchestration</code> and <code>responseOrchestration</code> routes call these extension routes one
+after the other, in the order described in
+<a href="../building-adapters/#ordering-connector-extensions">Ordering connector extensions</a>. The order
+is computed at startup and logged for each connector, as a line that starts with
+<code>Order of request-extensions for connector</code> or <code>Order of response-extensions for connector</code>.</p>
+<h3 id="integration-scenarios-and-composite-processes">Integration scenarios and composite processes</h3>
+<p>An integration scenario connects the <code>scenarioHandoff</code> routes of its inbound connectors with the
+<code>scenarioTakeover</code> routes of its outbound connectors. Which connector is called when is decided by
+the scenario's orchestrator:</p>
+<ul>
+<li>If the scenario overrides <code>getOrchestrator()</code>, its orchestration DSL decides.</li>
+<li>If it does not, the framework picks the first of two default orchestrators that fits the
+  scenario. The first one fits a scenario with exactly one consumer, such as one outbound
+  connector, and passes that consumer's response back unchanged. The second one fits a scenario
+  without a response model and passes the request to every consumer.</li>
+</ul>
+<p>Either way, the ids of the scenario's orchestration routes start with <code>sip-scenario_&lt;scenarioId&gt;</code>.</p>
+<p>A composite process works the same way one level up. Its orchestrator connects the handoff
+endpoints of the provider scenario with the takeover endpoints of the consumer scenarios.</p>
+<h3 id="example">Example</h3>
+<p>The adapter of <a href="../../getting-started/first-adapter/">Your first adapter</a> has one REST inbound
+connector, one outbound connector with one request processor, and no orchestration of its own.
+When it stops, Camel lists the ten routes the framework built for it:</p>
+<pre><code class="language-text">sip-connector_say-hello-in_externalEndpoint (rest://post:/hello)
+sip-scenario_say-hello_SayHelloInConnector (direct://sip-scenario-handoff-say-hello-in)
+archive-greeting-out-extension-request-toGreeting (direct://archive-greeting-out-extension-request-toGreeting)
+sip-connector_archive-greeting-out_responseOrchestration (direct://sip-connector_archive-greeting-out_responseOrchestration)
+sip-connector_archive-greeting-out_requestOrchestration (direct://sip-connector_archive-greeting-out_requestOrchestration)
+sip-connector_archive-greeting-out_externalEndpoint (direct://sip-connector_archive-greeting-out_externalEndpoint)
+sip-connector_archive-greeting-out_scenarioTakeover (direct://sip-scenario-takeover-archive-greeting-out)
+sip-connector_say-hello-in_responseOrchestration (direct://sip-connector_say-hello-in_responseOrchestration)
+sip-connector_say-hello-in_requestOrchestration (direct://sip-connector_say-hello-in_requestOrchestration)
+sip-connector_say-hello-in_scenarioHandoff (direct://sip-connector_say-hello-in_scenarioHandoff)
+</code></pre>
+<p>The same routes, with their processors, are available at runtime through the actuator endpoint
+<code>/actuator/adapterroutes</code>, described in
+<a href="../../operations/core-features/#adapter-lifecycle-manipulation-in-runtime">Adapter lifecycle manipulation in runtime</a>.</p>
+<h2 id="registries">Registries</h2>
+<p>Several registries in <code>sip-core</code> hold the information that links the declared elements to the
+Camel routes. They are filled at startup and read by the rest of the framework, the Test Kit and
+the actuator endpoints.</p>
+<table>
+<thead>
+<tr>
+<th>Registry</th>
+<th>What it holds</th>
+<th>Who reads it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DeclarationsRegistry</code></td>
+<td>Every connector, connector group, integration scenario and composite process of the adapter, with lookups by id. Implements <code>DeclarationsRegistryApi</code>.</td>
+<td><code>AdapterBuilder</code>, the <code>RoutesRegistry</code>, the Test Kit, the startup log</td>
+</tr>
+<tr>
+<td><code>RoutesRegistry</code></td>
+<td>The id and role of every route built for a connector, and, once Camel has started, the endpoints each route uses.</td>
+<td>The Test Kit, to resolve a <code>connectorId</code> to an <code>endpointId</code>; tracing; <code>/actuator/adapterroutes</code></td>
+</tr>
+<tr>
+<td><code>ConnectorRegistry</code></td>
+<td>For every route of a connector, the processing steps it contains: entry and exit, marshalling and unmarshalling, the calls to the extension routes, scenario handoff and takeover, with their order.</td>
+<td>Tracing, for the connector log lines of <code>sip.core.tracing.logging.connector</code></td>
+</tr>
+<tr>
+<td><code>ProcessorProxyRegistry</code></td>
+<td>The <code>ProcessorProxy</code> of every processor, by processor id.</td>
+<td>The Test Kit, to mock external endpoints; the <code>RoutesRegistry</code></td>
+</tr>
+</tbody>
+</table>
+<p>The registries are built in a fixed order: the <code>DeclarationsRegistry</code> when the beans are created,
+the route ids in the <code>RoutesRegistry</code> and the <code>ConnectorRegistry</code> while <code>AdapterBuilder</code> builds the
+routes, the proxies while Camel creates the processors, and the endpoint mapping of the
+<code>RoutesRegistry</code> when the Camel context has started. Code that reads a registry earlier than that
+sees it incomplete.</p>
+<h2 id="model-transformation">Model transformation</h2>
+<p>A message changes its model several times on its way through an adapter. In the middle, inside
+the integration scenario, it is always in the scenario's common domain model (CDM). The following
+diagram shows where the changes happen, for one inbound and one outbound connector.</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-diagram-type="DESCRIPTION" style="width:1191px;height:141px;background:#FFFFFF" width="100%" viewBox="0 0 1191 141" zoomAndPan="magnify" preserveAspectRatio="xMaxYMax meet" contentStyleType="text/css" class="uml" alt="uml diagram" title=""><defs /><g font-family="sans-serif" lengthAdjust="spacing"><g class="cluster" data-qualified-name="IN" id="ent0001" data-source-line="2"><rect x="14" y="4" width="451" height="113" fill="#F2F2F2" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="165.248" y="18.995" fill="#000" font-size="14" textLength="148.504" font-weight="700">Inbound connector</text></g><g class="cluster" data-qualified-name="OUT" id="ent0005" data-source-line="7"><rect x="750" y="4" width="433" height="113" fill="#F2F2F2" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="885.556" y="18.995" fill="#000" font-size="14" textLength="161.889" font-weight="700">Outbound connector</text></g><g class="entity" data-qualified-name="IS" id="ent0004" data-source-line="6"><rect x="527" y="47.5" width="160.861" height="52.594" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="537" y="70.495" fill="#000" font-size="14" textLength="140.861">Integration scenario</text><text x="537" y="86.792" fill="#000" font-size="14" textLength="88.997">(CDM check)</text></g><g class="entity" data-qualified-name="IN.U1" id="ent0002" data-source-line="3"><rect x="30" y="47.5" width="119.894" height="52.594" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="40" y="70.495" fill="#000" font-size="14" textLength="99.894">unmarshalling</text><text x="40" y="86.792" fill="#000" font-size="14" textLength="67.662">(optional)</text></g><g class="entity" data-qualified-name="IN.M1" id="ent0003" data-source-line="4"><rect x="291" y="47.5" width="158.216" height="52.594" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="301" y="70.495" fill="#000" font-size="14" textLength="138.216">request extensions,</text><text x="301" y="86.792" fill="#000" font-size="14" textLength="125.686">e.g. ModelMapper</text></g><g class="entity" data-qualified-name="OUT.M2" id="ent0006" data-source-line="8"><rect x="766" y="47.5" width="158.216" height="52.594" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="776" y="70.495" fill="#000" font-size="14" textLength="138.216">request extensions,</text><text x="776" y="86.792" fill="#000" font-size="14" textLength="125.686">e.g. ModelMapper</text></g><g class="entity" data-qualified-name="OUT.MA2" id="ent0007" data-source-line="9"><rect x="1065" y="47.5" width="102.147" height="52.594" fill="#FFF" style="stroke:#000;stroke-width:1;" rx="2.5" ry="2.5" /><text x="1075" y="70.495" fill="#000" font-size="14" textLength="82.147">marshalling</text><text x="1075" y="86.792" fill="#000" font-size="14" textLength="67.662">(optional)</text></g><g class="link" data-entity-1="ent0002" data-entity-2="ent0003" id="lnk8" data-link-type="dependency"><polygon points="290.786,74,281.786,70,285.786,74,281.786,78,290.786,74" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><path d="M150.297,74 C191.279,74 241.223,74 285.786,74" style="stroke:#000;stroke-width:1;" fill="none" /><text x="185.719" y="52.995" fill="#000" font-size="14" textLength="70.13">connector</text><text x="170" y="69.292" fill="#000" font-size="14" textLength="101.568">request model</text></g><g class="link" data-entity-1="ent0003" data-entity-2="ent0004" id="lnk9" data-link-type="dependency"><polygon points="526.607,74,517.607,70,521.607,74,517.607,78,526.607,74" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><path d="M449.091,74 C473.995,74 496.578,74 521.607,74" style="stroke:#000;stroke-width:1;" fill="none" /><text x="475" y="68.995" fill="#000" font-size="14" textLength="32.635">CDM</text></g><g class="link" data-entity-1="ent0004" data-entity-2="ent0006" id="lnk10" data-link-type="dependency"><polygon points="765.95,74,756.95,70,760.95,74,756.95,78,765.95,74" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><path d="M688.23,74 C713.316,74 735.982,74 760.95,74" style="stroke:#000;stroke-width:1;" fill="none" /><text x="708" y="68.995" fill="#000" font-size="14" textLength="32.635">CDM</text></g><g class="link" data-entity-1="ent0006" data-entity-2="ent0007" id="lnk11" data-link-type="dependency"><polygon points="1064.667,74,1055.667,70,1059.667,74,1055.667,78,1064.667,74" fill="#000" style="stroke:#000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;" /><path d="M924.167,74 C969.463,74 1020.163,74 1059.667,74" style="stroke:#000;stroke-width:1;" fill="none" /><text x="959.719" y="52.995" fill="#000" font-size="14" textLength="70.13">connector</text><text x="944" y="69.292" fill="#000" font-size="14" textLength="101.568">request model</text></g></g></svg></p>
+<p>The response takes the same way back, through the response extensions and the optional response
+marshalling and unmarshalling.</p>
+<h3 id="checking-the-cdm">Checking the CDM</h3>
+<p>At the borders of the integration scenario, a <code>CDMValidator</code> checks that the body is an instance of
+the scenario's CDM:</p>
+<ul>
+<li>in the <code>scenarioHandoff</code> route of each inbound connector, for the request and for the response,</li>
+<li>in the <code>scenarioTakeover</code> route of each outbound connector, for the request, and</li>
+<li>in the <code>responseOrchestration</code> route of each outbound connector, for the response.</li>
+</ul>
+<p>The check is a plain type check. If it fails, the exchange fails with a <code>SIPFrameworkException</code>
+whose message starts with <code>Data type mismatch in Connector</code> and names the connector, the actual
+type and the type the scenario expects. Such an error almost always means that a model mapper is
+missing or attached to the wrong flow.</p>
+<h3 id="model-mappers">Model mappers</h3>
+<p>A <code>ModelMapper</code> attached with <code>@UseRequestModelMapper</code> or <code>@UseResponseModelMapper</code> becomes a
+connector extension. The framework derives its source and target types from the annotations:</p>
+<table>
+<thead>
+<tr>
+<th>Mapper</th>
+<th>Inbound connector</th>
+<th>Outbound connector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request mapper</td>
+<td>connector <code>requestModel</code> to scenario <code>requestModel</code></td>
+<td>scenario <code>requestModel</code> to connector <code>requestModel</code></td>
+</tr>
+<tr>
+<td>Response mapper</td>
+<td>scenario <code>responseModel</code> to connector <code>responseModel</code></td>
+<td>connector <code>responseModel</code> to scenario <code>responseModel</code></td>
+</tr>
+</tbody>
+</table>
+<p>At startup, the framework checks that the mapper's own types are compatible with these types, and
+fails if they are not. At runtime, it calls the mapper's <code>mapToTargetModel</code> method through Camel's
+<code>transform()</code>.</p>
+<p>Method-based processors convert their parameters with Camel's
+<a href="https://camel.apache.org/manual/type-converter.html">type converter API</a>, as described in
+<a href="../building-adapters/#attaching-processors-via-methods-inside-a-connector-class">Building adapters</a>.</p>
+<h3 id="marshalling-and-unmarshalling">Marshalling and unmarshalling</h3>
+<p>Generic connectors offer protected hooks for converting between the wire format of the external
+system and the connector's model. They run in the connector's <code>externalEndpoint</code> route:</p>
+<ul>
+<li><code>GenericInboundConnectorBase</code>: <code>defineRequestUnmarshalling()</code> and <code>defineResponseMarshalling()</code></li>
+<li><code>GenericOutboundConnectorBase</code>: <code>defineRequestMarshalling()</code> and <code>defineResponseUnmarshalling()</code></li>
+</ul>
+<p>Each hook returns an empty <code>Optional</code> by default, so nothing is converted unless you override it.
+<code>RestInboundConnectorBase</code> does not extend <code>GenericInboundConnectorBase</code> and has no such hooks;
+for REST connectors, Camel's REST binding converts the body.</p>
+<h2 id="diagnosing-startup-failures">Diagnosing startup failures</h2>
+<p>The framework validates the declared structure while the beans are created and while the routes are
+built. A problem stops the startup with a <code>SIPFrameworkInitializationException</code>. The most common
+messages, and what they mean:</p>
+<table>
+<thead>
+<tr>
+<th>Message starts with</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>There is a non-unique ... ID</code></td>
+<td>Two elements of the same kind, such as two connectors, have the same id.</td>
+</tr>
+<tr>
+<td><code>Annotated ... is not inheriting ... parent class</code></td>
+<td>A class has a SIP annotation but does not extend the matching base class, such as <code>IntegrationScenarioBase</code> for <code>@IntegrationScenario</code>.</td>
+</tr>
+<tr>
+<td><code>Nothing is providing data to the integration scenario</code></td>
+<td>The scenario has no inbound connector and is not a consumer of a composite process.</td>
+</tr>
+<tr>
+<td><code>Nothing is consuming data from the integration scenario</code></td>
+<td>The scenario has no outbound connector and is not a provider of a composite process.</td>
+</tr>
+<tr>
+<td><code>There is no integration scenario with id</code></td>
+<td>A connector's <code>integrationScenario</code> does not match any <code>scenarioId</code>, often because of a typo.</td>
+</tr>
+<tr>
+<td><code>Orchestrator assigned to scenario ... declares being unable to orchestrate</code></td>
+<td>The scenario has no orchestration of its own, and neither default orchestrator fits it: it has several consumers and a response model. Define a <a href="../building-adapters/#scenario-orchestration">scenario orchestration</a>.</td>
+</tr>
+<tr>
+<td><code>Mapper ... is not compatible with assigned type</code></td>
+<td>A model mapper's source or target type does not match the models of the connector and scenario it is attached to.</td>
+</tr>
+<tr>
+<td><code>More than one connector extension is ordered as first</code> (or <code>last</code>)</td>
+<td><code>@ExecutionOrder(first = true)</code> or <code>@ExecutionOrder(last = true)</code> is used more than once in one connector.</td>
+</tr>
+</tbody>
+</table>
+<p>When the error is not in this list, the exception message and the class named in it are usually
+enough to find the element. The structure log of the
+<a href="#startup-sequence">startup sequence</a> appears only after a successful start, so its absence is
+itself a sign that the validation failed.</p>
+<h2 id="performance-characteristics">Performance characteristics</h2>
+<p>The structure adds a few, predictable costs to an adapter:</p>
+<ul>
+<li><strong>In-memory hops.</strong> The routes of a connector, its extensions and the scenario are connected
+  through Camel <code>direct</code> endpoints. These are synchronous calls in the same thread, with no queue or
+  broker in between. A message therefore passes through several routes, but each hop is a method
+  call, not a network call.</li>
+<li><strong>Route count.</strong> A generic or REST connector has four routes, plus one route per connector
+  extension. The
+  number of routes grows linearly with the number of connectors and extensions, and so does the
+  time spent building them at startup. Route building happens once, at startup only.</li>
+<li><strong>Processor proxies.</strong> Every processor runs inside a <code>ProcessorProxy</code>. Before each call, the proxy
+  takes a copy of the exchange, so that its extensions, such as the Test Kit's reporting, can
+  compare the message before and after the step. For very large messages and many processing steps,
+  this copy is the cost to keep an eye on.</li>
+<li><strong>CDM checks.</strong> The checks at the scenario borders are type checks and cost next to nothing.</li>
+</ul>
+<p>Everything else, such as the calls to external systems and the work of your own extensions, runs
+as it would in a plain Camel application.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../docker/" class="btn btn-neutral float-left" title="Docker Images"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../operations/core-features/" class="btn btn-neutral float-right" title="Core">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>© Copyright 2021-2026, <a href="https://x1f.one">x1F GmbH</a> & contributors</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/x1F/sip-framework" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../docker/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../operations/core-features/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascript/javadoc_menu_dropdown.js"></script>
+      <script src="../../javascript/copy_to_clipboard.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
