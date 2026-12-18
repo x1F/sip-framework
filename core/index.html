@@ -915,7 +915,7 @@ resources. In this file we can specify that the adapter uses a custom logging en
 <pre><code class="language-xml">&lt;appender name=&quot;STDOUT&quot; class=&quot;ch.qos.logback.core.ConsoleAppender&quot;&gt;
     &lt;!-- encoders are  by default assigned the type
          ch.qos.logback.classic.encoder.PatternLayoutEncoder --&gt;
-    &lt;encoder class=&quot;one.x1f.sip.foundation.core.translate.logging.SIPPatternLayoutEncoder&quot;&gt;
+    &lt;encoder class=&quot;one.x1f.sip.foundation.core.logging.SIPPatternLayoutEncoder&quot;&gt;
         &lt;pattern&gt;%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36}: %msg%n&lt;/pattern&gt;
     &lt;/encoder&gt;
 &lt;/appender&gt;
