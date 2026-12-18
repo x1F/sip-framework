@@ -4,6 +4,7 @@ import static one.x1f.sip.foundation.testkit.util.TestKitHelper.*;
 import static org.apache.camel.support.MessageHelper.extractBodyAsString;
 import static org.apache.camel.support.MessageHelper.resetStreamCache;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import one.x1f.sip.foundation.testkit.workflow.thenphase.result.ValidationResult;
@@ -30,11 +31,11 @@ public class CamelBodyScriptValidator implements ExchangeValidator {
    * @return {@link ValidationResult}
    */
   @Override
-  public ValidationResult execute(Exchange actualResult, Exchange expectedResponse) {
+  public List<ValidationResult> execute(Exchange actualResult, Exchange expectedResponse) {
     resetStreamCache(actualResult.getMessage());
     String expected = extractBodyAsString(expectedResponse.getMessage());
     String actual = extractBodyAsString(actualResult.getMessage());
-    return evaluateValidationScript(expected.substring(EVAL_PREFIX.length()), actual);
+    return List.of(evaluateValidationScript(expected.substring(EVAL_PREFIX.length()), actual));
   }
 
   @Override
