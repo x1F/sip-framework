@@ -58,55 +58,56 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <!-- manage all versions via properties, so that they can be overridden in a project if necessary -->
-        <spring.boot.version>4.2.0</spring.boot.version>
+        <spring.boot.version>4.2.1</spring.boot.version>
         <camel.version>4.22.3</camel.version>
-        <springdoc-openapi-starter-common.version>3.0.3</springdoc-openapi-starter-common.version>
-        <springdoc-openapi-starter-webmvc-ui.version>3.0.3</springdoc-openapi-starter-webmvc-ui.version>
-        <swagger-annotation.version>2.2.54</swagger-annotation.version>
+        <springdoc-openapi-starter-common.version>3.2.0</springdoc-openapi-starter-common.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.2.0</springdoc-openapi-starter-webmvc-ui.version>
+        <swagger-annotation.version>2.2.56</swagger-annotation.version>
         <lombok.version>1.18.48</lombok.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <commons-text.version>1.15.0</commons-text.version>
-        <commons-collections4.version>4.5.0</commons-collections4.version>
-        <commons-io.version>2.21.0</commons-io.version>
+        <commons-collections4.version>4.6.0</commons-collections4.version>
+        <commons-io.version>2.22.0</commons-io.version>
         <commons-exec.version>1.6.0</commons-exec.version>
-        <apache-commons-lang3.version>3.20.0</apache-commons-lang3.version>
+        <apache-commons-lang3.version>3.22.0</apache-commons-lang3.version>
         <jaxb-api.version>2.3.1</jaxb-api.version>
-        <mockito-inline.version>5.2.0</mockito-inline.version>
-        <snakeyaml.version>2.7</snakeyaml.version> <!-- Maintain with spring-boot-dependencies -->
-        <expressly.version>6.0.0</expressly.version> <!-- Maintain with camel-bean-validator -->
-        <guava.version>33.7.2-jre</guava.version> <!-- Maintain with protobuf; 33.7.2 fixes CVE-2026-102554 -->
-        <error_prone_annotations.version>2.48.0</error_prone_annotations.version>
-        <j2objc-annotations.version>2.8</j2objc-annotations.version>
-        <java-parser.version>3.28.2</java-parser.version>
-        <checher-qual.version>3.54.0</checher-qual.version> <!-- Maintain with java-parser -->
+        <java-parser.version>3.29.0</java-parser.version>
 
-        <!-- temporary pins for vulnerable transitive dependencies, see TEMPORARY MODIFICATIONS SECTION in dependencyManagement -->
+        <!-- temporary pins for vulnerable transitive dependencies, see TEMPORARY MODIFICATIONS SECTION in dependencyManagement.
+             Properties named like the ones of spring-boot-dependencies also have to be set in sip-starter-parent -->
         <snappy-java.version>1.1.10.12</snappy-java.version>
-        <lz4-java.version>1.11.4</lz4-java.version>
+        <lz4-java.version>1.16.0</lz4-java.version>
+        <cxf.version>4.2.5</cxf.version> <!-- Maintain with sip-starter-parent -->
+        <neethi.version>3.2.4</neethi.version>
+        <xmlschema.version>2.3.3</xmlschema.version>
+        <asm.version>9.11.1</asm.version>
+        <commons-codec.version>1.23.0</commons-codec.version> <!-- Maintain with sip-starter-parent -->
+        <jackson-bom.version>3.1.10</jackson-bom.version> <!-- Maintain with sip-starter-parent -->
+        <jackson-2-bom.version>2.21.10</jackson-2-bom.version> <!-- Maintain with sip-starter-parent -->
 
-        <woodstox-core.version>7.1.1</woodstox-core.version>
-        <xmlsec.version>4.0.4</xmlsec.version>
+        <woodstox-core.version>7.3.0</woodstox-core.version>
 
         <!-- maven dependencies -->
         <maven-core.version>3.9.16</maven-core.version>
         <maven-project-dependecies.version>3.9.16</maven-project-dependecies.version>
-        <maven-plugin-annotations.version>3.15.2</maven-plugin-annotations.version>
+        <maven-plugin-annotations.version>3.16.0</maven-plugin-annotations.version>
         <qdox.version>2.2.0</qdox.version>
 
         <!-- plugin versions -->
-        <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
-        <maven-enforcer-plugin-extra-rules.version>1.12.0</maven-enforcer-plugin-extra-rules.version>
-        <sonar-maven-plugin.version>3.11.0.3922</sonar-maven-plugin.version>
+        <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+        <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
         <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
         <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
-        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
-        <jacoco-maven-plugin.version>0.8.15</jacoco-maven-plugin.version>
-        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
-        <spotless-maven-plugin.version>3.8.0</spotless-maven-plugin.version>
+        <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+        <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+        <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
+        <google-java-format.version>1.36.1</google-java-format.version> <!-- Maintain with sip-starter-parent; 1.37.0 fails on ConnectorExtensionTracerTest, 2.x reformats the code -->
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <sigstore-maven-plugin.version>2.4.0</sigstore-maven-plugin.version> <!-- Maintain with sip-starter-parent -->
         <sonatype-central-publishing-plugin.version>0.12.0</sonatype-central-publishing-plugin.version> <!-- Maintain with sip-starter-parent; needed for Maven 3.10 -->
-        <license-maven-plugin.version>2.7.1</license-maven-plugin.version>
+        <license-maven-plugin.version>2.10.1</license-maven-plugin.version>
 
         <!-- sonar settings -->
         <sonar.organization>ikor-gmbh</sonar.organization>
@@ -153,11 +154,58 @@
         <dependencies>
             <!-- ========== BEGIN TEMPORARY MODIFICATIONS SECTION ========== -->
 
-            <!-- The transitive dependencies below are raised to releases fixing known high/critical vulnerabilities. Check the
-                 CVEs again before removing a pin. -->
+            <!-- The transitive dependencies below are raised to releases fixing known vulnerabilities. The BOM imports have to
+                 stay above the Camel and Spring Boot BOM, the first declaration wins. Check the CVEs again before removing a
+                 pin. -->
 
-            <!-- kafka clients 4.4.0 (managed by Spring Boot 4.2.0), snappy 1.1.10.7: CVE-2026-93451, CVE-2026-108106
-                 (fixed in 1.1.10.9), lz4 1.11.2: CVE-2026-106451 (fixed in 1.11.4) -->
+            <!-- jackson, Spring Boot 4.2.1 manages 3.1.9 and 2.21.9 (medium) -->
+            <dependency>
+                <groupId>tools.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson-bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson-2-bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- cxf, Camel 4.22.3 uses 4.2.3: cxf-core (high). neethi 3.2.3 and xmlschema-core 2.3.2 (high), asm 9.10.1
+                 (medium) are raised to the versions of CXF 4.2.5 -->
+            <dependency>
+                <groupId>org.apache.cxf</groupId>
+                <artifactId>cxf-bom</artifactId>
+                <version>${cxf.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.neethi</groupId>
+                <artifactId>neethi</artifactId>
+                <version>${neethi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.ws.xmlschema</groupId>
+                <artifactId>xmlschema-core</artifactId>
+                <version>${xmlschema.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.ow2.asm</groupId>
+                <artifactId>asm</artifactId>
+                <version>${asm.version}</version>
+            </dependency>
+            <!-- commons-codec, Spring Boot 4.2.1 manages 1.22.1 (high) -->
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>${commons-codec.version}</version>
+            </dependency>
+
+            <!-- kafka clients 4.4.0 (managed by Spring Boot 4.2.1), snappy 1.1.10.7: CVE-2026-93451, CVE-2026-108106
+                 (fixed in 1.1.10.9), lz4 1.11.1 (managed by Camel 4.22.3): CVE-2026-106451 (fixed in 1.11.4) -->
             <dependency>
                 <groupId>org.xerial.snappy</groupId>
                 <artifactId>snappy-java</artifactId>
@@ -167,28 +215,6 @@
                 <groupId>at.yawk.lz4</groupId>
                 <artifactId>lz4-java</artifactId>
                 <version>${lz4-java.version}</version>
-            </dependency>
-
-            <!-- tomcat, Spring Boot 4.2.0 manages 11.0.27. -->
-            <dependency>
-                <groupId>org.apache.tomcat.embed</groupId>
-                <artifactId>tomcat-embed-core</artifactId>
-                <version>11.0.29</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.tomcat.embed</groupId>
-                <artifactId>tomcat-embed-el</artifactId>
-                <version>11.0.29</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.tomcat.embed</groupId>
-                <artifactId>tomcat-embed-websocket</artifactId>
-                <version>11.0.29</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.tomcat</groupId>
-                <artifactId>tomcat-annotations-api</artifactId>
-                <version>11.0.29</version>
             </dependency>
 
             <!-- ========== END OF TEMPORARY MODIFICATIONS SECTION ========== -->
@@ -226,12 +252,6 @@
                         <artifactId>junit-vintage-engine</artifactId>
                     </exclusion>
                 </exclusions>
-            </dependency>
-            <dependency>
-                <groupId>org.mockito</groupId>
-                <artifactId>mockito-inline</artifactId>
-                <version>${mockito-inline.version}</version>
-                <scope>test</scope>
             </dependency>
 
             <!-- camel -->
@@ -344,19 +364,12 @@
                 <version>${qdox.version}</version>
             </dependency>
 
-            <!-- version convergence pins -->
-            <dependency>
-                <groupId>org.apache.santuario</groupId>
-                <artifactId>xmlsec</artifactId>
-                <version>${xmlsec.version}</version>
-            </dependency>
+            <!-- additional dependencies-->
             <dependency>
                 <groupId>com.fasterxml.woodstox</groupId>
                 <artifactId>woodstox-core</artifactId>
                 <version>${woodstox-core.version}</version>
             </dependency>
-
-            <!-- additional dependencies-->
             <dependency>
                 <groupId>javax.xml.bind</groupId>
                 <artifactId>jaxb-api</artifactId>
@@ -383,42 +396,11 @@
                 <version>${maven-project-dependecies.version}</version>
                 <scope>provided</scope>
             </dependency>
-            <dependency>
-                <groupId>org.yaml</groupId>
-                <artifactId>snakeyaml</artifactId>
-                <version>${snakeyaml.version}</version>
-            </dependency>
-            <dependency>
-                <artifactId>guava</artifactId>
-                <groupId>com.google.guava</groupId>
-                <version>${guava.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.glassfish.expressly</groupId>
-                <artifactId>expressly</artifactId>
-                <version>${expressly.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.google.errorprone</groupId>
-                <artifactId>error_prone_annotations</artifactId>
-                <version>${error_prone_annotations.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.google.j2objc</groupId>
-                <artifactId>j2objc-annotations</artifactId>
-                <version>${j2objc-annotations.version}</version>
-            </dependency>
 
             <dependency>
                 <groupId>com.github.javaparser</groupId>
                 <artifactId>javaparser-symbol-solver-core</artifactId>
                 <version>${java-parser.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.checkerframework</groupId>
-                <artifactId>checker-qual</artifactId>
-                <version>${checher-qual.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -434,7 +416,12 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-plugin-plugin</artifactId>
-                    <version>3.15.2</version>
+                    <version>3.16.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>${maven-dependency-plugin.version}</version>
                 </plugin>
 
                 <plugin>
@@ -594,13 +581,6 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
                     <version>${maven-enforcer-plugin.version}</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>org.codehaus.mojo</groupId>
-                            <artifactId>extra-enforcer-rules</artifactId>
-                            <version>${maven-enforcer-plugin-extra-rules.version}</version>
-                        </dependency>
-                    </dependencies>
                     <executions>
                         <execution>
                             <id>enforce-bytecode-version</id>
@@ -611,14 +591,11 @@
                                 <rules>
                                     <enforceBytecodeVersion>
                                         <maxJdkVersion>21</maxJdkVersion>
-                                        <excludes>
-                                            <exclude>org.apache.tomcat.embed:tomcat-embed-core</exclude>  <!-- fails for v 10.1.25 included with Spring Boot 3.2.7 -->
-                                        </excludes>
                                     </enforceBytecodeVersion>
                                     <dependencyConvergence/>
                                     <banDuplicatePomDependencyVersions/>
                                     <requireMavenVersion>
-                                        <version>3.8.8</version>
+                                        <version>3.9.0</version>
                                     </requireMavenVersion>
                                 </rules>
                                 <fail>true</fail>
@@ -633,7 +610,9 @@
                     <version>${spotless-maven-plugin.version}</version>
                     <configuration>
                         <java>
-                            <googleJavaFormat/>
+                            <googleJavaFormat>
+                                <version>${google-java-format.version}</version>
+                            </googleJavaFormat>
                         </java>
                     </configuration>
                 </plugin>
