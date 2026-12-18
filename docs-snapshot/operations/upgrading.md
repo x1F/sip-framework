@@ -6,15 +6,15 @@
 
 **This is a major update and contains breaking changes!**
 
-The SIP Framework moves to Java 21, Spring Boot 4.2.1, Apache Camel 4.22.3 and Jackson 3. Besides the platform
+The SIP Framework moves to Java 21, Spring Boot 4.2, Apache Camel 4.22 and Jackson 3. Besides the platform
 upgrade, the release removes the log message translation from `sip-core` and changes the format of Test Kit test case
 definitions.
 
 | Component          | From                          | To                                                           |
 |--------------------|-------------------------------|--------------------------------------------------------------|
 | Java               | 17+                           | 21+                                                          |
-| Spring Boot        | 3.5.x                         | 4.2.1 (Spring Framework 7.1, Spring Security 7.2)            |
-| Apache Camel       | 4.18.x                        | 4.22.3                                                       |
+| Spring Boot        | 3.5.x                         | 4.2.x (Spring Framework 7.1, Spring Security 7.2)            |
+| Apache Camel       | 4.18.x                        | 4.22.x                                                       |
 | Jackson            | 2.x (`com.fasterxml.jackson`) | 3.x (`tools.jackson`)                                        |
 | Embedded Tomcat    | 10.1 (Servlet 6.0)            | 11.0 (Servlet 6.1)                                           |
 | springdoc-openapi  | 2.8                           | 3.2                                                          |
