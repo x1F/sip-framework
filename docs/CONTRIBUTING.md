@@ -38,6 +38,54 @@ Another option to contribute is to fix any bugs from the bug list, implement fea
 
 To get your adaptions merged you need to create a pull request. You have to complete the provided pull request template. We will take care of the submitted pull requests and to mention this once again: Thank you very much for your contribution!
 
+## Building the documentation
+
+The documentation site is built with MkDocs from the `docs/` directory. Diagrams are `plantuml` code blocks
+inside the pages and are rendered locally during the build; nothing is sent to a server.
+
+Build it the same way the publish workflow does, from the repository root:
+
+```shell
+python3 -m venv ~/.venvs/sip-docs
+. ~/.venvs/sip-docs/bin/activate
+pip install -r tools/docs/requirements.txt
+tools/docs/build-docs.sh
+```
+
+You need Java 21 or newer on the `PATH`. On the first run the script downloads the pinned PlantUML jar into
+`.cache/plantuml/` and checks its checksum. The site is written to `site/`.
+
+`tools/docs/requirements.txt` locks every Python package with its hashes. To add or update a package, change
+`tools/docs/requirements.in` and regenerate the lock file with the command given there.
+
+Write and change pages according to the
+[documentation style guide](https://github.com/x1F/sip-framework/blob/develop/tools/docs/STYLE_GUIDE.md) in
+`tools/docs/STYLE_GUIDE.md`. It covers headings, code fences, names and configuration keys, links, diagrams and
+terminology.
+
+The build fails on a broken link or anchor, on a nav entry that points nowhere, and on a PlantUML error.
+Always build through the script: a plain `mkdocs build` does not fail on a broken diagram.
+
+On every push to `develop` that changes `docs/`, `mkdocs.yml`, `tools/docs/`, `CHANGELOG.md` or `LICENSE`, the
+GitHub workflow "Publish Documentation" builds the site with the same script and publishes it to
+<https://x1f.github.io/sip-framework/>.
+
+### Documentation for the next release
+
+`docs/` always describes the released version of the SIP Framework. Changes for an unreleased version go to
+`docs-snapshot/` instead. When the release is created, the release workflow moves them to `docs/`:
+
+- Usually `docs-snapshot/` holds only the pages that change. Give each page the same path it has under `docs/`.
+- For a release that restructures the documentation, `docs-snapshot/` holds the complete tree, together with its own
+  MkDocs config `mkdocs-snapshot.yml` in the repository root. The release then replaces `docs/` and `mkdocs.yml`
+  with them.
+
+To preview a complete snapshot, build it with its config:
+
+```shell
+MKDOCS_CONFIG=mkdocs-snapshot.yml tools/docs/build-docs.sh
+```
+
 ## Guidelines
 
 We welcome everyone's work and engagement to evolve SIP. To make our life easier we defined a couple of guidelines to follow while working on the code, and we ask everyone to adhere to these points. During the pull request process the reviewer will check if the pull request adheres to the following rules. The rules are questions you should answer before creating a pull request:
@@ -50,7 +98,7 @@ We welcome everyone's work and engagement to evolve SIP. To make our life easier
 - Does your contribution contain necessary and useful javadoc and is the linting process successful?
 - Is the maven project version a SNAPSHOT version?
 - Are all dependencies you added RELEASE versions?
-- Did you change something in the documentation? Then run `./run-mkdocs-server.sh` and check that your changes look good (mkdocs server will be running on port 8000)
+- Did you change something in the documentation? Then build it with `tools/docs/build-docs.sh` (see [Building the documentation](#building-the-documentation)), make sure the build passes, and check that your changes look good in `site/`
 
 ### Pull request process
 

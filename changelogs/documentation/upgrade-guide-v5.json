@@ -1,5 +1,0 @@
-{
-  "author": "MartinBuchheim",
-  "pullrequestId": "373",
-  "message": "The 5.0 upgrade guide covers Lombok @Jacksonized, the moved Spring Boot health API, the Spring Boot 4 test modules, Spring Security 7 request matchers and logback-test.xml."
-}
