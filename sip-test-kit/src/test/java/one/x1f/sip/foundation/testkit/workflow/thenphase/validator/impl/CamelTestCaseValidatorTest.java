@@ -65,7 +65,7 @@ class CamelTestCaseValidatorTest {
     testExecutionStatus.setMockReports(mockReports);
 
     when(exchangeValidator.execute(actual, expected))
-        .thenReturn(new ValidationResult(true, SUCCESS_MESSAGE));
+        .thenReturn(List.of(new ValidationResult(true, SUCCESS_MESSAGE)));
     Map<String, Object> expectedHeaders = new HashMap<>();
     expectedHeaders.put(HEADER_KEY, HEADER_VALUE);
     when(actualMessage.getHeader(HEADER_KEY)).thenReturn(HEADER_VALUE);
@@ -93,7 +93,7 @@ class CamelTestCaseValidatorTest {
     testExecutionStatus.setMockReports(mockReports);
 
     when(exchangeValidator.execute(actual, expected))
-        .thenReturn(new ValidationResult(false, FAIL_MESSAGE));
+        .thenReturn(List.of(new ValidationResult(false, FAIL_MESSAGE)));
 
     // act
     subject.validate(testExecutionStatus);
@@ -124,11 +124,11 @@ class CamelTestCaseValidatorTest {
     testExecutionStatus.setMockReports(mockReports);
 
     when(exchangeValidator.execute(actual, expected))
-        .thenReturn(new ValidationResult(true, SUCCESS_MESSAGE));
+        .thenReturn(List.of(new ValidationResult(true, SUCCESS_MESSAGE)));
 
     when(exchangeValidator.isApplicable(endpointActual, endpointExpected)).thenReturn(true);
     when(exchangeValidator.execute(endpointActual, endpointExpected))
-        .thenReturn(new ValidationResult(true, SUCCESS_MESSAGE));
+        .thenReturn(List.of(new ValidationResult(true, SUCCESS_MESSAGE)));
 
     assertThat(testExecutionStatus.getMockReports().get(MOCK_REPORT_KEY).getValidated())
         .isEqualTo(EndpointValidationOutcome.SKIPPED);
@@ -164,11 +164,11 @@ class CamelTestCaseValidatorTest {
     testExecutionStatus.setMockReports(mockReports);
 
     when(exchangeValidator.execute(actual, expected))
-        .thenReturn(new ValidationResult(true, SUCCESS_MESSAGE));
+        .thenReturn(List.of(new ValidationResult(true, SUCCESS_MESSAGE)));
 
     when(exchangeValidator.isApplicable(endpointActual, endpointExpected)).thenReturn(true);
     when(exchangeValidator.execute(endpointActual, endpointExpected))
-        .thenReturn(new ValidationResult(false, FAIL_MESSAGE));
+        .thenReturn(List.of(new ValidationResult(false, FAIL_MESSAGE)));
 
     assertThat(testExecutionStatus.getMockReports().get(MOCK_REPORT_KEY).getValidated())
         .isEqualTo(EndpointValidationOutcome.SKIPPED);
@@ -201,11 +201,11 @@ class CamelTestCaseValidatorTest {
     testExecutionStatus.setMockReports(mockReports);
 
     when(exchangeValidator.execute(actual, null))
-        .thenReturn(new ValidationResult(true, SUCCESS_MESSAGE));
+        .thenReturn(List.of(new ValidationResult(true, SUCCESS_MESSAGE)));
 
     when(exchangeValidator.isApplicable(endpointActual, null)).thenReturn(true);
     when(exchangeValidator.execute(endpointActual, null))
-        .thenReturn(new ValidationResult(true, SUCCESS_MESSAGE));
+        .thenReturn(List.of(new ValidationResult(true, SUCCESS_MESSAGE)));
 
     // act
     subject.validate(testExecutionStatus);

@@ -3,6 +3,7 @@ package one.x1f.sip.foundation.testkit.workflow.thenphase.validator.impl;
 import static one.x1f.sip.foundation.testkit.util.TestKitHelper.EVAL_PREFIX;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import one.x1f.sip.foundation.testkit.workflow.thenphase.result.ValidationResult;
 import org.apache.camel.CamelContext;
 import org.apache.camel.Exchange;
@@ -50,10 +51,10 @@ class CamelBodyScriptValidatorTest {
   @ParameterizedTest(name = "Actual body {0} validates as {1}")
   @CsvSource({"expected, true", "other, false"})
   void When_execute_With_ScriptBody_Expect_ScriptResult(String actualBody, boolean expected) {
-    ValidationResult result =
+    List<ValidationResult> result =
         subject.execute(exchangeWithBody(actualBody), exchangeWithBody(SCRIPT));
 
-    assertThat(result.isSuccess()).isEqualTo(expected);
+    assertThat(result.get(0).isSuccess()).isEqualTo(expected);
   }
 
   private Exchange exchangeWithBody(String body) {

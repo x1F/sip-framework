@@ -3,7 +3,8 @@ package one.x1f.sip.foundation.testkit.workflow.thenphase.validator.impl;
 import static one.x1f.sip.foundation.testkit.util.TestKitHelper.EVAL_PREFIX;
 import static one.x1f.sip.foundation.testkit.util.TestKitHelper.evaluateValidationScript;
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import one.x1f.sip.foundation.testkit.util.RegexUtil;
 import one.x1f.sip.foundation.testkit.workflow.thenphase.result.ValidationResult;
@@ -16,6 +17,8 @@ import org.springframework.stereotype.Component;
 @AllArgsConstructor
 public class CamelHeaderValidator implements ExchangeValidator {
 
+  public static final String HEADER_MESSAGE_PREFIX = "Header '";
+
   /**
    * Invokes compare header content
    *
@@ -24,34 +27,39 @@ public class CamelHeaderValidator implements ExchangeValidator {
    * @return {@link ValidationResult}
    */
   @Override
-  public ValidationResult execute(Exchange executionResult, Exchange expectedResponse) {
-    AtomicBoolean result = new AtomicBoolean(true);
-    expectedResponse
-        .getMessage()
-        .getHeaders()
-        .forEach(
-            (key, value) -> {
-              String expectedHeaderValue =
-                  expectedResponse.getMessage().getHeader(key, String.class);
-              String actualHeaderValue = executionResult.getMessage().getHeader(key, String.class);
-              if (expectedHeaderValue == null) {
-                result.set(false);
-              } else if (expectedHeaderValue.startsWith(EVAL_PREFIX)) {
-                var evaluationResult =
-                    evaluateValidationScript(
-                        expectedHeaderValue.substring(EVAL_PREFIX.length()), actualHeaderValue);
+  public List<ValidationResult> execute(Exchange executionResult, Exchange expectedResponse) {
+    List<ValidationResult> results = new ArrayList<>();
 
-                if (!evaluationResult.isSuccess()) {
-                  result.set(false);
-                }
-              } else if (!RegexUtil.compare((String) value, actualHeaderValue)) {
-                result.set(false);
-              }
-            });
+    for (String key : expectedResponse.getMessage().getHeaders().keySet()) {
+      String expectedHeaderValue = expectedResponse.getMessage().getHeader(key, String.class);
+      String actualHeaderValue = executionResult.getMessage().getHeader(key, String.class);
+      results.add(validateHeader(key, expectedHeaderValue, actualHeaderValue));
+    }
 
+    return results;
+  }
+
+  private static ValidationResult validateHeader(String key, String expected, String actual) {
+    if (expected == null) {
+      return new ValidationResult(false, HEADER_MESSAGE_PREFIX + key + "' has no expected value");
+    }
+    if (expected.startsWith(EVAL_PREFIX)) {
+      ValidationResult scriptResult =
+          evaluateValidationScript(expected.substring(EVAL_PREFIX.length()), actual);
+      return new ValidationResult(
+          scriptResult.isSuccess(),
+          HEADER_MESSAGE_PREFIX + key + "': " + scriptResult.getMessage());
+    }
+    if (RegexUtil.compare(expected, actual)) {
+      return new ValidationResult(true, HEADER_MESSAGE_PREFIX + key + "' matches");
+    }
+    if (actual == null) {
+      return new ValidationResult(
+          false, HEADER_MESSAGE_PREFIX + key + "' is missing, expected '" + expected + "'");
+    }
     return new ValidationResult(
-        result.get(),
-        result.get() ? "Header validation successful" : "Header validation unsuccessful");
+        false,
+        HEADER_MESSAGE_PREFIX + key + "': '" + actual + "' does not match '" + expected + "'");
   }
 
   @Override

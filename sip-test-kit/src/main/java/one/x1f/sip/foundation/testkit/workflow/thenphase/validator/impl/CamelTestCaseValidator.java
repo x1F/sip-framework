@@ -100,7 +100,7 @@ public class CamelTestCaseValidator implements TestCaseValidator {
       Exchange executionResult, Exchange expectedResponse) {
     return this.exchangeValidators.stream()
         .filter(validator -> validator.isApplicable(executionResult, expectedResponse))
-        .map(validator -> validator.execute(executionResult, expectedResponse))
+        .flatMap(validator -> validator.execute(executionResult, expectedResponse).stream())
         .toList();
   }
 

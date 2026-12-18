@@ -39,22 +39,23 @@ public class CamelBodyValidator implements ExchangeValidator {
    * @return {@link ValidationResult}
    */
   @Override
-  public ValidationResult execute(Exchange actualResult, Exchange expectedResponse) {
+  public List<ValidationResult> execute(Exchange actualResult, Exchange expectedResponse) {
     resetStreamCache(actualResult.getMessage());
     String expected = extractBodyAsString(expectedResponse.getMessage());
     String actual = extractBodyAsString(actualResult.getMessage());
 
     if (areSurelyDifferent(actual, expected)) {
-      return new ValidationResult(false, BODY_VALIDATION_UNSUCCESSFUL);
+      return List.of(new ValidationResult(false, BODY_VALIDATION_UNSUCCESSFUL));
     }
 
     Map<Boolean, List<ComparatorResult>> resultsByOutcome =
         compareAndGroupResults(expected, actual);
 
-    return isValidationSuccess(resultsByOutcome)
-        ? new ValidationResult(true, BODY_VALIDATION_SUCCESSFUL)
-        : getFirstFailedOrDefault(
-            resultsByOutcome, new ValidationResult(false, BODY_VALIDATION_UNSUCCESSFUL));
+    return List.of(
+        isValidationSuccess(resultsByOutcome)
+            ? new ValidationResult(true, BODY_VALIDATION_SUCCESSFUL)
+            : getFirstFailedOrDefault(
+                resultsByOutcome, new ValidationResult(false, BODY_VALIDATION_UNSUCCESSFUL)));
   }
 
   private Map<Boolean, List<ComparatorResult>> compareAndGroupResults(
