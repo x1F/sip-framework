@@ -1,5 +1,0 @@
-{
-  "author": "MartinBuchheim",
-  "pullrequestId": "376",
-  "message": "Update Spring Boot to 4.2.1 and pinned other dependencies to mitigate known CVEs"
-}
