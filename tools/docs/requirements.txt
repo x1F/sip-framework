@@ -387,9 +387,9 @@ pathspec==1.1.1 \
     --hash=sha256:17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a \
     --hash=sha256:a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189
     # via mkdocs
-plantuml-markdown==3.11.3 \
-    --hash=sha256:fa83f4ed94c70d5ec0a06d015058b4bdfcb923535e820af4e20fbe7c493d3cf2 \
-    --hash=sha256:ffb78b5bf9ffc3b7b5bc04893972b673c8ee96f1407f3ea9bc48003bdfa85302
+plantuml-markdown==3.11.6 \
+    --hash=sha256:860a9195d417b5c169145a707fee8cfc1f3bbe6d48acc6c8cf56f0d84f3306ec \
+    --hash=sha256:a1729a1b7f15f65ddc918fb570548d97cb14c7eb7dfb9e0b3ed97cac8b9f42b9
     # via -r tools/docs/requirements.in
 platformdirs==4.12.4 ; python_full_version < '3.11' \
     --hash=sha256:63743c02414e755de4e31b8f68125c1407495b86c5a006e203c01ff8b9924250 \
