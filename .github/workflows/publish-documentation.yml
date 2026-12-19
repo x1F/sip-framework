@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
+          python-version: '3.15'
       # PlantUML runs on Java; diagrams use its built-in layout engine, so no Graphviz.
       - uses: actions/setup-java@v6
         with:
