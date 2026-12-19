@@ -62,7 +62,7 @@
         <camel.version>4.22.3</camel.version>
         <springdoc-openapi-starter-common.version>3.2.0</springdoc-openapi-starter-common.version>
         <springdoc-openapi-starter-webmvc-ui.version>3.2.0</springdoc-openapi-starter-webmvc-ui.version>
-        <swagger-annotation.version>2.2.56</swagger-annotation.version>
+        <swagger-annotation.version>3.0.0</swagger-annotation.version>
         <lombok.version>1.18.48</lombok.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <commons-text.version>1.15.0</commons-text.version>
