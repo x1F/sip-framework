@@ -59,9 +59,9 @@
 
         <!-- manage all versions via properties, so that they can be overridden in a project if necessary -->
         <spring.boot.version>4.2.1</spring.boot.version>
-        <camel.version>4.22.3</camel.version>
-        <springdoc-openapi-starter-common.version>3.2.0</springdoc-openapi-starter-common.version>
-        <springdoc-openapi-starter-webmvc-ui.version>3.2.0</springdoc-openapi-starter-webmvc-ui.version>
+        <camel.version>4.24.0</camel.version>
+        <springdoc-openapi-starter-common.version>3.3.0</springdoc-openapi-starter-common.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.3.0</springdoc-openapi-starter-webmvc-ui.version>
         <swagger-annotation.version>2.2.56</swagger-annotation.version>
         <lombok.version>1.18.48</lombok.version>
         <mapstruct.version>1.6.3</mapstruct.version>
@@ -82,14 +82,14 @@
         <xmlschema.version>2.3.3</xmlschema.version>
         <asm.version>9.11.1</asm.version>
         <commons-codec.version>1.23.0</commons-codec.version> <!-- Maintain with sip-starter-parent -->
-        <jackson-bom.version>3.1.10</jackson-bom.version> <!-- Maintain with sip-starter-parent -->
-        <jackson-2-bom.version>2.21.10</jackson-2-bom.version> <!-- Maintain with sip-starter-parent -->
+        <jackson-bom.version>3.3.1</jackson-bom.version> <!-- Maintain with sip-starter-parent -->
+        <jackson-2-bom.version>2.23.1</jackson-2-bom.version> <!-- Maintain with sip-starter-parent -->
 
         <woodstox-core.version>7.3.0</woodstox-core.version>
 
         <!-- maven dependencies -->
-        <maven-core.version>3.9.16</maven-core.version>
-        <maven-project-dependecies.version>3.9.16</maven-project-dependecies.version>
+        <maven-core.version>3.10.3</maven-core.version>
+        <maven-project-dependecies.version>3.10.3</maven-project-dependecies.version>
         <maven-plugin-annotations.version>3.16.0</maven-plugin-annotations.version>
         <qdox.version>2.2.0</qdox.version>
 
